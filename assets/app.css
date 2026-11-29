@@ -146,6 +146,24 @@
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 a.inline { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
 
+/* ---------- wide (desktop) layout + banner ---------- */
+.split { display: flex; flex-direction: column; gap: 1.25rem; }
+.split > .col { display: contents; }
+.banner { min-height: 7.5rem; display: flex; flex-direction: column; justify-content: flex-end; background: radial-gradient(120% 160% at 100% 0%, var(--surface-container-high), var(--surface-container-lowest) 70%); }
+.banner-count { font-size: 1.7rem; line-height: 1.1; letter-spacing: -.03em; }
+.f-select:required:invalid { color: var(--outline); }
+@media (min-width: 1024px) {
+  .app.wide { max-width: 1180px; padding-left: 38px; padding-right: 38px; gap: 1.75rem; }
+  .app.wide .h-display { font-size: 3rem; }
+  .split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem; align-items: start; }
+  .split > .col { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+  .split > .sticky-col { position: sticky; top: calc(var(--nav-height) + 24px); }
+  .banner { min-height: 9rem; padding: 1.5rem; }
+  .banner-count { font-size: 2.2rem; }
+  .stepper .bar { height: 8px; }
+  .stepper .lbl { font-size: .55rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rise, .pop, .skeleton, .dot.pulse, .card.sheen::after, .stepper .st.done .bar i, .drawer.open .qr-frame, .toast { animation: none !important; }
   .stepper .st.done .bar i { transform: none; }
