@@ -190,6 +190,8 @@
       <button class="tab-btn active" data-tab="images">Images</button>
       <button class="tab-btn" data-tab="videos">Videos</button>
       <button class="tab-btn" data-tab="sections">Sections</button>
+      <button class="tab-btn" data-tab="bookings">Bookings</button>
+      <button class="tab-btn" data-tab="offers">Offers</button>
     </nav>
 
     <main>
@@ -276,6 +278,58 @@
           </table>
         </div>
       </div>
+
+      <!-- BOOKINGS -->
+      <div class="panel" id="panel-bookings">
+        <div class="card">
+          <h2>Customer bookings</h2>
+          <p style="font-size:0.8rem;color:var(--muted);margin-top:-0.6rem;">
+            Change the status and the customer sees it on their account page. Tap the phone number to open WhatsApp.
+          </p>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>Customer</th><th>Event</th><th>Package / Place</th><th>Status</th></tr></thead>
+              <tbody id="bookings-table"><tr class="empty-row"><td colspan="4">Loading…</td></tr></tbody>
+            </table>
+          </div>
+          <p class="msg" id="bookings-msg"></p>
+        </div>
+      </div>
+
+      <!-- OFFERS -->
+      <div class="panel" id="panel-offers">
+        <div class="card">
+          <h2>Add an offer</h2>
+          <form id="offer-form">
+            <label for="offer-title">Title</label>
+            <input type="text" id="offer-title" placeholder="e.g. Welcome offer: 10% off your first booking" required />
+            <label for="offer-desc">Description</label>
+            <textarea id="offer-desc" rows="2" placeholder="Short details / conditions"></textarea>
+            <div class="row">
+              <div>
+                <label for="offer-code">Promo code</label>
+                <input type="text" id="offer-code" placeholder="WELCOME10" />
+              </div>
+              <div>
+                <label for="offer-until">Valid until (optional)</label>
+                <input type="date" id="offer-until" />
+              </div>
+            </div>
+            <label style="display:flex;align-items:center;gap:0.5rem;margin-top:0.8rem;">
+              <input type="checkbox" id="offer-members" checked style="width:auto;" /> Members only (hidden from the public)
+            </label>
+            <button type="submit" id="offer-submit">Add offer</button>
+            <p class="msg" id="offer-msg"></p>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Existing offers</h2>
+          <table>
+            <thead><tr><th>Offer</th><th>Code</th><th>Valid until</th><th></th></tr></thead>
+            <tbody id="offers-table"><tr class="empty-row"><td colspan="4">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
     </main>
   </section>
 
@@ -299,7 +353,7 @@
         loginScreen.style.display = 'none';
         appScreen.style.display = 'block';
         whoEl.textContent = session.user.email;
-        loadImages(); loadVideos(); loadSections();
+        loadImages(); loadVideos(); loadSections(); loadBookings(); loadOffers();
       } else {
         loginScreen.style.display = 'flex';
         appScreen.style.display = 'none';
@@ -490,6 +544,83 @@
       `).join('');
     }
 
+
+    // ---------- BOOKINGS & OFFERS ----------
+    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const BOOKING_STATUSES = ['Requested', 'Confirmed', 'Shoot done', 'Delivered', 'Cancelled'];
+    const fmtDate = (d) => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+    function waLink(phone) {
+      let d = String(phone || '').replace(/\D/g, '');
+      if (d.length === 10) d = '91' + d;
+      return d ? 'https://wa.me/' + d : '';
+    }
+
+    async function loadBookings() {
+      const tbody = document.getElementById('bookings-table');
+      const { data, error } = await supabaseClient.from('bookings').select('*').order('created_at', { ascending: false });
+      if (error || !data || !data.length) {
+        tbody.innerHTML = '<tr class="empty-row"><td colspan="4">' + (error ? esc(error.message) : 'No bookings yet.') + '</td></tr>';
+        return;
+      }
+      tbody.innerHTML = data.map((b) => {
+        const wa = waLink(b.customer_phone);
+        return `
+        <tr>
+          <td>${esc(b.customer_name || '—')}<br>
+            ${wa ? `<a href="${wa}" target="_blank" rel="noopener">${esc(b.customer_phone)}</a>` : esc(b.customer_phone || '')}<br>
+            <span style="color:var(--muted);font-size:0.72rem;">${esc(b.customer_email || '')}</span></td>
+          <td>${esc(b.event_type)}<br><span style="color:var(--muted);font-size:0.72rem;">${fmtDate(b.event_date)}</span></td>
+          <td>${esc(b.package || '—')}<br><span style="color:var(--muted);font-size:0.72rem;">${esc(b.place || '')}</span>
+            ${b.notes ? `<br><span style="font-size:0.72rem;">“${esc(b.notes)}”</span>` : ''}</td>
+          <td><select class="status-sel" data-id="${esc(b.id)}">
+            ${BOOKING_STATUSES.map((st) => `<option${st === b.status ? ' selected' : ''}>${st}</option>`).join('')}
+          </select></td>
+        </tr>`;
+      }).join('');
+    }
+
+    document.addEventListener('change', async (e) => {
+      if (!e.target.classList.contains('status-sel')) return;
+      const { error } = await supabaseClient.from('bookings').update({ status: e.target.value }).eq('id', e.target.dataset.id);
+      if (error) { showMsg('bookings-msg', error.message, 'error'); loadBookings(); }
+      else showMsg('bookings-msg', 'Status updated. The customer can see it on their account page.', 'success');
+    });
+
+    document.getElementById('offer-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('offer-submit');
+      btn.disabled = true;
+      const { error } = await supabaseClient.from('offers').insert({
+        title: document.getElementById('offer-title').value.trim(),
+        description: document.getElementById('offer-desc').value.trim() || null,
+        promo_code: document.getElementById('offer-code').value.trim() || null,
+        valid_until: document.getElementById('offer-until').value || null,
+        members_only: document.getElementById('offer-members').checked
+      });
+      btn.disabled = false;
+      if (error) return showMsg('offer-msg', error.message, 'error');
+      showMsg('offer-msg', 'Offer added.', 'success');
+      e.target.reset();
+      document.getElementById('offer-members').checked = true;
+      loadOffers();
+    });
+
+    async function loadOffers() {
+      const tbody = document.getElementById('offers-table');
+      const { data, error } = await supabaseClient.from('offers').select('*').order('created_at', { ascending: false });
+      if (error || !data || !data.length) {
+        tbody.innerHTML = '<tr class="empty-row"><td colspan="4">' + (error ? esc(error.message) : 'No offers yet.') + '</td></tr>';
+        return;
+      }
+      tbody.innerHTML = data.map((o) => `
+        <tr>
+          <td>${esc(o.title)}<br><span style="color:var(--muted);font-size:0.72rem;">${o.members_only ? 'Members only' : 'Public'}</span></td>
+          <td>${esc(o.promo_code || '—')}</td>
+          <td>${fmtDate(o.valid_until)}</td>
+          <td class="actions"><button class="del-btn" data-table="offers" data-id="${esc(o.id)}">Remove</button></td>
+        </tr>`).join('');
+    }
+
     document.addEventListener('click', async (e) => {
       if (!e.target.classList.contains('del-btn')) return;
       const table = e.target.dataset.table;
@@ -502,6 +633,7 @@
       if (table === 'images') loadImages();
       if (table === 'videos') loadVideos();
       if (table === 'sections') loadSections();
+      if (table === 'offers') loadOffers();
     });
   </script>
   <script src="promo-banner.js"></script>
