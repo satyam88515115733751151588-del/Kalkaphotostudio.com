@@ -841,6 +841,19 @@
       sel.value = selected || '';
     }
 
+    // ---- turn a customer's booking into invoice fields; every package item becomes its own priced row ----
+    function packageToItems(pkg) {
+      return String(pkg || '').split(/,\s*(?![^()]*\))/).map((t) => t.trim()).filter(Boolean).map((t) => {
+        const m = t.match(/^(.*?)\s*\((.*)\)$/);
+        const title = m ? m[1].trim() : t, note = m ? m[2].trim() : '';
+        const free = /^free/i.test(note) || /free with/i.test(note);
+        return { title, detail: free ? 'Free with album' : note.replace(/^./, (c) => c.toUpperCase()), amount: 0, free };
+      });
+    }
+    function bookingSeed(b) {
+      return { user_id: b.user_id, booking_id: b.id, client_name: b.customer_name, client_phone: b.customer_phone, event_title: b.event_type, event_date: b.event_date, venue: b.place, items: packageToItems(b.package) };
+    }
+
     // ---- ledger rows ----
     function addItemRow(it) {
       it = it || {};
@@ -912,8 +925,11 @@
     };
     $id('ib-booking').onchange = () => {
       const b = BOOKINGS.find((x) => x.id === $id('ib-booking').value); if (!b) return;
-      $id('ib-title').value = b.event_type || ''; $id('ib-date').value = b.event_date || ''; $id('ib-venue').value = b.place || '';
-      if (b.package && !readItems().length) { $id('ib-items').textContent = ''; addItemRow({ title: b.package }); }
+      const seed = bookingSeed(b);
+      if (!$id('ib-name').value.trim()) $id('ib-name').value = seed.client_name || '';
+      if (!$id('ib-phone').value.trim()) $id('ib-phone').value = seed.client_phone || '';
+      $id('ib-title').value = seed.event_title || ''; $id('ib-date').value = seed.event_date || ''; $id('ib-venue').value = seed.venue || '';
+      if (seed.items.length && !readItems().some((i) => i.amount)) { $id('ib-items').textContent = ''; seed.items.forEach(addItemRow); recalc(); }
     };
 
     function gather() {
@@ -980,7 +996,7 @@
       if (mk) {
         const b = BOOKINGS.find((x) => x.id === mk.dataset.id); if (!b) return;
         goTab('invoices');
-        openBuilder(null, { user_id: b.user_id, booking_id: b.id, client_name: b.customer_name, client_phone: b.customer_phone, event_title: b.event_type, event_date: b.event_date, venue: b.place, items: b.package ? [{ title: b.package, detail: '', amount: 0 }] : [] });
+        openBuilder(null, bookingSeed(b));
       }
     });
 

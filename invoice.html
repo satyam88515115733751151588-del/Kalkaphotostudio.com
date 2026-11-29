@@ -228,7 +228,7 @@
     const r = el('div', null, 'ledger-item'); const l = el('div', null, 'grow');
     l.appendChild(el('div', it.title, 't'));
     if (it.detail) l.appendChild(el('div', it.detail, 'd'));
-    r.appendChild(l); r.appendChild(el('span', inr(it.amount), 'a money')); list.appendChild(r);
+    r.appendChild(l); r.appendChild(el('span', (!Number(it.amount) && /^free/i.test(it.detail || '')) ? 'Free' : inr(it.amount), 'a money')); list.appendChild(r);
   });
   if (!items.length) list.appendChild(el('p', 'No line items on this invoice.', 'empty'));
   if (advance > 0) {

@@ -8,7 +8,7 @@
   <link rel="icon" href="favicon.ico">
   <script>if (!localStorage.getItem('kd-theme')) document.documentElement.setAttribute('data-theme', 'dark');</script>
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="assets/app.css?v=20261130" />
+  <link rel="stylesheet" href="assets/app.css?v=20261201" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
   <style>
@@ -52,6 +52,40 @@
     .profile-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; }
     .btn-ghost { background: transparent; color: var(--on-surface); box-shadow: inset 0 0 0 1px var(--outline-variant); }
     [hidden] { display: none !important; }
+    /* package pill picker */
+    .pk-box { display: flex; flex-direction: column; gap: .8rem; padding: .9rem; border-radius: 20px; background: var(--surface-container-low); box-shadow: inset 0 0 0 1px var(--glass-rim-soft); }
+    .pk-selected { display: flex; flex-wrap: wrap; gap: .45rem; min-height: 40px; align-items: center; }
+    .pk-empty { font-size: .7rem; color: var(--outline); padding-left: .2rem; }
+    .pk-divider { height: 1px; background: var(--outline-variant); }
+    .pk-options { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .pk-pill { display: inline-flex; align-items: center; gap: .35rem; height: 34px; padding: 0 .95rem; border: none; border-radius: 9999px; cursor: pointer; font: 600 .52rem/1 'Inter', sans-serif; letter-spacing: .14em; text-transform: uppercase; background: var(--surface-container); color: var(--on-surface-variant); box-shadow: inset 0 0 0 1px var(--glass-rim-soft); transition: background .25s, color .25s, transform .35s var(--spring); }
+    .pk-pill:hover { background: var(--surface-container-high); color: var(--on-surface); transform: translateY(-1px); }
+    .pk-pill:active { transform: scale(.96); }
+    .pk-pill.sel { background: var(--on-surface); color: var(--surface); padding-right: .5rem; animation: pop .45s var(--spring) both; }
+    .pk-pill.sel:hover { background: var(--on-surface); color: var(--surface); }
+    .pk-x { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: rgba(128,128,128,.35); }
+    .pk-x svg { width: 10px; height: 10px; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; }
+    .pk-pill.sel:hover .pk-x { background: rgba(200,60,60,.55); }
+    .pk-pill:focus-visible { outline: 2px solid var(--on-surface); outline-offset: 2px; }
+    .pk-custom { display: flex; gap: .5rem; align-items: center; }
+    .pk-custom .f-input { height: 40px; }
+    .pk-pill.gold { cursor: default; background: linear-gradient(135deg, #fff3c4 0%, #f5d36b 45%, #d9a521 100%); color: #3b2a00; box-shadow: inset 0 0 0 1px rgba(160,112,0,.55), 0 2px 10px rgba(217,165,33,.35); padding: 0 .8rem; animation: pop .45s var(--spring) both; }
+    .pk-pill.gold:hover { transform: none; background: linear-gradient(135deg, #fff3c4 0%, #f5d36b 45%, #d9a521 100%); color: #3b2a00; }
+    .pk-pill.gold .pk-free { font-size: .42rem; letter-spacing: .16em; padding: .2rem .4rem; border-radius: 9999px; background: #3b2a00; color: #f5d36b; }
+    .pk-gold-note { flex-basis: 100%; font-size: .68rem; color: #b7860b; margin: 0 0 -.1rem .2rem; }
+    .pk-crew { display: flex; flex-direction: column; gap: .5rem; }
+    .pk-crew-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .55rem .8rem; border-radius: 14px; background: var(--surface-container); box-shadow: inset 0 0 0 1px var(--glass-rim-soft); animation: pop .4s var(--spring) both; }
+    .pk-crew-row > span { font: 600 .55rem/1 'Inter', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--on-surface-variant); }
+    .pk-step { display: inline-flex; align-items: center; gap: .6rem; }
+    .pk-step button { width: 30px; height: 30px; border: none; border-radius: 50%; cursor: pointer; font-size: 1.05rem; line-height: 1; background: var(--surface-container-high); color: var(--on-surface); box-shadow: inset 0 0 0 1px var(--glass-rim-soft); }
+    .pk-step button:disabled { opacity: .35; cursor: not-allowed; }
+    .pk-step button:focus-visible { outline: 2px solid var(--on-surface); outline-offset: 2px; }
+    .pk-step output { min-width: 1.4ch; text-align: center; font-weight: 600; font-size: .9rem; }
+    .pk-pill.album-cta { order: -1; height: 38px; padding: 0 1.1rem; color: #3b2a00; background: linear-gradient(110deg, #f5d36b 0%, #fff3c4 35%, #f5d36b 50%, #d9a521 100%); background-size: 220% 100%; box-shadow: inset 0 0 0 1px rgba(160,112,0,.6), 0 3px 14px rgba(217,165,33,.5); animation: albumShine 3.2s linear infinite; }
+    .pk-pill.album-cta:hover { background: linear-gradient(110deg, #f5d36b 0%, #fff3c4 35%, #f5d36b 50%, #d9a521 100%); background-size: 220% 100%; color: #3b2a00; transform: translateY(-2px) scale(1.03); }
+    .pk-pill.album-cta .pk-gift { font-size: .42rem; letter-spacing: .14em; padding: .22rem .45rem; border-radius: 9999px; background: #3b2a00; color: #f5d36b; }
+    @keyframes albumShine { from { background-position: 100% 0; } to { background-position: -120% 0; } }
+    @media (prefers-reduced-motion: reduce) { .pk-pill, .pk-pill.sel, .pk-pill.gold, .pk-pill.album-cta, .pk-crew-row { animation: none; transition: none; } }
     #view-profile.app { padding-top: 1.5rem; }
   </style>
 </head>
@@ -204,10 +238,12 @@
 
   <!-- ===== SIGNED IN ===== -->
   <div class="app wide" id="view-profile" hidden>
+  
 
     <section class="acct-hero" id="acct-hero">
       <div class="acct-intro">
-        <div class="profile-head">
+        <svg class="aperture" viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true" focusable="false"><circle r="96"/><circle r="80" stroke-dasharray="2 7"/><g id="blade"><path d="M0-28 46-70 20-92"/></g><use href="#blade" transform="rotate(60)"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(240)"/><use href="#blade" transform="rotate(300)"/><circle r="28"/></svg>
+                <div class="profile-head">
           <div class="avatar" id="pf-avatar">?</div>
           <div class="grow"><strong id="pf-name" style="display:block;font-size:1rem;letter-spacing:-.02em;">Your account</strong><span class="small muted" id="pf-email" style="display:block;overflow:hidden;text-overflow:ellipsis;"></span></div>
           <button class="btn ghost sm" id="btn-signout" type="button">Sign out</button>
@@ -226,21 +262,86 @@
     </section>
 
     <div class="acct-stats">
-      <button class="stat" type="button" data-go="bookings"><span class="eyebrow">Bookings</span><span class="stat-n money" id="st-bk">–</span><span class="small muted" id="st-bk-sub"></span></button>
-      <button class="stat" type="button" data-go="invoices"><span class="eyebrow">Invoices</span><span class="stat-n money" id="st-inv">–</span><span class="small muted" id="st-inv-sub"></span></button>
-      <button class="stat" type="button" data-go="offers"><span class="eyebrow">Offers</span><span class="stat-n money" id="st-off">–</span><span class="small muted" id="st-off-sub"></span></button>
-      <a class="stat" href="milestones.html"><span class="eyebrow">Saved dates</span><span class="stat-n money" id="st-ms">–</span><span class="small muted" id="st-ms-sub"></span></a>
+      <button class="stat" type="button" data-go="bookings"><svg class="stat-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3" pathLength="1"/><path d="M3.5 10h17M8 3v4M16 3v4" pathLength="1"/></svg><span class="eyebrow">Bookings</span><span class="stat-n money" id="st-bk">–</span><span class="small muted" id="st-bk-sub"></span></button>
+      <button class="stat" type="button" data-go="invoices"><svg class="stat-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z" pathLength="1"/><path d="M9.2 8.5h5.6M9.2 12h5.6" pathLength="1"/></svg><span class="eyebrow">Invoices</span><span class="stat-n money" id="st-inv">–</span><span class="small muted" id="st-inv-sub"></span></button>
+      <button class="stat" type="button" data-go="offers"><svg class="stat-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.6 1.6 0 0 1 0 2.2l-6.5 6.5a1.6 1.6 0 0 1-2.2 0z" pathLength="1"/><circle cx="8" cy="8" r="1.4" pathLength="1"/></svg><span class="eyebrow">Offers</span><span class="stat-n money" id="st-off">–</span><span class="small muted" id="st-off-sub"></span></button>
+      <a class="stat" href="milestones.html"><svg class="stat-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10a4.2 4.2 0 0 1 7.5-2.6 4.2 4.2 0 0 1 7.5 2.6c0 5.4-7.5 10-7.5 10z" pathLength="1"/></svg><span class="eyebrow">Saved dates</span><span class="stat-n money" id="st-ms">–</span><span class="small muted" id="st-ms-sub"></span></a>
     </div>
 
     <div class="split">
-      <div class="col">
-        <div class="acct-tabs" id="acct-tabs" role="tablist">
-          <span class="acct-ink" id="acct-ink"></span>
-          <button class="acct-tab active" type="button" role="tab" data-tab="bookings">Bookings</button>
-          <button class="acct-tab" type="button" role="tab" data-tab="invoices">Invoices</button>
-          <button class="acct-tab" type="button" role="tab" data-tab="offers">Offers</button>
-          <button class="acct-tab" type="button" role="tab" data-tab="details">Details</button>
+      <div class="col sticky-col">
+        <aside class="card art-card" aria-label="Studio illustration">
+          <svg class="art-svg" viewBox="0 0 360 250" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <ellipse class="orbit" cx="180" cy="132" rx="160" ry="50" transform="rotate(-16 180 132)" stroke-dasharray="3 7" opacity=".5"/>
+            <circle r="4.5" fill="currentColor" stroke="none"><animateMotion dur="9s" repeatCount="indefinite" path="M-143,172 a160,50 -16 1,0 320,-80 a160,50 -16 1,0 -320,80"/></circle>
+            <g class="corner" stroke-width="2"><path d="M22 52V28a6 6 0 0 1 6-6h24" pathLength="1"/><path d="M338 52V28a6 6 0 0 0-6-6h-24" pathLength="1"/><path d="M22 198v24a6 6 0 0 0 6 6h24" pathLength="1"/><path d="M338 198v24a6 6 0 0 1-6 6h-24" pathLength="1"/></g>
+            <rect class="draw" x="56" y="78" width="248" height="134" rx="24" pathLength="1"/>
+            <path class="draw" d="M128 78l10-20h56l10 20" pathLength="1"/>
+            <rect class="draw" x="240" y="64" width="24" height="8" rx="4" pathLength="1"/>
+            <g class="lens">
+              <circle cx="180" cy="146" r="50"/><circle class="ring" cx="180" cy="146" r="38" stroke-dasharray="4 8"/><circle cx="180" cy="146" r="22"/>
+              <path d="M165 138a18 18 0 0 1 12-9" opacity=".8"/>
+            </g>
+            <g class="spark" transform="translate(274 104)"><path d="M0-9 2.4-2.4 9 0 2.4 2.4 0 9-2.4 2.4-9 0-2.4-2.4z" fill="currentColor" stroke="none"/></g>
+            <path class="draw" d="M76 104h22" pathLength="1"/>
+          </svg>
+          <div class="stack" style="gap:.35rem;">
+            <div class="eyebrow"><span class="dot pulse"></span><span>Your studio, in one place</span></div>
+            <h2 class="h-sec art-title">Every frame, remembered.</h2>
+            <p class="lead">Use the bar at the bottom of the screen to open your bookings, invoices, offers and details.</p>
+          </div>
+        </aside>
+      </div>
+      <div class="col sticky-col">
+        <form class="card stack" id="form-booking" novalidate style="gap:1rem;">
+      <div class="row between"><div class="row"><span class="material-symbols-outlined" style="font-size:18px;">event_available</span><h2 class="h-sec">Request a booking</h2></div><span class="eyebrow">New</span></div>
+      <p class="lead" style="margin-top:-.4rem;">We'll confirm on WhatsApp or phone, and the status below will update.</p>
+      <div class="f-group"><label class="f-label" for="bk-type">Event type</label>
+        <select class="f-select" id="bk-type">
+          <option value="">Select…</option>
+          <option>Wedding</option><option>Pre-wedding</option><option>Engagement</option>
+          <option>Haldi / Mehndi</option><option>Birthday</option><option>Family function</option>
+          <option>Portrait / Studio shoot</option><option>Other</option>
+        </select></div>
+      <div class="f-group" id="bk-other-group" hidden><label class="f-label" for="bk-other">Name this event <span aria-hidden="true">*</span></label><input class="f-input" id="bk-other" maxlength="60" placeholder="e.g. Naming ceremony, Housewarming…" autocomplete="off" /></div>
+      <div class="f-group"><label class="f-label" for="bk-date">Event date</label><input class="f-input" type="date" id="bk-date" /></div>
+      <div class="f-group">
+        <span class="f-label" id="pk-label">Package</span>
+        <div class="pk-box" role="group" aria-labelledby="pk-label">
+          <div class="pk-selected" id="pk-selected" aria-live="polite"><span class="pk-empty" id="pk-empty">Tap the options below to add them</span></div>
+          <div class="pk-crew" id="pk-crew" aria-live="polite" hidden></div>
+          <div class="pk-divider"></div>
+          <div class="pk-options" id="pk-options"></div>
+          <div class="pk-custom">
+            <input class="f-input" id="pk-custom" maxlength="40" placeholder="Something else? Type it here" autocomplete="off" />
+            <button class="btn sm soft" type="button" id="pk-add" style="flex-shrink:0;">Add</button>
+          </div>
         </div>
+      </div>
+      <div class="f-group"><label class="f-label" for="bk-place">Venue / place</label><input class="f-input" id="bk-place" maxlength="160" placeholder="Venue name and area" /></div>
+      <div class="f-group"><label class="f-label" for="bk-notes">Anything else? (optional)</label><textarea class="f-area" id="bk-notes" maxlength="600" rows="3"></textarea></div>
+      <button class="btn" type="submit"><span>Send request</span></button>
+    </form>
+
+    
+      </div>
+    </div>
+
+    
+  </div>
+  </main>
+
+  <!-- Account chrome lives OUTSIDE <main>: main's page-transition animation would otherwise trap position:fixed -->
+  <div id="acct-chrome" hidden>
+  <!-- decorative vector backdrop (purely visual) -->
+  <div class="acct-fx" id="acct-fx" aria-hidden="true"><div class="fx-sheet" id="fx-sheet"></div></div>
+    <div class="acct-backdrop" id="acct-backdrop"></div>
+    <section class="acct-sheet" id="acct-sheet" role="dialog" aria-modal="false" aria-labelledby="sheet-title" aria-hidden="true">
+      <header class="sheet-head">
+        <div class="eyebrow"><span class="dot"></span><span id="sheet-title">Your bookings</span></div>
+        <button class="icon-btn" id="sheet-close" type="button" aria-label="Close panel"><span class="material-symbols-outlined">close</span></button>
+      </header>
+      <div class="sheet-body" id="sheet-body">
         <section class="pane" id="pane-bookings" role="tabpanel">
     <div class="stack">
       <div class="eyebrow between"><span>Your bookings</span><span id="bk-count"></span></div>
@@ -279,29 +380,23 @@
     </form>
   </section>
       </div>
-      <div class="col sticky-col">
-        <form class="card stack" id="form-booking" novalidate style="gap:1rem;">
-      <div class="row between"><div class="row"><span class="material-symbols-outlined" style="font-size:18px;">event_available</span><h2 class="h-sec">Request a booking</h2></div><span class="eyebrow">New</span></div>
-      <p class="lead" style="margin-top:-.4rem;">We'll confirm on WhatsApp or phone, and the status below will update.</p>
-      <div class="f-group"><label class="f-label" for="bk-type">Event type</label>
-        <select class="f-select" id="bk-type">
-          <option value="">Select…</option>
-          <option>Wedding</option><option>Pre-wedding</option><option>Engagement</option>
-          <option>Haldi / Mehndi</option><option>Birthday</option><option>Family function</option>
-          <option>Portrait / Studio shoot</option><option>Other</option>
-        </select></div>
-      <div class="f-group"><label class="f-label" for="bk-date">Event date</label><input class="f-input" type="date" id="bk-date" /></div>
-      <div class="f-group"><label class="f-label" for="bk-package">Package</label><input class="f-input" id="bk-package" maxlength="120" placeholder="Photo + video, photos only, not sure…" /></div>
-      <div class="f-group"><label class="f-label" for="bk-place">Venue / place</label><input class="f-input" id="bk-place" maxlength="160" placeholder="Venue name and area" /></div>
-      <div class="f-group"><label class="f-label" for="bk-notes">Anything else? (optional)</label><textarea class="f-area" id="bk-notes" maxlength="600" rows="3"></textarea></div>
-      <button class="btn" type="submit"><span>Send request</span></button>
-    </form>
+    </section>
 
-    
-      </div>
-    </div>
+    <nav class="acct-dock" id="acct-dock" role="tablist" aria-label="Account sections" data-glass-lens=".acct-tab">
+      <button class="acct-tab" type="button" role="tab" aria-selected="false" data-tab="bookings">
+        <svg class="glass-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3" pathLength="1"/><path d="M3.5 10h17M8 3v4M16 3v4" pathLength="1"/><path d="m9.5 15 1.8 1.8 3.4-3.6" pathLength="1"/></svg><span>Bookings</span>
+      </button>
+      <button class="acct-tab" type="button" role="tab" aria-selected="false" data-tab="invoices">
+        <svg class="glass-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z" pathLength="1"/><path d="M9.2 8.5h5.6M9.2 12h5.6" pathLength="1"/></svg><span>Invoices</span>
+      </button>
+      <button class="acct-tab" type="button" role="tab" aria-selected="false" data-tab="offers">
+        <svg class="glass-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.6 1.6 0 0 1 0 2.2l-6.5 6.5a1.6 1.6 0 0 1-2.2 0z" pathLength="1"/><circle cx="8" cy="8" r="1.4" pathLength="1"/></svg><span>Offers</span>
+      </button>
+      <button class="acct-tab" type="button" role="tab" aria-selected="false" data-tab="details">
+        <svg class="glass-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3" pathLength="1"/><circle cx="9" cy="11" r="2.2" pathLength="1"/><path d="M5.8 16c.6-1.6 1.9-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3" pathLength="1"/></svg><span>Details</span>
+      </button>
+    </nav>
   </div>
-  </main>
 
   <!-- FOOTER -->
   <footer class="footer">
@@ -343,6 +438,7 @@
     function show(view) {
       ['auth', 'recovery', 'profile'].forEach(v => { $('view-' + v).hidden = v !== view; });
       $('auth-wrap').hidden = view === 'profile';
+      $('acct-chrome').hidden = view !== 'profile';
       msgEl.hidden = true;
     }
     function busy(form, on) { form.querySelectorAll('button[type=submit]').forEach(b => b.disabled = on); }
@@ -357,7 +453,7 @@
     if (!window.supabase || !window.KD) {
       msg('Could not load the sign-in service. Check your internet connection and refresh.', 'error');
     } else {
-      const { el, icon, inr, fmtDate, stagger } = KD;
+      const { el, icon, inr, fmtDate, stagger, MONTHS } = KD;
       const sb = KD.sb;
       const redirectTo = location.origin + location.pathname;
       let currentUser = null;
@@ -371,24 +467,33 @@
         const s = $(id + '-sub'); if (s) s.textContent = sub || '';
       }
 
-      // ---- tabs (sliding indicator) ----
+      // ---- bottom dock + slide-up sheet ----
       const tabBtns = Array.prototype.slice.call(document.querySelectorAll('.acct-tab'));
-      let curTab = 'bookings';
-      function moveInk() {
-        const on = tabBtns.find(t => t.dataset.tab === curTab), ink = $('acct-ink');
-        if (!on || !on.offsetWidth) return;
-        ink.style.width = on.offsetWidth + 'px'; ink.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+      const sheet = $('acct-sheet'), backdrop = $('acct-backdrop');
+      const TITLES = { bookings: 'Your bookings', invoices: 'Your invoices', offers: 'Member offers', details: 'Your details' };
+      let curTab = null;
+      sheet.inert = true;
+      function closeSheet() {
+        curTab = null;
+        tabBtns.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+        sheet.classList.remove('open'); backdrop.classList.remove('open');
+        sheet.setAttribute('aria-hidden', 'true'); sheet.inert = true;
       }
-      function goTab(name, scroll) {
+      function goTab(name, forceOpen) {
+        if (!forceOpen && curTab === name) return closeSheet();
         curTab = name;
-        tabBtns.forEach(t => { const on = t.dataset.tab === name; t.classList.toggle('active', on); t.setAttribute('aria-selected', on); });
+        tabBtns.forEach(t => { const on = t.dataset.tab === name; t.classList.toggle('active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
         document.querySelectorAll('.pane').forEach(p => { p.hidden = p.id !== 'pane-' + name; });
-        moveInk();
-        if (scroll) $('acct-tabs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        $('sheet-title').textContent = TITLES[name] || '';
+        $('sheet-body').scrollTop = 0;
+        sheet.inert = false; sheet.setAttribute('aria-hidden', 'false');
+        sheet.classList.add('open'); backdrop.classList.add('open');
       }
       tabBtns.forEach(t => (t.onclick = () => goTab(t.dataset.tab)));
       document.querySelectorAll('.stat[data-go]').forEach(b => (b.onclick = () => goTab(b.dataset.go, true)));
-      window.addEventListener('resize', moveInk);
+      $('sheet-close').onclick = closeSheet;
+      backdrop.onclick = closeSheet;
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && curTab) closeSheet(); });
       $('cta-book').onclick = e => {
         e.preventDefault();
         const f = $('form-booking'); f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
@@ -398,13 +503,22 @@
 
       // ---- slideshow of the studio's own uploaded photos ----
       const optimise = u => (u.indexOf('/upload/') > -1 && u.indexOf('/upload/f_auto') < 0) ? u.replace('/upload/', '/upload/f_auto,q_auto,w_1400,c_limit/') : u;
+      const FALLBACK_SLIDES = [
+        'https://res.cloudinary.com/drppdpiyi/image/upload/v1779953301/1_qcwtuy.jpg',
+        'https://res.cloudinary.com/drppdpiyi/image/upload/v1779953301/2_zpfc0n.jpg',
+        'https://res.cloudinary.com/drppdpiyi/image/upload/v1779953300/3_hvixoa.jpg',
+        'https://res.cloudinary.com/drppdpiyi/image/upload/v1779953298/4_ozq54v.jpg',
+        'https://res.cloudinary.com/drppdpiyi/image/upload/v1779953299/5_fhtcup.jpg',
+        'https://res.cloudinary.com/drppdpiyi/image/upload/v1779953302/6_mhqwri.jpg'
+      ];
       let slidesReady = false;
       async function loadSlides() {
         if (slidesReady) return; slidesReady = true;
         const box = $('slides');
-        const { data, error } = await sb.from('images').select('url,alt').order('created_at', { ascending: false }).limit(8);
-        const imgs = (data || []).filter(i => /^https:\/\//i.test(i.url || ''));
-        if (error || !imgs.length) { $('acct-hero').classList.add('no-slides'); return; }
+        const { data } = await sb.from('images').select('url,alt').order('created_at', { ascending: false }).limit(8);
+        let imgs = (data || []).filter(i => /^https:\/\//i.test(i.url || ''));
+        // nothing uploaded yet? fall back to the studio's gallery photos so the slideshow is never empty
+        if (!imgs.length) imgs = FALLBACK_SLIDES.map(u => ({ url: u, alt: '' }));
         let idx = 0, timer = null;
         const slides = imgs.map((im, i) => {
           const s = el('div', null, 'slide' + (i === 0 ? ' on' : ''), { 'aria-hidden': i === 0 ? 'false' : 'true' });
@@ -630,12 +744,117 @@
         });
         stagger(list);
       }
+      // ---- every booked date is also saved to "Saved dates" (a wedding becomes a yearly anniversary) ----
+      const DATE_RULES = {
+        'Wedding': ['anniversary', 'Wedding anniversary'],
+        'Engagement': ['anniversary', 'Engagement anniversary'],
+        'Birthday': ['birthday', 'Birthday'],
+        'Pre-wedding': ['other', 'Pre-wedding shoot'],
+        'Haldi / Mehndi': ['other', 'Haldi / Mehndi'],
+        'Family function': ['other', 'Family function'],
+        'Portrait / Studio shoot': ['other', 'Studio shoot']
+      };
+      async function saveBookedDate(type, dateStr) {
+        try {
+          const parts = String(dateStr).split('-').map(Number), m = parts[1], d = parts[2];
+          if (!m || !d) return null;
+          const rule = DATE_RULES[type] || ['other', String(type).slice(0, 60)], kind = rule[0], title = rule[1];
+          const { data: dup } = await sb.from('milestones').select('id').eq('kind', kind).eq('month', m).eq('day', d).eq('title', title).limit(1);
+          if (dup && dup.length) return null; // already saved, don't duplicate
+          const { error } = await sb.from('milestones').insert({ title, kind, month: m, day: d, notes: 'Added automatically from your booking' });
+          return error ? null : { title, m, d };
+        } catch (err) { return null; } // never block the booking itself
+      }
+      // ---- "Other" event: ask for a name ----
+      function syncOther() { $('bk-other-group').hidden = $('bk-type').value !== 'Other'; if (!$('bk-other-group').hidden) { stagger($('bk-other-group').parentNode, '#bk-other-group'); } }
+      $('bk-type').addEventListener('change', syncOther);
+
+      // ---- package pill picker ----
+      const PRESETS = ['Photo', 'Video', 'Drone', 'Reel', 'Album', 'Candid', 'Cinematic film', 'Highlights', 'Live stream', 'Same-day edit', 'Prints', 'Extra hours'];
+      let picked = []; // [{ label, preset }]
+      const has = name => picked.some(it => it.label.toLowerCase() === name.toLowerCase());
+      // free extras that come with an Album; they are derived, so they vanish the moment Album is removed
+      const ALBUM_FREEBIES = ['Mini album', 'Custom calendar', 'E-album'];
+      // crew sizes, only asked for when Photo / Video is in the package
+      const CREW = [{ key: 'photo', preset: 'Photo', noun: 'Photographers' }, { key: 'video', preset: 'Video', noun: 'Videographers' }];
+      let crew = { photo: 1, video: 1 };
+      const X_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>';
+      function packageLabels() {
+        const out = picked.map(it => {
+          const c = CREW.find(c => c.preset.toLowerCase() === it.label.toLowerCase());
+          return c ? it.label + ' (' + crew[c.key] + ' ' + (crew[c.key] === 1 ? c.noun.slice(0, -1) : c.noun).toLowerCase() + ')' : it.label;
+        });
+        if (has('Album')) ALBUM_FREEBIES.forEach(f => { if (!has(f)) out.push(f + ' (free with album)'); });
+        return out;
+      }
+      function renderCrew() {
+        const box = $('pk-crew'), active = CREW.filter(c => has(c.preset));
+        box.textContent = ''; box.hidden = !active.length;
+        active.forEach(c => {
+          const row = el('div', null, 'pk-crew-row');
+          row.appendChild(el('span', c.noun, '', {}));
+          const step = el('div', null, 'pk-step');
+          const minus = el('button', '\u2212', '', { type: 'button', 'aria-label': 'Fewer ' + c.noun.toLowerCase() });
+          const out = el('output', String(crew[c.key]), '', { 'aria-label': c.noun });
+          const plus = el('button', '+', '', { type: 'button', 'aria-label': 'More ' + c.noun.toLowerCase() });
+          minus.disabled = crew[c.key] <= 1; plus.disabled = crew[c.key] >= 10;
+          minus.onclick = () => { if (crew[c.key] > 1) { crew[c.key]--; renderCrew(); } };
+          plus.onclick = () => { if (crew[c.key] < 10) { crew[c.key]++; renderCrew(); } };
+          step.appendChild(minus); step.appendChild(out); step.appendChild(plus);
+          row.appendChild(step); box.appendChild(row);
+        });
+      }
+      function renderPackage() {
+        const sel = $('pk-selected'), opt = $('pk-options');
+        sel.textContent = ''; opt.textContent = '';
+        $('pk-empty') && $('pk-empty').remove();
+        if (!picked.length) sel.appendChild(el('span', 'Tap the options below to add them', 'pk-empty', { id: 'pk-empty' }));
+        picked.forEach((it, i) => {
+          const b = el('button', it.label, 'pk-pill sel', { type: 'button', 'aria-label': 'Remove ' + it.label });
+          const x = el('span', null, 'pk-x'); x.innerHTML = X_SVG; b.appendChild(x);
+          b.onclick = () => { picked.splice(i, 1); renderPackage(); };
+          sel.appendChild(b);
+        });
+        if (has('Album')) {
+          sel.appendChild(el('div', 'Free with your album', 'pk-gold-note'));
+          ALBUM_FREEBIES.filter(f => !has(f)).forEach(f => {
+            const g = el('span', f, 'pk-pill gold', { role: 'listitem', 'aria-label': f + ', free with album' });
+            g.appendChild(el('span', 'Free', 'pk-free'));
+            sel.appendChild(g);
+          });
+        }
+        PRESETS.filter(p => !has(p)).forEach(p => {
+          const isAlbum = p === 'Album';
+          const b = el('button', p, 'pk-pill' + (isAlbum ? ' album-cta' : ''), { type: 'button' });
+          if (isAlbum) { b.setAttribute('aria-label', 'Album, comes with 3 free gifts'); b.appendChild(el('span', '3 free gifts', 'pk-gift')); }
+          b.onclick = () => { picked.push({ label: p, preset: true }); renderPackage(); };
+          opt.appendChild(b);
+        });
+        renderCrew();
+      }
+      function addCustomItem() {
+        const inp = $('pk-custom'), v = inp.value.trim().replace(/\s+/g, ' ').replace(/,/g, ' ').trim();
+        if (!v) return;
+        if (picked.length >= 20) return msg('That is plenty! You can mention more in the notes.', 'error');
+        if (!picked.some(it => it.label.toLowerCase() === v.toLowerCase())) picked.push({ label: v, preset: false });
+        inp.value = ''; renderPackage(); inp.focus();
+      }
+      $('pk-add').onclick = addCustomItem;
+      $('pk-custom').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addCustomItem(); } });
+      renderPackage();
+
       $('bk-date').min = new Date().toISOString().slice(0, 10);
       $('form-booking').onsubmit = async e => {
         e.preventDefault();
         if (!currentUser) return;
-        const type = $('bk-type').value, date = $('bk-date').value, place = $('bk-place').value.trim();
-        if (!type || !date || !place) return msg('Please choose the event type, date and venue.', 'error');
+        const baseType = $('bk-type').value, date = $('bk-date').value, place = $('bk-place').value.trim();
+        if (!baseType || !date || !place) return msg('Please choose the event type, date and venue.', 'error');
+        const otherName = $('bk-other').value.trim().replace(/\s+/g, ' ');
+        if (baseType === 'Other' && !otherName) { $('bk-other').focus(); return msg('Please tell us what the event is.', 'error'); }
+        const type = baseType === 'Other' ? otherName : baseType; // custom events are saved under their own name
+        // add a half-typed custom package item so it is not lost
+        if ($('pk-custom').value.trim()) addCustomItem();
+        const packageText = packageLabels().join(', ');
         const phone = $('pf-phone').value.trim();
         if (!phone) { goTab('details'); $('pf-phone').focus(); return msg('Please add your phone number in Details, save it, then send the request.', 'error'); }
         busy(e.target, true);
@@ -644,14 +863,18 @@
           customer_phone: phone,
           customer_email: currentUser.email,
           event_type: type, event_date: date,
-          package: $('bk-package').value.trim() || null,
+          package: packageText || null,
           place, notes: $('bk-notes').value.trim() || null
         });
         busy(e.target, false);
         if (error) return msg('Could not send the request: ' + friendly(error), 'error');
-        e.target.reset();
-        msg('Request sent! We will confirm it shortly.', 'ok');
+        const saved = await saveBookedDate(type, date);
+        e.target.reset(); picked = []; crew = { photo: 1, video: 1 }; renderPackage(); syncOther();
+        msg(saved
+          ? 'Request sent! We also saved “' + saved.title + '” (' + saved.d + ' ' + MONTHS[saved.m - 1] + ') to your saved dates.'
+          : 'Request sent! We will confirm it shortly.', 'ok');
         loadBookings();
+        if (saved) loadSaved();
       };
 
       async function loadSaved() {
@@ -661,7 +884,7 @@
       async function loadStudioChat() {
         try { const st = await KD.getSettings(); if (st.studio_phone) $('cta-wa').href = KD.waLink(st.studio_phone, 'Hi, I have a question about my booking.'); } catch (e) {}
       }
-      function refreshAll() { loadProfile(); loadInvoices(); loadBookings(); loadOffers(); loadSaved(); loadStudioChat(); loadSlides(); setTimeout(moveInk, 60); }
+      function refreshAll() { loadProfile(); loadInvoices(); loadBookings(); loadOffers(); loadSaved(); loadStudioChat(); loadSlides(); }
 
       // ---- session state ----
       sb.auth.onAuthStateChange((event, session) => {
@@ -670,14 +893,42 @@
         if (session) {
           const first = $('view-profile').hidden;
           show('profile');
-          if (first) stagger($('view-profile'), ':scope > *');
+          if (first) stagger($('view-profile'), ':scope > :not(.acct-fx):not(.acct-dock):not(.acct-sheet):not(.acct-backdrop)');
           setTimeout(refreshAll, 0);
-        } else { show('auth'); }
+        } else { closeSheet(); show('auth'); }
         if (location.hash.includes('access_token') || location.search.includes('code=')) {
           history.replaceState(null, '', location.pathname);
         }
       });
     }
+  </script>
+
+  <script>
+    /* contact-sheet backdrop: faint film frames, parallax on scroll only */
+    (function () {
+      const sheet = document.getElementById('fx-sheet'); if (!sheet) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const W = 150, H = 100, GAP = 18;
+      function build() {
+        const cols = Math.ceil(innerWidth / (W + GAP)) + 1, rows = Math.min(14, Math.ceil(innerHeight * 1.9 / (H + GAP)));
+        sheet.style.gridTemplateColumns = 'repeat(' + cols + ', ' + W + 'px)';
+        sheet.style.gridAutoRows = H + 'px';
+        sheet.textContent = '';
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < cols * rows; i++) {
+          const f = document.createElement('i'); f.className = 'fx-frame' + ((i * 7 + 3) % 17 === 0 ? ' pick' : '');
+          f.dataset.n = String(i % 36 + 1).padStart(2, '0') + (i % 2 ? 'A' : '');
+          frag.appendChild(f);
+        }
+        sheet.appendChild(frag);
+      }
+      let t; build();
+      addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 200); });
+      if (reduce) return;
+      let ticking = false;
+      function apply() { sheet.style.transform = 'translate3d(0,' + (-(scrollY * 0.14)).toFixed(1) + 'px,0)'; ticking = false; }
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(apply); } }, { passive: true });
+    })();
   </script>
 </body>
 
