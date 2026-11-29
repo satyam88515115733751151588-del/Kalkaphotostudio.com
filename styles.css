@@ -1198,3 +1198,62 @@ h1, h2, h3, .font-headline, .font-serif { font-family: 'Noto Serif', serif; }
 [data-theme="dark"] .navbar-links a .glass-icon { filter: drop-shadow(0 1px 4px rgba(0,0,0,0.6)); }
 
 .glass-field--area > .glass-icon { top: 1.1rem; }
+
+
+/* ============================================
+   ACCOUNT BUTTON — round glass bubble left of the navbar
+   ============================================ */
+.navbar > .navbar-account {
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 0;
+  width: 58px;
+  height: 58px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  background: var(--glass-fill);
+  box-shadow:
+    var(--glass-shadow),
+    0 0 0 0.5px var(--glass-edge),
+    inset 0 0 0 1px var(--glass-rim-soft),
+    inset 0 1.5px 1px var(--glass-rim),
+    inset 0 -1px 1px var(--glass-rim-soft);
+  transition: color 0.25s, transform 0.35s var(--spring), box-shadow 0.4s;
+}
+.navbar-account::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0) 50%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+[data-theme="dark"] .navbar-account::before { opacity: 0.35; }
+.navbar-account .glass-icon { width: 28px; height: 28px; stroke-width: 1.4; position: relative; }
+.navbar > .navbar-account:hover { color: var(--on-surface); transform: scale(1.06); }
+.navbar-account:focus-visible { outline: 2px solid var(--on-surface); outline-offset: 3px; }
+
+/* Not enough room beside the pill: tuck the button inside, at its left end */
+@media (max-width: 1359px) {
+  .navbar { padding-left: 10px; }
+  .navbar > .navbar-account {
+    position: relative;
+    right: auto;
+    width: 38px;
+    height: 38px;
+    margin-right: 12px;
+    flex-shrink: 0;
+    box-shadow: inset 0 0 0 1px var(--glass-rim-soft), inset 0 1px 1px var(--glass-rim);
+  }
+  .navbar-account::before { display: none; }
+  .navbar-account .glass-icon { width: 20px; height: 20px; stroke-width: 1.6; }
+}
+@media (max-width: 1080px) {
+  .navbar { padding-left: 7px; }
+  .navbar > .navbar-account { width: 34px; height: 34px; margin-right: 10px; }
+}
