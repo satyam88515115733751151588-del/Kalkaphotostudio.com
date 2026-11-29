@@ -68,14 +68,14 @@
   </div>
 
 
-  <main class="app" id="inv-root">
+  <main class="app wide" id="inv-root">
     <div id="inv-load" class="stack">
       <div class="skeleton" style="height:110px"></div>
       <div class="skeleton" style="height:210px"></div>
       <div class="skeleton" style="height:260px"></div>
     </div>
     <div id="inv-msg" class="card" hidden></div>
-    <div id="inv" class="app" style="padding:0;" hidden></div>
+    <div id="inv" class="app wide" style="padding:0;" hidden></div>
   </main>
 
   <!-- FOOTER -->
@@ -177,6 +177,11 @@
     card.appendChild(sp); root.appendChild(card);
   }
 
+  // two-column on desktop: ledger left, payment right (stacked on phones via order)
+  const split = el('div', null, 'split'), colL = el('div', null, 'col'), colR = el('div', null, 'col sticky-col');
+  const put = (col, node, order) => { node.style.order = order; col.appendChild(node); };
+  split.appendChild(colL); split.appendChild(colR);
+
   // ---- balance card ----
   const bal = el('div', null, 'card glass sheen');
   const bh = el('div', null, 'eyebrow between');
@@ -203,7 +208,7 @@
     bal.appendChild(pay);
     bal.appendChild(el('p', 'On a computer? Scan the QR code below with any UPI app.', 'small muted no-print', { style: 'margin-top:.6rem;text-align:center;' }));
   }
-  root.appendChild(bal);
+  put(colR, bal, 1);
 
   // ---- ledger ----
   const led = el('div', null, 'card lowest');
@@ -235,7 +240,7 @@
   tl.appendChild(el('span', 'Invoice total ' + inr(total), 'eyebrow'));
   tl.appendChild(el('span', paid ? 'Net balance cleared' : 'Net balance due', 'eyebrow', { style: 'color:var(--on-surface)' }));
   tr.appendChild(tl); tr.appendChild(el('span', inr(balance), 'money', { style: 'font-size:1.05rem;color:var(--on-surface);' }));
-  led.appendChild(tr); root.appendChild(led);
+  led.appendChild(tr); put(colL, led, 2);
 
   // ---- UPI QR (zero fee, manual confirmation) ----
   if (canUpi) {
@@ -272,7 +277,7 @@
     body.appendChild(el('p', 'The studio confirms each UPI payment manually, so this page updates once it has been verified.', 'small muted', { style: 'text-align:center;' }));
     inner.appendChild(body); card.appendChild(dr);
     tg.onclick = () => { const o = dr.classList.toggle('open'); chev.classList.toggle('open', o); tg.setAttribute('aria-expanded', o); };
-    root.appendChild(card);
+    put(colR, card, 3);
   }
 
   // ---- notes ----
@@ -281,7 +286,7 @@
     const n = el('div', null, 'stack', { style: 'text-align:center;padding:0 .5rem;' });
     n.appendChild(el('div', null, 'divider'));
     notes.forEach((t) => n.appendChild(el('p', t, 'small muted')));
-    root.appendChild(n);
+    put(colL, n, 4);
   }
 
   // ---- actions ----
@@ -294,7 +299,8 @@
   }
   const back = el('a', null, 'text-btn', { href: 'login.html', style: 'align-self:center;margin-top:.4rem;' });
   back.appendChild(icon('arrow_back', '')); back.lastChild.style.fontSize = '14px'; back.appendChild(document.createTextNode(' My account')); act.appendChild(back);
-  root.appendChild(act);
+  put(colR, act, 5);
+  root.appendChild(split);
 
   // ---- reveal with animation ----
   $('inv-load').hidden = true; root.hidden = false;

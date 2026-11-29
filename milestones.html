@@ -68,12 +68,12 @@
   </div>
 
 
-  <main class="app" id="ms-root">
+  <main class="app wide" id="ms-root">
     <div id="ms-load" class="stack">
       <div class="skeleton" style="height:100px"></div><div class="skeleton"></div><div class="skeleton"></div>
     </div>
     <div id="ms-msg" class="card" hidden></div>
-    <div id="ms" class="app" style="padding:0;" hidden>
+    <div id="ms" class="app wide" style="padding:0;" hidden>
 
       <div class="stack">
         <div class="eyebrow"><span class="dot pulse"></span><span>Saved dates &amp; reminders</span></div>
@@ -81,20 +81,24 @@
         <p class="lead">Save birthdays and anniversaries. If you allow it, the studio will message you before the day with ideas and offers.</p>
       </div>
 
-      <div class="card glass sheen">
-        <div class="row between">
-          <div class="stack" style="gap:.2rem;">
-            <span class="eyebrow">Saved</span>
-            <span class="h-sec" id="ms-count">0 moments</span>
+      <div class="card glass sheen banner">
+        <div class="row between" style="align-items:flex-end;">
+          <div class="stack" style="gap:.3rem;">
+            <span class="eyebrow">Your saved dates</span>
+            <span class="h-sec banner-count" id="ms-count">0 moments</span>
           </div>
           <span class="pill" id="ms-consent-pill">Reminders off</span>
         </div>
       </div>
 
+      <div class="split">
+      <div class="col">
       <div class="stack">
         <div class="eyebrow between"><span>Registered dates</span><span id="ms-next"></span></div>
         <div id="ms-list" class="stack"></div>
       </div>
+      </div>
+      <div class="col sticky-col">
 
       <form class="card stack" id="ms-form" novalidate style="gap:1rem;">
         <div class="row between">
@@ -109,7 +113,7 @@
             <option value="other">Other occasion</option>
           </select></div>
         <div class="f-group"><label class="f-label" for="ms-title">Whose / what is it?</label>
-          <input class="f-input" id="ms-title" maxlength="80" placeholder="e.g. Our anniversary, Aarav's birthday" /></div>
+          <input class="f-input" id="ms-title" maxlength="80" placeholder="e.g. Our anniversary" /></div>
         <div class="f-grid">
           <div class="f-group"><label class="f-label" for="ms-day">Day</label><select class="f-select" id="ms-day"></select></div>
           <div class="f-group"><label class="f-label" for="ms-month">Month</label><select class="f-select" id="ms-month"></select></div>
@@ -137,6 +141,8 @@
           <span class="small muted">Yes, Kalka digital may contact me on WhatsApp about the dates I save here, and send occasional studio offers.</span>
         </label>
         <p class="small muted">We keep only the dates you add on this page, together with the name and phone number in your account. They are used only to message you about your occasions and offers, and only if you tick the box above. You can delete any date or untick the box at any time.</p>
+      </div>
+      </div>
       </div>
 
       <a class="text-btn" href="login.html" style="align-self:center;"><span class="material-symbols-outlined" style="font-size:14px;">arrow_back</span> My account</a>
@@ -192,7 +198,10 @@
   // selects
   for (let d = 1; d <= 31; d++) $('ms-day').appendChild(el('option', String(d), null, { value: d }));
   MONTHS.forEach((m, i) => $('ms-month').appendChild(el('option', m, null, { value: i + 1 })));
-  const now = new Date(); $('ms-day').value = now.getDate(); $('ms-month').value = now.getMonth() + 1;
+  // start empty: customers choose their own day and month
+  $('ms-day').insertBefore(el('option', 'Day', null, { value: '' }), $('ms-day').firstChild);
+  $('ms-month').insertBefore(el('option', 'Month', null, { value: '' }), $('ms-month').firstChild);
+  $('ms-day').required = true; $('ms-month').required = true; $('ms-day').value = ''; $('ms-month').value = '';
 
   let items = [], editingId = null, consent = false;
 
@@ -244,7 +253,7 @@
 
   function resetForm() {
     editingId = null; $('ms-form').reset(); $('ms-kind').value = 'anniversary';
-    $('ms-day').value = now.getDate(); $('ms-month').value = now.getMonth() + 1;
+    $('ms-day').value = ''; $('ms-month').value = '';
     $('ms-form-title').textContent = 'Add a date'; $('ms-form-tag').textContent = 'New';
     $('ms-save').firstChild.textContent = 'Save date'; $('ms-cancel').hidden = true;
   }
@@ -269,6 +278,7 @@
     e.preventDefault();
     const title = $('ms-title').value.trim(), day = +$('ms-day').value, month = +$('ms-month').value;
     if (!title) return toast('Please add a name for this date', 'error');
+    if (!day || !month) return toast('Please choose the day and month', 'error');
     if (new Date(2024, month - 1, day).getMonth() !== month - 1) return toast('That day does not exist in ' + MONTHS[month - 1], 'error');
     if (!editingId && items.length >= MAX) return toast('You can save up to ' + MAX + ' dates', 'error');
     const style = (document.querySelector('input[name="ms-style"]:checked') || {}).value || null;

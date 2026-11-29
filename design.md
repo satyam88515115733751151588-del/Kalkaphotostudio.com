@@ -248,7 +248,7 @@ Separate, utilitarian style: pill tabs (Images, Videos, Sections, Bookings, Offe
 
 These pages share `assets/app.css` and `assets/app.js` and open in **dark mode by default** (a visitor's saved light/dark choice still wins).
 
-- **Layout:** a single column, max `520px`, `1.25rem` side padding, sections stacked with `1.25rem` gaps.
+- **Layout:** a single column, max `520px`, `1.25rem` side padding, sections stacked with `1.25rem` gaps. From `1024px` up, `.app.wide` opens to `1180px` and `.split` becomes two columns (7fr / 5fr); the right `.col.sticky-col` stays in view while scrolling.
 - **Heading pattern:** small uppercase eyebrow (optionally with a pulsing dot) → serif headline with one italic word → one-line lead in `--on-surface-variant`.
 - **Classes to reuse:** `.card` (`.lowest`, `.glass`, `.sheen`, `.lift`), `.pill` (`.ok`, `.warn`, `.bad`, `.solid`), `.chip`, `.btn` (`.soft`, `.ghost`, `.sm`), `.f-input` / `.f-select` / `.f-area`, `.chip-radios`, `.toggle`, `.check-row`, `.stepper`, `.ledger-item`, `.total-row`, `.drawer`, `.qr-frame`, `.toast`, `.skeleton`.
 - **Money:** Noto Serif, Indian grouping (`₹1,00,000`), balances count up on load.
