@@ -377,7 +377,7 @@
     /* ---- JOURNAL ---- */
     .journal-section {
       padding: 4rem var(--px);
-      background: #fff;
+      background: var(--surface-container-lowest);
     }
 
     .journal-header {
@@ -498,6 +498,20 @@
       letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--on-surface-variant);
+    }
+
+    /* Dark mode: camera photos have white backgrounds, so keep the cards light
+       so the cameras stay visible while the section itself follows the dark theme */
+    [data-theme="dark"] .journal-card {
+      background: #f1f1f1;
+    }
+
+    [data-theme="dark"] .journal-card:hover {
+      background: #ffffff;
+    }
+
+    [data-theme="dark"] .journal-card .gear-name {
+      color: #333;
     }
 
     .journal-img {
