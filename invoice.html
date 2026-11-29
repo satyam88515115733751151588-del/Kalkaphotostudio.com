@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice — Kalka digital</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="favicon.ico">
+  <script>if (!localStorage.getItem('kd-theme')) document.documentElement.setAttribute('data-theme', 'dark');</script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="assets/app.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="login.html" class="navbar-account" aria-label="Account" title="Account">
+      <svg class="glass-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5"/></svg>
+    </a>
+    <a href="index.html" class="navbar-brand">Kalka digital</a>
+    <div class="navbar-links">
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="wedding-gallery.html">Wedding</a>
+      <a href="family-functions.html">Family</a>
+      <a href="haldi-mehndi.html">Haldi/Mehndi</a>
+      <a href="video-gallery.html">Films</a>
+      <a href="about.html" >About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="navbar-controls">
+      <a href="contact.html" class="btn-book">Book a Session</a>
+      <button class="theme-toggle" aria-label="Toggle dark mode">
+        <span class="material-symbols-outlined icon-sun">light_mode</span>
+        <span class="material-symbols-outlined icon-moon">dark_mode</span>
+      </button>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="menu-toggle-box">
+          <span class="menu-toggle-inner"></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay">
+    <div class="mobile-menu-drawer">
+      <div class="mobile-menu-links">
+        <a href="index.html" class="mobile-link">Home</a>
+        <a href="gallery.html" class="mobile-link">Gallery</a>
+        <a href="wedding-gallery.html" class="mobile-link">Wedding</a>
+        <a href="family-functions.html" class="mobile-link">Family</a>
+        <a href="haldi-mehndi.html" class="mobile-link">Haldi/Mehndi</a>
+        <a href="video-gallery.html" class="mobile-link">Films</a>
+        <a href="about.html" class="mobile-link">About</a>
+        <a href="contact.html" class="mobile-link">Contact</a>
+      </div>
+      <div class="mobile-drawer-footer">
+        <a href="contact.html" class="btn-book-mobile">Book a Session</a>
+        <button class="mobile-theme-toggle" aria-label="Toggle dark mode">
+          <span class="material-symbols-outlined icon-sun">light_mode</span>
+          <span class="material-symbols-outlined icon-moon">dark_mode</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <main class="app" id="inv-root">
+    <div id="inv-load" class="stack">
+      <div class="skeleton" style="height:110px"></div>
+      <div class="skeleton" style="height:210px"></div>
+      <div class="skeleton" style="height:260px"></div>
+    </div>
+    <div id="inv-msg" class="card" hidden></div>
+    <div id="inv" class="app" style="padding:0;" hidden></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div>
+      <div class="footer-brand">Kalka digital</div>
+      <p>© 2026 Kalka digital. All Rights Reserved.</p>
+    </div>
+    <div>
+      <span class="footer-heading">Directory</span>
+      <a href="https://www.instagram.com/kalka.studio1999/" target="_blank">Instagram</a> <a
+        href="https://www.youtube.com/@KalkaStudio" target="_blank">Youtube</a><a
+        href="https://www.justdial.com/Delhi/Kalka-Digital-Photo-Studio-Khanpur/011PXX11-XX11-141117175737-Z3Q6_BZDET?auto=1&trkid=2305672264&term=kalka%20studio%20khanpur"
+        target="_blank">Just Dial</a><a href="https://maps.app.goo.gl/UT1yKP69UiYti4FJ9" target="_blank">Google Maps</a>
+    </div>
+    <div>
+      <span class="footer-heading">Contact</span>
+      <span>kalkastd@gmail.com</span>
+      <span style="margin-top:1rem;">Newsletter</span>
+      <div class="footer-newsletter">
+        <input type="email" placeholder="EMAIL ADDRESS" />
+        <button class="material-symbols-outlined">trending_flat</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/qrcode.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+
+(async function () {
+  const { sb, el, icon, inr, fmtDate, waLink, stagger, countUp, getSettings, upiUri, renderQr, copy } = KD;
+  const $ = (id) => document.getElementById(id);
+
+  function showMsg(title, text, link) {
+    $('inv-load').hidden = true; $('inv').hidden = true;
+    const box = $('inv-msg'); box.hidden = false; box.textContent = '';
+    box.className = 'card empty rise';
+    box.appendChild(el('h1', title, 'h-sec'));
+    box.appendChild(el('p', text, 'lead', { style: 'margin:.6rem 0 1.1rem;' }));
+    if (link) box.appendChild(el('a', link.label, 'btn', { href: link.href }));
+  }
+
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return showMsg('Sign in to view your invoice', 'Invoices are private to your account.', { href: 'login.html', label: 'Sign in' });
+  const id = new URLSearchParams(location.search).get('id');
+  if (!id) return showMsg('No invoice selected', 'Open an invoice from your account page.', { href: 'login.html', label: 'Go to my account' });
+
+  const [{ data: inv, error }, st] = await Promise.all([
+    sb.from('invoices').select('*').eq('id', id).maybeSingle(),
+    getSettings()
+  ]);
+  if (error || !inv) return showMsg('Invoice not found', 'It may not be shared with this account yet. Please check with the studio.', { href: 'login.html', label: 'Go to my account' });
+
+  let booking = null;
+  if (inv.booking_id) booking = (await sb.from('bookings').select('status').eq('id', inv.booking_id).maybeSingle()).data;
+
+  const items = Array.isArray(inv.items) ? inv.items : [];
+  const total = Number(inv.total) || 0;
+  const advance = Number(inv.advance_amount) || 0;
+  const paid = inv.status === 'Paid';
+  const cancelled = inv.status === 'Cancelled';
+  const balance = paid || cancelled ? 0 : Math.max(0, total - advance);
+  const studioPhone = st.studio_phone || '';
+  const root = $('inv'); root.textContent = '';
+
+  // ---- header ----
+  const head = el('div', null, 'stack');
+  const top = el('div', null, 'eyebrow between');
+  top.appendChild(el('span', 'Invoice #' + inv.invoice_no));
+  top.appendChild(el('span', 'Issued ' + fmtDate(inv.issued_at)));
+  head.appendChild(top);
+  const h1 = el('h1', 'Booking ', 'h-display'); h1.appendChild(el('em', 'settlement')); head.appendChild(h1);
+  if (studioPhone) {
+    const r = el('div', null, 'eyebrow');
+    r.appendChild(el('span', 'Studio dispatch:'));
+    const a = el('a', studioPhone, 'inline', { href: waLink(studioPhone), target: '_blank', rel: 'noopener noreferrer' });
+    r.appendChild(a); head.appendChild(r);
+  }
+  root.appendChild(head);
+
+  // ---- progress (from the linked booking) ----
+  if (booking && booking.status !== 'Cancelled') {
+    const STEPS = ['Requested', 'Confirmed', 'Shoot done', 'Delivered'];
+    const idx = STEPS.indexOf(booking.status);
+    const card = el('div', null, 'card lowest');
+    const hd = el('div', null, 'eyebrow between');
+    hd.appendChild(el('span', 'Booking progress'));
+    hd.appendChild(el('span', 'Step ' + String(idx + 1).padStart(2, '0') + ' / 04', null, { style: 'color:var(--on-surface)' }));
+    card.appendChild(hd);
+    const sp = el('div', null, 'stepper', { style: 'margin-top:.9rem;' });
+    STEPS.forEach((s, i) => {
+      const x = el('div', null, 'st' + (i <= idx ? ' done' : ''), { style: '--i:' + i });
+      const bar = el('div', null, 'bar'); bar.appendChild(document.createElement('i'));
+      x.appendChild(bar); x.appendChild(el('span', s, 'lbl')); sp.appendChild(x);
+    });
+    card.appendChild(sp); root.appendChild(card);
+  }
+
+  // ---- balance card ----
+  const bal = el('div', null, 'card glass sheen');
+  const bh = el('div', null, 'eyebrow between');
+  bh.appendChild(el('span', cancelled ? 'Invoice status' : 'Balance payable'));
+  const pill = el('span', null, 'pill ' + (paid ? 'ok' : cancelled ? 'bad' : 'warn'));
+  if (!paid && !cancelled) pill.appendChild(el('span', null, 'dot pulse'));
+  if (paid) pill.appendChild(icon('check_circle', ''));
+  pill.appendChild(document.createTextNode(paid ? 'Paid in full' : cancelled ? 'Cancelled' : 'Payment pending'));
+  bh.appendChild(pill); bal.appendChild(bh);
+  const amt = el('div', null, 'row', { style: 'align-items:baseline;margin-top:.9rem;gap:.4rem;' });
+  const amtN = el('span', inr(0), 'money', { style: 'font-size:2.3rem;line-height:1.1;color:var(--on-surface);' });
+  amt.appendChild(amtN); amt.appendChild(el('span', 'INR', 'eyebrow')); bal.appendChild(amt);
+  if (paid) {
+    bal.appendChild(el('p', 'Payment received' + (inv.paid_at ? ' on ' + fmtDate(inv.paid_at) : '') + (inv.paid_ref ? ' · Ref ' + inv.paid_ref : '') + '. Thank you!', 'lead', { style: 'margin-top:.4rem;' }));
+  } else if (!cancelled && inv.due_date) {
+    const p = el('p', 'Settlement deadline: ', 'lead', { style: 'margin-top:.4rem;' });
+    p.appendChild(el('span', fmtDate(inv.due_date), null, { style: 'color:var(--on-surface);font-weight:500;' })); bal.appendChild(p);
+  }
+  const vpa = (st.upi_vpa || '').trim();
+  const canUpi = inv.show_upi && st.upi_enabled !== false && (vpa || st.upi_qr_url) && balance > 0 && !cancelled;
+  if (canUpi && vpa) {
+    const pay = el('a', null, 'btn no-print', { href: upiUri({ vpa, name: st.payee_name, amount: balance, note: inv.invoice_no }), style: 'margin-top:1.1rem;' });
+    pay.appendChild(el('span', 'Pay ' + inr(balance) + ' with UPI app')); pay.appendChild(icon('arrow_outward', ''));
+    bal.appendChild(pay);
+    bal.appendChild(el('p', 'On a computer? Scan the QR code below with any UPI app.', 'small muted no-print', { style: 'margin-top:.6rem;text-align:center;' }));
+  }
+  root.appendChild(bal);
+
+  // ---- ledger ----
+  const led = el('div', null, 'card lowest');
+  const lh = el('div', null, 'stack', { style: 'margin-bottom:.9rem;gap:.25rem;' });
+  lh.appendChild(el('span', 'Commission ledger', 'eyebrow'));
+  lh.appendChild(el('h2', inv.event_title || 'Booking', 'h-sec', { style: 'margin-top:.3rem;' }));
+  const meta = [inv.venue, inv.event_date ? fmtDate(inv.event_date) : ''].filter(Boolean).join(' · ');
+  if (meta) lh.appendChild(el('span', meta, 'small muted'));
+  if (inv.client_name) lh.appendChild(el('span', 'Billed to ' + inv.client_name, 'small muted'));
+  led.appendChild(lh);
+  const list = el('div', null, 'stack');
+  items.forEach((it) => {
+    const r = el('div', null, 'ledger-item'); const l = el('div', null, 'grow');
+    l.appendChild(el('div', it.title, 't'));
+    if (it.detail) l.appendChild(el('div', it.detail, 'd'));
+    r.appendChild(l); r.appendChild(el('span', inr(it.amount), 'a money')); list.appendChild(r);
+  });
+  if (!items.length) list.appendChild(el('p', 'No line items on this invoice.', 'empty'));
+  if (advance > 0) {
+    const r = el('div', null, 'ledger-item minus'); const l = el('div', null, 'grow');
+    l.appendChild(el('div', 'Advance received', 't'));
+    const d = [inv.advance_ref ? 'Ref ' + inv.advance_ref : '', inv.advance_date ? fmtDate(inv.advance_date) : ''].filter(Boolean).join(' · ');
+    if (d) l.appendChild(el('div', d, 'd'));
+    r.appendChild(l); r.appendChild(el('span', '−' + inr(advance), 'a money')); list.appendChild(r);
+  }
+  led.appendChild(list);
+  const tr = el('div', null, 'total-row', { style: 'margin-top:.8rem;' });
+  const tl = el('div', null, 'stack', { style: 'gap:.2rem;' });
+  tl.appendChild(el('span', 'Invoice total ' + inr(total), 'eyebrow'));
+  tl.appendChild(el('span', paid ? 'Net balance cleared' : 'Net balance due', 'eyebrow', { style: 'color:var(--on-surface)' }));
+  tr.appendChild(tl); tr.appendChild(el('span', inr(balance), 'money', { style: 'font-size:1.05rem;color:var(--on-surface);' }));
+  led.appendChild(tr); root.appendChild(led);
+
+  // ---- UPI QR (zero fee, manual confirmation) ----
+  if (canUpi) {
+    const card = el('div', null, 'card');
+    const hd = el('div', null, 'row between');
+    const hl = el('div', null, 'row');
+    hl.appendChild(icon('qr_code_2', '')); hl.firstChild.style.fontSize = '22px';
+    const ht = el('div', null, 'stack', { style: 'gap:.2rem;' });
+    ht.appendChild(el('span', 'Zero-fee UPI', 'eyebrow', { style: 'color:var(--on-surface)' }));
+    ht.appendChild(el('span', 'Scan the QR or copy the UPI ID', 'small muted'));
+    hl.appendChild(ht); hd.appendChild(hl);
+    const tg = el('button', null, 'icon-btn no-print', { type: 'button', 'aria-label': 'Show or hide payment details', 'aria-expanded': 'true' });
+    const chev = icon('expand_more', 'chev open'); tg.appendChild(chev); hd.appendChild(tg);
+    card.appendChild(hd);
+
+    const dr = el('div', null, 'drawer open'); const inner = el('div'); dr.appendChild(inner);
+    const body = el('div', null, 'stack', { style: 'padding-top:1.2rem;align-items:stretch;' });
+    const qf = el('div', null, 'qr-frame');
+    if (st.upi_qr_url && /^https:\/\//i.test(st.upi_qr_url)) {
+      qf.appendChild(el('img', null, null, { src: st.upi_qr_url, alt: 'Studio UPI QR code' }));
+    } else { renderQr(qf, upiUri({ vpa, name: st.payee_name, amount: balance, note: inv.invoice_no })); }
+    body.appendChild(qf);
+    body.appendChild(el('p', (st.upi_qr_url ? 'Enter ' + inr(balance) + ' and add ' + inv.invoice_no + ' as the note' : 'Amount ' + inr(balance) + ' is filled in for you'), 'eyebrow', { style: 'justify-content:center;margin-top:.4rem;' }));
+    if (vpa) {
+      const vp = el('div', null, 'vpa-pill'); vp.appendChild(el('code', vpa));
+      const cb = el('button', 'Copy', 'btn soft sm', { type: 'button' }); cb.onclick = () => copy(vpa, cb, 'Copied');
+      vp.appendChild(cb); body.appendChild(vp);
+    }
+    if (st.payee_name) body.appendChild(el('p', 'Payee: ' + st.payee_name, 'small muted', { style: 'text-align:center;' }));
+    if (studioPhone) {
+      const w = el('a', null, 'btn ghost no-print', { href: waLink(studioPhone, 'Hi, I have paid ' + inr(balance) + ' for invoice ' + inv.invoice_no + '. Sharing the screenshot.'), target: '_blank', rel: 'noopener noreferrer' });
+      w.appendChild(icon('chat', '')); w.appendChild(el('span', "I've paid — send screenshot")); body.appendChild(w);
+    }
+    body.appendChild(el('p', 'The studio confirms each UPI payment manually, so this page updates once it has been verified.', 'small muted', { style: 'text-align:center;' }));
+    inner.appendChild(body); card.appendChild(dr);
+    tg.onclick = () => { const o = dr.classList.toggle('open'); chev.classList.toggle('open', o); tg.setAttribute('aria-expanded', o); };
+    root.appendChild(card);
+  }
+
+  // ---- notes ----
+  const notes = [inv.notes, st.invoice_note].filter(Boolean);
+  if (notes.length) {
+    const n = el('div', null, 'stack', { style: 'text-align:center;padding:0 .5rem;' });
+    n.appendChild(el('div', null, 'divider'));
+    notes.forEach((t) => n.appendChild(el('p', t, 'small muted')));
+    root.appendChild(n);
+  }
+
+  // ---- actions ----
+  const act = el('div', null, 'stack no-print');
+  const pr = el('button', null, 'btn soft', { type: 'button' }); pr.appendChild(icon('file_download', '')); pr.appendChild(el('span', 'Download / Print PDF')); pr.onclick = () => window.print();
+  act.appendChild(pr);
+  if (studioPhone) {
+    const w = el('a', null, 'btn soft', { href: waLink(studioPhone, 'Hi, I have a question about invoice ' + inv.invoice_no), target: '_blank', rel: 'noopener noreferrer' });
+    w.appendChild(icon('chat', '')); w.appendChild(el('span', 'Ask on WhatsApp')); act.appendChild(w);
+  }
+  const back = el('a', null, 'text-btn', { href: 'login.html', style: 'align-self:center;margin-top:.4rem;' });
+  back.appendChild(icon('arrow_back', '')); back.lastChild.style.fontSize = '14px'; back.appendChild(document.createTextNode(' My account')); act.appendChild(back);
+  root.appendChild(act);
+
+  // ---- reveal with animation ----
+  $('inv-load').hidden = true; root.hidden = false;
+  stagger(root);
+  countUp(amtN, balance, 1200);
+})();
+
+  </script>
+</body>
+
+</html>

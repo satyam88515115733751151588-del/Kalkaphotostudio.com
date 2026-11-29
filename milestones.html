@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved dates — Kalka digital</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="favicon.ico">
+  <script>if (!localStorage.getItem('kd-theme')) document.documentElement.setAttribute('data-theme', 'dark');</script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="assets/app.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="login.html" class="navbar-account" aria-label="Account" title="Account">
+      <svg class="glass-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5"/></svg>
+    </a>
+    <a href="index.html" class="navbar-brand">Kalka digital</a>
+    <div class="navbar-links">
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="wedding-gallery.html">Wedding</a>
+      <a href="family-functions.html">Family</a>
+      <a href="haldi-mehndi.html">Haldi/Mehndi</a>
+      <a href="video-gallery.html">Films</a>
+      <a href="about.html" >About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="navbar-controls">
+      <a href="contact.html" class="btn-book">Book a Session</a>
+      <button class="theme-toggle" aria-label="Toggle dark mode">
+        <span class="material-symbols-outlined icon-sun">light_mode</span>
+        <span class="material-symbols-outlined icon-moon">dark_mode</span>
+      </button>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="menu-toggle-box">
+          <span class="menu-toggle-inner"></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay">
+    <div class="mobile-menu-drawer">
+      <div class="mobile-menu-links">
+        <a href="index.html" class="mobile-link">Home</a>
+        <a href="gallery.html" class="mobile-link">Gallery</a>
+        <a href="wedding-gallery.html" class="mobile-link">Wedding</a>
+        <a href="family-functions.html" class="mobile-link">Family</a>
+        <a href="haldi-mehndi.html" class="mobile-link">Haldi/Mehndi</a>
+        <a href="video-gallery.html" class="mobile-link">Films</a>
+        <a href="about.html" class="mobile-link">About</a>
+        <a href="contact.html" class="mobile-link">Contact</a>
+      </div>
+      <div class="mobile-drawer-footer">
+        <a href="contact.html" class="btn-book-mobile">Book a Session</a>
+        <button class="mobile-theme-toggle" aria-label="Toggle dark mode">
+          <span class="material-symbols-outlined icon-sun">light_mode</span>
+          <span class="material-symbols-outlined icon-moon">dark_mode</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <main class="app" id="ms-root">
+    <div id="ms-load" class="stack">
+      <div class="skeleton" style="height:100px"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+    <div id="ms-msg" class="card" hidden></div>
+    <div id="ms" class="app" style="padding:0;" hidden>
+
+      <div class="stack">
+        <div class="eyebrow"><span class="dot pulse"></span><span>Saved dates &amp; reminders</span></div>
+        <h1 class="h-display">Your milestones &amp; <em>celebrations</em></h1>
+        <p class="lead">Save birthdays and anniversaries. If you allow it, the studio will message you before the day with ideas and offers.</p>
+      </div>
+
+      <div class="card glass sheen">
+        <div class="row between">
+          <div class="stack" style="gap:.2rem;">
+            <span class="eyebrow">Saved</span>
+            <span class="h-sec" id="ms-count">0 moments</span>
+          </div>
+          <span class="pill" id="ms-consent-pill">Reminders off</span>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="eyebrow between"><span>Registered dates</span><span id="ms-next"></span></div>
+        <div id="ms-list" class="stack"></div>
+      </div>
+
+      <form class="card stack" id="ms-form" novalidate style="gap:1rem;">
+        <div class="row between">
+          <div class="row"><span class="material-symbols-outlined" style="font-size:18px;">calendar_add_on</span><h2 class="h-sec" id="ms-form-title">Add a date</h2></div>
+          <span class="eyebrow" id="ms-form-tag">New</span>
+        </div>
+        <div class="f-group"><label class="f-label" for="ms-kind">Occasion</label>
+          <select class="f-select" id="ms-kind">
+            <option value="anniversary">Anniversary</option>
+            <option value="birthday">Birthday</option>
+            <option value="baby">Baby milestone / 1st year</option>
+            <option value="other">Other occasion</option>
+          </select></div>
+        <div class="f-group"><label class="f-label" for="ms-title">Whose / what is it?</label>
+          <input class="f-input" id="ms-title" maxlength="80" placeholder="e.g. Our anniversary, Aarav's birthday" /></div>
+        <div class="f-grid">
+          <div class="f-group"><label class="f-label" for="ms-day">Day</label><select class="f-select" id="ms-day"></select></div>
+          <div class="f-group"><label class="f-label" for="ms-month">Month</label><select class="f-select" id="ms-month"></select></div>
+        </div>
+        <div class="f-group">
+          <div class="row between"><span class="f-label">Preferred style (optional)</span><button class="text-btn" type="button" id="ms-clear">Clear</button></div>
+          <div class="chip-radios" role="radiogroup" aria-label="Photography style">
+            <label><input type="radio" name="ms-style" value="studio" />Studio</label>
+            <label><input type="radio" name="ms-style" value="outdoor" />Outdoor</label>
+            <label><input type="radio" name="ms-style" value="editorial" />Editorial</label>
+          </div>
+        </div>
+        <div class="row" style="gap:.6rem;">
+          <button class="btn" type="submit" id="ms-save"><span>Save date</span></button>
+          <button class="btn ghost" type="button" id="ms-cancel" hidden style="width:auto;">Cancel</button>
+        </div>
+      </form>
+
+      <div class="card lowest stack" style="gap:1rem;">
+        <div class="row"><span class="material-symbols-outlined" style="font-size:18px;color:var(--on-surface-variant);">shield</span>
+          <h3 class="eyebrow" style="color:var(--on-surface);">Consent &amp; privacy</h3></div>
+        <label class="check-row">
+          <input type="checkbox" id="ms-consent" />
+          <span class="check-box"><span class="material-symbols-outlined">check</span></span>
+          <span class="small muted">Yes, Kalka digital may contact me on WhatsApp about the dates I save here, and send occasional studio offers.</span>
+        </label>
+        <p class="small muted">We keep only the dates you add on this page, together with the name and phone number in your account. They are used only to message you about your occasions and offers, and only if you tick the box above. You can delete any date or untick the box at any time.</p>
+      </div>
+
+      <a class="text-btn" href="login.html" style="align-self:center;"><span class="material-symbols-outlined" style="font-size:14px;">arrow_back</span> My account</a>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div>
+      <div class="footer-brand">Kalka digital</div>
+      <p>© 2026 Kalka digital. All Rights Reserved.</p>
+    </div>
+    <div>
+      <span class="footer-heading">Directory</span>
+      <a href="https://www.instagram.com/kalka.studio1999/" target="_blank">Instagram</a> <a
+        href="https://www.youtube.com/@KalkaStudio" target="_blank">Youtube</a><a
+        href="https://www.justdial.com/Delhi/Kalka-Digital-Photo-Studio-Khanpur/011PXX11-XX11-141117175737-Z3Q6_BZDET?auto=1&trkid=2305672264&term=kalka%20studio%20khanpur"
+        target="_blank">Just Dial</a><a href="https://maps.app.goo.gl/UT1yKP69UiYti4FJ9" target="_blank">Google Maps</a>
+    </div>
+    <div>
+      <span class="footer-heading">Contact</span>
+      <span>kalkastd@gmail.com</span>
+      <span style="margin-top:1rem;">Newsletter</span>
+      <div class="footer-newsletter">
+        <input type="email" placeholder="EMAIL ADDRESS" />
+        <button class="material-symbols-outlined">trending_flat</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/app.js"></script>
+  <script>
+
+(async function () {
+  const { sb, el, icon, MONTHS, daysUntil, stagger, toast } = KD;
+  const $ = (id) => document.getElementById(id);
+  const KINDS = { anniversary: 'favorite', birthday: 'cake', baby: 'child_care', other: 'auto_awesome' };
+  const KIND_LABEL = { anniversary: 'Anniversary', birthday: 'Birthday', baby: 'Baby milestone', other: 'Occasion' };
+  const MAX = 30;
+
+  function gate(title, text, link) {
+    $('ms-load').hidden = true; $('ms').hidden = true;
+    const b = $('ms-msg'); b.hidden = false; b.textContent = ''; b.className = 'card empty rise';
+    b.appendChild(el('h1', title, 'h-sec')); b.appendChild(el('p', text, 'lead', { style: 'margin:.6rem 0 1.1rem;' }));
+    b.appendChild(el('a', link.label, 'btn', { href: link.href }));
+  }
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return gate('Sign in to save your dates', 'Your dates are private to your account.', { href: 'login.html', label: 'Sign in' });
+  const user = session.user;
+
+  // selects
+  for (let d = 1; d <= 31; d++) $('ms-day').appendChild(el('option', String(d), null, { value: d }));
+  MONTHS.forEach((m, i) => $('ms-month').appendChild(el('option', m, null, { value: i + 1 })));
+  const now = new Date(); $('ms-day').value = now.getDate(); $('ms-month').value = now.getMonth() + 1;
+
+  let items = [], editingId = null, consent = false;
+
+  async function loadAll() {
+    const [m, p] = await Promise.all([
+      sb.from('milestones').select('*').order('created_at', { ascending: true }),
+      sb.from('profiles').select('consent_reminders').eq('id', user.id).maybeSingle()
+    ]);
+    if (m.error) { toast('Could not load your dates', 'error'); }
+    items = m.data || []; consent = !!(p.data && p.data.consent_reminders);
+    $('ms-consent').checked = consent; renderAll();
+  }
+
+  function renderAll() {
+    $('ms-count').textContent = items.length + (items.length === 1 ? ' moment' : ' moments');
+    const pill = $('ms-consent-pill'); pill.textContent = ''; pill.className = 'pill ' + (consent ? 'ok' : '');
+    if (consent) pill.appendChild(el('span', null, 'dot ok')); pill.appendChild(document.createTextNode(consent ? 'Reminders on' : 'Reminders off'));
+    const sorted = items.slice().sort((a, b) => daysUntil(a.month, a.day) - daysUntil(b.month, b.day));
+    $('ms-next').textContent = sorted.length ? 'Next: ' + (daysUntil(sorted[0].month, sorted[0].day) === 0 ? 'today' : 'in ' + daysUntil(sorted[0].month, sorted[0].day) + ' days') : '';
+    const list = $('ms-list'); list.textContent = '';
+    if (!sorted.length) { list.appendChild(el('div', 'No dates saved yet. Add your first birthday or anniversary below.', 'card empty')); }
+    sorted.forEach((m) => {
+      const left = daysUntil(m.month, m.day);
+      const c = el('div', null, 'card lowest lift stack');
+      const top = el('div', null, 'row between', { style: 'align-items:flex-start;' });
+      const l = el('div', null, 'row', { style: 'align-items:flex-start;gap:.8rem;' });
+      const ic = el('div', null, 'icon-circle'); ic.appendChild(icon(KINDS[m.kind] || 'auto_awesome', '')); l.appendChild(ic);
+      const t = el('div', null, 'stack', { style: 'gap:.3rem;' });
+      const tr = el('div', null, 'row', { style: 'flex-wrap:wrap;gap:.5rem;' });
+      tr.appendChild(el('h2', m.title, 'h-sec', { style: 'font-size:1rem;' }));
+      tr.appendChild(el('span', left === 0 ? 'Today' : left <= 30 ? 'In ' + left + (left === 1 ? ' day' : ' days') : 'Yearly', 'pill' + (left <= 30 ? ' solid' : '')));
+      t.appendChild(tr);
+      t.appendChild(el('span', MONTHS[m.month - 1] + ' ' + m.day + ' · ' + KIND_LABEL[m.kind], 'small muted'));
+      l.appendChild(t); top.appendChild(l);
+      const ac = el('div', null, 'row', { style: 'gap:0;flex-shrink:0;' });
+      const eb = el('button', null, 'icon-btn', { type: 'button', 'aria-label': 'Edit date' }); eb.appendChild(icon('edit', '')); eb.onclick = () => startEdit(m);
+      const db = el('button', null, 'icon-btn danger', { type: 'button', 'aria-label': 'Delete date' }); db.appendChild(icon('delete_outline', '')); db.onclick = () => remove(m);
+      ac.appendChild(eb); ac.appendChild(db); top.appendChild(ac); c.appendChild(top);
+      const foot = el('div', null, 'row between');
+      const chips = el('div', null, 'row', { style: 'gap:.4rem;' });
+      if (m.style) chips.appendChild(el('span', m.style, 'chip'));
+      foot.appendChild(chips);
+      const rs = el('span', null, 'small muted row', { style: 'gap:.4rem;' });
+      if (consent) rs.appendChild(el('span', null, 'dot ok')); rs.appendChild(document.createTextNode(consent ? 'Reminder on' : 'Reminders off'));
+      foot.appendChild(rs); c.appendChild(foot); list.appendChild(c);
+    });
+    stagger(list);
+  }
+
+  function resetForm() {
+    editingId = null; $('ms-form').reset(); $('ms-kind').value = 'anniversary';
+    $('ms-day').value = now.getDate(); $('ms-month').value = now.getMonth() + 1;
+    $('ms-form-title').textContent = 'Add a date'; $('ms-form-tag').textContent = 'New';
+    $('ms-save').firstChild.textContent = 'Save date'; $('ms-cancel').hidden = true;
+  }
+  function startEdit(m) {
+    editingId = m.id; $('ms-kind').value = m.kind; $('ms-title').value = m.title;
+    $('ms-day').value = m.day; $('ms-month').value = m.month;
+    document.querySelectorAll('input[name="ms-style"]').forEach((r) => (r.checked = r.value === m.style));
+    $('ms-form-title').textContent = 'Edit date'; $('ms-form-tag').textContent = 'Editing';
+    $('ms-save').firstChild.textContent = 'Update date'; $('ms-cancel').hidden = false;
+    $('ms-form').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('ms-title').focus({ preventScroll: true });
+  }
+  async function remove(m) {
+    if (!confirm('Delete "' + m.title + '"?')) return;
+    const { error } = await sb.from('milestones').delete().eq('id', m.id);
+    if (error) return toast('Could not delete', 'error');
+    if (editingId === m.id) resetForm(); toast('Date deleted'); loadAll();
+  }
+  $('ms-cancel').onclick = resetForm;
+  $('ms-clear').onclick = () => document.querySelectorAll('input[name="ms-style"]').forEach((r) => (r.checked = false));
+
+  $('ms-form').onsubmit = async (e) => {
+    e.preventDefault();
+    const title = $('ms-title').value.trim(), day = +$('ms-day').value, month = +$('ms-month').value;
+    if (!title) return toast('Please add a name for this date', 'error');
+    if (new Date(2024, month - 1, day).getMonth() !== month - 1) return toast('That day does not exist in ' + MONTHS[month - 1], 'error');
+    if (!editingId && items.length >= MAX) return toast('You can save up to ' + MAX + ' dates', 'error');
+    const style = (document.querySelector('input[name="ms-style"]:checked') || {}).value || null;
+    const row = { title, kind: $('ms-kind').value, day, month, style };
+    const btn = $('ms-save'); btn.disabled = true;
+    const { error } = editingId ? await sb.from('milestones').update(row).eq('id', editingId) : await sb.from('milestones').insert(row);
+    btn.disabled = false;
+    if (error) return toast('Could not save: ' + error.message, 'error');
+    toast(editingId ? 'Date updated' : 'Date saved'); resetForm(); loadAll();
+  };
+
+  $('ms-consent').onchange = async (e) => {
+    const on = e.target.checked;
+    const { error } = await sb.from('profiles').upsert({ id: user.id, email: user.email, consent_reminders: on, consent_at: on ? new Date().toISOString() : null });
+    if (error) { e.target.checked = !on; return toast('Could not save your choice', 'error'); }
+    consent = on; renderAll(); toast(on ? 'Thanks! Reminders are on' : 'Reminders turned off');
+  };
+
+  await loadAll();
+  $('ms-load').hidden = true; $('ms').hidden = false; stagger($('ms'), ':scope > *');
+})();
+
+  </script>
+</body>
+
+</html>
