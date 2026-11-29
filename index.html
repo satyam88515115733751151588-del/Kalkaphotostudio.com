@@ -482,6 +482,24 @@
       animation-play-state: paused;
     }
 
+    .journal-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      display: block;
+    }
+
+    .gear-name {
+      display: block;
+      margin-top: 0.8rem;
+      text-align: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
     .journal-img {
       width: 100%;
       height: 180px;
@@ -666,26 +684,31 @@
       <div class="journal-grid">
         <div class="journal-track">
 
-          <!--7 cards (same as before) -->
-          <div class="journal-card"> <img src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953303/canon_r6_lw8jnf.png" alt="canon r6"> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953304/r6_mii_tjlehy.png" alt="Canon r6 mii"> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953304/80d_w69ewo.png" alt="canon 80d"> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953303/alpha_m3_zymhwu.png" alt="alpha m3"> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953304/alpha_7_m4_ht7saa.png" alt="alpha 7 m4"> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953304/if_oxrlmt.png"
-              alt="f we do not have a camera available, we would be happy to arrange one for you."> </div>
+          <!-- Gear cards -->
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/canon-eos-r6.webp" alt="Canon EOS R6" loading="lazy"> <span class="gear-name">Canon EOS R6</span> </div>
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924308/canon-eos-r6-mark-ii.webp" alt="Canon EOS R6 Mark II" loading="lazy"> <span class="gear-name">Canon EOS R6 Mark II</span> </div>
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924308/canon-eos-r5.webp" alt="Canon EOS R5" loading="lazy"> <span class="gear-name">Canon EOS R5</span> </div>
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924308/canon-eos-5d-mark-iv.webp" alt="Canon EOS 5D Mark IV" loading="lazy"> <span class="gear-name">Canon EOS 5D Mark IV</span> </div>
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924308/canon-eos-80d.webp" alt="Canon EOS 80D" loading="lazy"> <span class="gear-name">Canon EOS 80D</span> </div>
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7-m5.webp" alt="Sony Alpha A7 M5" loading="lazy"> <span class="gear-name">Sony Alpha A7 M5</span> </div>
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7-iv.webp" alt="Sony Alpha A7 IV" loading="lazy"> <span class="gear-name">Sony Alpha A7 IV</span> </div>
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7-iii.webp" alt="Sony Alpha A7 III" loading="lazy"> <span class="gear-name">Sony Alpha A7 III</span> </div>
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7s-iii.webp" alt="Sony Alpha A7S III" loading="lazy"> <span class="gear-name">Sony Alpha A7S III</span> </div>
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7r-v.webp" alt="Sony Alpha A7R V" loading="lazy"> <span class="gear-name">Sony Alpha A7R V</span> </div>
 
-          <!-- DUPLICATE cards  -->
-          <div class="journal-card"> <img src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953303/canon_r6_lw8jnf.png" alt="canon r6"> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953304/r6_mii_tjlehy.png" alt="Canon r6 mii"> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953304/80d_w69ewo.png" alt="canon 80d"> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953303/alpha_m3_zymhwu.png" alt="alpha m3"> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953304/alpha_7_m4_ht7saa.png" alt="alpha 7 m4"> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953304/if_oxrlmt.png"
-              alt="f we do not have a camera available, we would be happy to arrange one for you."> </div>
+          <!-- DUPLICATE cards (needed for the seamless infinite scroll) -->
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/canon-eos-r6.webp" alt="Canon EOS R6" loading="lazy"> <span class="gear-name">Canon EOS R6</span> </div>
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924308/canon-eos-r6-mark-ii.webp" alt="Canon EOS R6 Mark II" loading="lazy"> <span class="gear-name">Canon EOS R6 Mark II</span> </div>
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924308/canon-eos-r5.webp" alt="Canon EOS R5" loading="lazy"> <span class="gear-name">Canon EOS R5</span> </div>
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924308/canon-eos-5d-mark-iv.webp" alt="Canon EOS 5D Mark IV" loading="lazy"> <span class="gear-name">Canon EOS 5D Mark IV</span> </div>
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924308/canon-eos-80d.webp" alt="Canon EOS 80D" loading="lazy"> <span class="gear-name">Canon EOS 80D</span> </div>
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7-m5.webp" alt="Sony Alpha A7 M5" loading="lazy"> <span class="gear-name">Sony Alpha A7 M5</span> </div>
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7-iv.webp" alt="Sony Alpha A7 IV" loading="lazy"> <span class="gear-name">Sony Alpha A7 IV</span> </div>
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7-iii.webp" alt="Sony Alpha A7 III" loading="lazy"> <span class="gear-name">Sony Alpha A7 III</span> </div>
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7s-iii.webp" alt="Sony Alpha A7S III" loading="lazy"> <span class="gear-name">Sony Alpha A7S III</span> </div>
+          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7r-v.webp" alt="Sony Alpha A7R V" loading="lazy"> <span class="gear-name">Sony Alpha A7R V</span> </div>
 
         </div>
-      </div>
       </div>
     </section>
   </main>
