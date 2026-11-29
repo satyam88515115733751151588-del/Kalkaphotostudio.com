@@ -8,7 +8,7 @@
   <link rel="icon" href="favicon.ico">
   <script>if (!localStorage.getItem('kd-theme')) document.documentElement.setAttribute('data-theme', 'dark');</script>
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="assets/app.css" />
+  <link rel="stylesheet" href="assets/app.css?v=20261130" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
   <style>
@@ -203,37 +203,84 @@
     </section>
 
   <!-- ===== SIGNED IN ===== -->
-  <div class="app" id="view-profile" hidden>
-    <div class="profile-head">
-      <div class="avatar" id="pf-avatar">?</div>
-      <div class="grow"><strong id="pf-name" style="display:block;font-size:1rem;letter-spacing:-.02em;">Your account</strong><span class="small muted" id="pf-email" style="display:block;overflow:hidden;text-overflow:ellipsis;"></span></div>
-      <button class="btn ghost sm" id="btn-signout" type="button">Sign out</button>
+  <div class="app wide" id="view-profile" hidden>
+
+    <section class="acct-hero" id="acct-hero">
+      <div class="acct-intro">
+        <div class="profile-head">
+          <div class="avatar" id="pf-avatar">?</div>
+          <div class="grow"><strong id="pf-name" style="display:block;font-size:1rem;letter-spacing:-.02em;">Your account</strong><span class="small muted" id="pf-email" style="display:block;overflow:hidden;text-overflow:ellipsis;"></span></div>
+          <button class="btn ghost sm" id="btn-signout" type="button">Sign out</button>
+        </div>
+        <div class="stack">
+          <div class="eyebrow"><span class="dot pulse"></span><span id="pf-greet">Member area</span></div>
+          <h1 class="h-display">Your studio <em>account</em></h1>
+          <p class="lead">Track your bookings, view invoices and keep your details and special dates in one place.</p>
+        </div>
+        <div class="acct-cta">
+          <a class="btn" href="#form-booking" id="cta-book"><span class="material-symbols-outlined">event_available</span><span>Request a booking</span></a>
+          <a class="btn ghost" href="contact.html" id="cta-wa"><span class="material-symbols-outlined">chat</span><span>Message the studio</span></a>
+        </div>
+      </div>
+      <div class="slides" id="slides" tabindex="0" role="region" aria-label="Studio photo slideshow" aria-roledescription="carousel"></div>
+    </section>
+
+    <div class="acct-stats">
+      <button class="stat" type="button" data-go="bookings"><span class="eyebrow">Bookings</span><span class="stat-n money" id="st-bk">–</span><span class="small muted" id="st-bk-sub"></span></button>
+      <button class="stat" type="button" data-go="invoices"><span class="eyebrow">Invoices</span><span class="stat-n money" id="st-inv">–</span><span class="small muted" id="st-inv-sub"></span></button>
+      <button class="stat" type="button" data-go="offers"><span class="eyebrow">Offers</span><span class="stat-n money" id="st-off">–</span><span class="small muted" id="st-off-sub"></span></button>
+      <a class="stat" href="milestones.html"><span class="eyebrow">Saved dates</span><span class="stat-n money" id="st-ms">–</span><span class="small muted" id="st-ms-sub"></span></a>
     </div>
 
-    <div class="stack">
-      <div class="eyebrow"><span class="dot pulse"></span><span>Member area</span></div>
-      <h1 class="h-display">Your studio <em>account</em></h1>
-      <p class="lead">Track your bookings, view invoices and keep your details and special dates in one place.</p>
-    </div>
-
-    <div class="f-grid">
-      <a class="card lift link-card" href="milestones.html"><div class="icon-circle"><span class="material-symbols-outlined">celebration</span></div><div class="stack" style="gap:.2rem;"><span class="eyebrow" style="color:var(--on-surface)">Saved dates</span><span class="small muted">Birthdays &amp; more</span></div></a>
-      <a class="card lift link-card" href="contact.html"><div class="icon-circle"><span class="material-symbols-outlined">chat</span></div><div class="stack" style="gap:.2rem;"><span class="eyebrow" style="color:var(--on-surface)">Contact</span><span class="small muted">Message the studio</span></div></a>
-    </div>
-
-    <!-- INVOICES -->
-    <div class="stack" id="inv-sec" hidden>
-      <div class="eyebrow between"><span>Your invoices</span></div>
-      <div class="stack" id="inv-list"></div>
-    </div>
-
-    <!-- BOOKINGS -->
+    <div class="split">
+      <div class="col">
+        <div class="acct-tabs" id="acct-tabs" role="tablist">
+          <span class="acct-ink" id="acct-ink"></span>
+          <button class="acct-tab active" type="button" role="tab" data-tab="bookings">Bookings</button>
+          <button class="acct-tab" type="button" role="tab" data-tab="invoices">Invoices</button>
+          <button class="acct-tab" type="button" role="tab" data-tab="offers">Offers</button>
+          <button class="acct-tab" type="button" role="tab" data-tab="details">Details</button>
+        </div>
+        <section class="pane" id="pane-bookings" role="tabpanel">
     <div class="stack">
       <div class="eyebrow between"><span>Your bookings</span><span id="bk-count"></span></div>
       <div class="stack" id="bk-list"><div class="skeleton"></div></div>
     </div>
 
-    <form class="card stack" id="form-booking" novalidate style="gap:1rem;">
+    </section>
+        <section class="pane" id="pane-invoices" role="tabpanel" hidden>
+    <div class="stack" id="inv-sec" hidden>
+      <div class="eyebrow between"><span>Your invoices</span></div>
+      <div class="stack" id="inv-list"></div>
+    </div>
+
+    
+          <div class="card empty" id="inv-empty" hidden>No invoices yet. When the studio shares one with you, it will show up here.</div>
+        </section>
+        <section class="pane" id="pane-offers" role="tabpanel" hidden>
+    <div class="stack" id="offers-box" hidden>
+      <div class="eyebrow between"><span>Member offers</span></div>
+      <p class="lead" style="margin-top:-.3rem;">Mention the code when you book and we'll apply the offer.</p>
+      <div class="stack" id="offers-list"></div>
+    </div>
+
+    
+          <div class="card empty" id="offers-empty" hidden>No member offers right now. Check back soon.</div>
+        </section>
+        <section class="pane" id="pane-details" role="tabpanel" hidden>
+    <form class="card stack" id="form-profile" novalidate style="gap:1rem;">
+      <div class="row between"><div class="row"><span class="material-symbols-outlined" style="font-size:18px;">badge</span><h2 class="h-sec">Your details</h2></div></div>
+      <p class="lead" style="margin-top:-.4rem;">Saved to your account so we know who you are when you book.</p>
+      <div class="f-group"><label class="f-label" for="pf-fullname">Full name</label><input class="f-input" id="pf-fullname" autocomplete="name" /></div>
+      <div class="f-group"><label class="f-label" for="pf-phone">Phone / WhatsApp</label><input class="f-input" type="tel" id="pf-phone" autocomplete="tel" /></div>
+      <div class="f-group"><label class="f-label" for="pf-city">City / area</label><input class="f-input" id="pf-city" autocomplete="address-level2" /></div>
+      <div class="f-group"><label class="f-label" for="pf-notes">Notes for us</label><textarea class="f-area" id="pf-notes" rows="3" placeholder="Event type, preferences…"></textarea></div>
+      <button class="btn" type="submit"><span>Save details</span></button>
+    </form>
+  </section>
+      </div>
+      <div class="col sticky-col">
+        <form class="card stack" id="form-booking" novalidate style="gap:1rem;">
       <div class="row between"><div class="row"><span class="material-symbols-outlined" style="font-size:18px;">event_available</span><h2 class="h-sec">Request a booking</h2></div><span class="eyebrow">New</span></div>
       <p class="lead" style="margin-top:-.4rem;">We'll confirm on WhatsApp or phone, and the status below will update.</p>
       <div class="f-group"><label class="f-label" for="bk-type">Event type</label>
@@ -250,23 +297,9 @@
       <button class="btn" type="submit"><span>Send request</span></button>
     </form>
 
-    <!-- OFFERS -->
-    <div class="stack" id="offers-box" hidden>
-      <div class="eyebrow between"><span>Member offers</span></div>
-      <p class="lead" style="margin-top:-.3rem;">Mention the code when you book and we'll apply the offer.</p>
-      <div class="stack" id="offers-list"></div>
+    
+      </div>
     </div>
-
-    <!-- DETAILS -->
-    <form class="card stack" id="form-profile" novalidate style="gap:1rem;">
-      <div class="row between"><div class="row"><span class="material-symbols-outlined" style="font-size:18px;">badge</span><h2 class="h-sec">Your details</h2></div></div>
-      <p class="lead" style="margin-top:-.4rem;">Saved to your account so we know who you are when you book.</p>
-      <div class="f-group"><label class="f-label" for="pf-fullname">Full name</label><input class="f-input" id="pf-fullname" autocomplete="name" /></div>
-      <div class="f-group"><label class="f-label" for="pf-phone">Phone / WhatsApp</label><input class="f-input" type="tel" id="pf-phone" autocomplete="tel" /></div>
-      <div class="f-group"><label class="f-label" for="pf-city">City / area</label><input class="f-input" id="pf-city" autocomplete="address-level2" /></div>
-      <div class="f-group"><label class="f-label" for="pf-notes">Notes for us</label><textarea class="f-area" id="pf-notes" rows="3" placeholder="Event type, preferences…"></textarea></div>
-      <button class="btn" type="submit"><span>Save details</span></button>
-    </form>
   </div>
   </main>
 
@@ -328,6 +361,83 @@
       const sb = KD.sb;
       const redirectTo = location.origin + location.pathname;
       let currentUser = null;
+
+      // ---- small helpers ----
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function setStat(id, n, sub) {
+        const node = $(id), to = Number(n) || 0;
+        if (reduce || !to) node.textContent = String(to);
+        else { const t0 = performance.now(); (function tick(t) { const p = Math.min(1, (t - t0) / 800); node.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(tick); })(t0); }
+        const s = $(id + '-sub'); if (s) s.textContent = sub || '';
+      }
+
+      // ---- tabs (sliding indicator) ----
+      const tabBtns = Array.prototype.slice.call(document.querySelectorAll('.acct-tab'));
+      let curTab = 'bookings';
+      function moveInk() {
+        const on = tabBtns.find(t => t.dataset.tab === curTab), ink = $('acct-ink');
+        if (!on || !on.offsetWidth) return;
+        ink.style.width = on.offsetWidth + 'px'; ink.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+      }
+      function goTab(name, scroll) {
+        curTab = name;
+        tabBtns.forEach(t => { const on = t.dataset.tab === name; t.classList.toggle('active', on); t.setAttribute('aria-selected', on); });
+        document.querySelectorAll('.pane').forEach(p => { p.hidden = p.id !== 'pane-' + name; });
+        moveInk();
+        if (scroll) $('acct-tabs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+      tabBtns.forEach(t => (t.onclick = () => goTab(t.dataset.tab)));
+      document.querySelectorAll('.stat[data-go]').forEach(b => (b.onclick = () => goTab(b.dataset.go, true)));
+      window.addEventListener('resize', moveInk);
+      $('cta-book').onclick = e => {
+        e.preventDefault();
+        const f = $('form-booking'); f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        f.classList.remove('flash'); void f.offsetWidth; f.classList.add('flash');
+        setTimeout(() => $('bk-type').focus({ preventScroll: true }), 450);
+      };
+
+      // ---- slideshow of the studio's own uploaded photos ----
+      const optimise = u => (u.indexOf('/upload/') > -1 && u.indexOf('/upload/f_auto') < 0) ? u.replace('/upload/', '/upload/f_auto,q_auto,w_1400,c_limit/') : u;
+      let slidesReady = false;
+      async function loadSlides() {
+        if (slidesReady) return; slidesReady = true;
+        const box = $('slides');
+        const { data, error } = await sb.from('images').select('url,alt').order('created_at', { ascending: false }).limit(8);
+        const imgs = (data || []).filter(i => /^https:\/\//i.test(i.url || ''));
+        if (error || !imgs.length) { $('acct-hero').classList.add('no-slides'); return; }
+        let idx = 0, timer = null;
+        const slides = imgs.map((im, i) => {
+          const s = el('div', null, 'slide' + (i === 0 ? ' on' : ''), { 'aria-hidden': i === 0 ? 'false' : 'true' });
+          const img = document.createElement('img'); img.src = optimise(im.url); img.alt = im.alt || 'Kalka digital photograph'; img.decoding = 'async';
+          if (i > 0) img.loading = 'lazy'; s.appendChild(img);
+          if (im.alt) s.appendChild(el('div', im.alt, 'slide-cap'));
+          box.appendChild(s); return s;
+        });
+        if (imgs.length < 2) return;
+        const ui = el('div', null, 'slide-ui'), dots = el('div', null, 'dots'), nav = el('div', null, 'slide-nav');
+        const dotBtns = imgs.map((_, i) => { const d = el('button', null, i === 0 ? 'on' : '', { type: 'button', 'aria-label': 'Show photo ' + (i + 1) }); d.onclick = () => { go(i); play(); }; dots.appendChild(d); return d; });
+        const cnt = el('span', '', 'slide-cnt');
+        const prev = el('button', null, 'icon-btn', { type: 'button', 'aria-label': 'Previous photo' }); prev.appendChild(icon('chevron_left', ''));
+        const next = el('button', null, 'icon-btn', { type: 'button', 'aria-label': 'Next photo' }); next.appendChild(icon('chevron_right', ''));
+        nav.appendChild(cnt); nav.appendChild(prev); nav.appendChild(next); ui.appendChild(dots); ui.appendChild(nav); box.appendChild(ui);
+        function go(n) {
+          idx = (n + imgs.length) % imgs.length;
+          slides.forEach((s, i) => { s.classList.toggle('on', i === idx); s.setAttribute('aria-hidden', i === idx ? 'false' : 'true'); });
+          dotBtns.forEach((d, i) => d.classList.toggle('on', i === idx));
+          cnt.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(imgs.length).padStart(2, '0');
+        }
+        const stop = () => { clearInterval(timer); timer = null; };
+        const play = () => { stop(); if (!reduce) timer = setInterval(() => go(idx + 1), 5500); };
+        prev.onclick = () => { go(idx - 1); play(); }; next.onclick = () => { go(idx + 1); play(); };
+        box.addEventListener('mouseenter', stop); box.addEventListener('mouseleave', play);
+        box.addEventListener('focusin', stop); box.addEventListener('focusout', play);
+        box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { go(idx - 1); play(); } if (e.key === 'ArrowRight') { go(idx + 1); play(); } });
+        let x0 = null;
+        box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+        box.addEventListener('touchend', e => { if (x0 !== null) { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1)); } x0 = null; play(); });
+        document.addEventListener('visibilitychange', () => (document.hidden ? stop() : play()));
+        go(0); play();
+      }
 
       // ---- tabs ----
       function setTab(which) {
@@ -416,6 +526,8 @@
         $('pf-notes').value = (row && row.notes) || '';
         $('pf-name').textContent = name || 'Your account';
         $('pf-email').textContent = u.email || '';
+        const hr = new Date().getHours(), first = (name || '').trim().split(/\s+/)[0];
+        $('pf-greet').textContent = (hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + (first ? ', ' + first : '');
         const av = $('pf-avatar'); av.textContent = '';
         const pic = meta.avatar_url || meta.picture;
         if (pic) { const img = document.createElement('img'); img.src = pic; img.alt = ''; img.referrerPolicy = 'no-referrer'; av.appendChild(img); }
@@ -446,6 +558,9 @@
         const { data } = await sb.from('invoices').select('id,invoice_no,event_title,total,advance_amount,status,issued_at').order('issued_at', { ascending: false });
         const list = $('inv-list'); list.textContent = '';
         $('inv-sec').hidden = !(data && data.length);
+        $('inv-empty').hidden = !!(data && data.length);
+        let due = 0; (data || []).forEach(v => { if (v.status !== 'Paid' && v.status !== 'Cancelled') due += Math.max(0, Number(v.total) - Number(v.advance_amount)); });
+        setStat('st-inv', (data || []).length, due > 0 ? inr(due) + ' due' : (data && data.length ? 'All settled' : 'None yet'));
         (data || []).forEach(v => {
           const paid = v.status === 'Paid', cancelled = v.status === 'Cancelled';
           const bal = paid || cancelled ? 0 : Math.max(0, Number(v.total) - Number(v.advance_amount));
@@ -467,14 +582,14 @@
       async function loadOffers() {
         const { data, error } = await sb.from('offers').select('*').order('created_at', { ascending: false });
         const list = $('offers-list'); list.textContent = '';
-        if (error || !data || !data.length) { $('offers-box').hidden = true; return; }
-        $('offers-box').hidden = false;
+        if (error || !data || !data.length) { $('offers-box').hidden = true; $('offers-empty').hidden = false; setStat('st-off', 0, 'None right now'); return; }
+        $('offers-box').hidden = false; $('offers-empty').hidden = true; setStat('st-off', data.length, 'Member perks');
         data.forEach(o => {
           const c = el('div', null, 'card lowest stack', { style: 'gap:.4rem;' });
           c.appendChild(el('strong', o.title, null, { style: 'font-size:.9rem;' }));
           if (o.description) c.appendChild(el('p', o.description, 'small muted'));
           const f = el('div', null, 'row between');
-          if (o.promo_code) f.appendChild(el('span', 'Code: ' + o.promo_code, 'pill solid'));
+          if (o.promo_code) { const cb = el('button', 'Code: ' + o.promo_code + ' ', 'pill solid', { type: 'button', title: 'Tap to copy' }); cb.appendChild(icon('content_copy', '')); cb.onclick = () => KD.copy(o.promo_code, null); f.appendChild(cb); }
           if (o.valid_until) f.appendChild(el('span', 'Valid until ' + fmtDate(o.valid_until), 'small muted'));
           c.appendChild(f); list.appendChild(c);
         });
@@ -489,6 +604,7 @@
         list.textContent = '';
         if (error) { list.appendChild(el('div', 'Could not load your bookings right now.', 'card empty')); return; }
         $('bk-count').textContent = data.length ? data.length + (data.length === 1 ? ' request' : ' requests') : '';
+        setStat('st-bk', data.length, data.length ? data[0].event_type + ' · ' + data[0].status : 'None yet');
         if (!data.length) { list.appendChild(el('div', 'No bookings yet. Send a request below and it will show up here.', 'card empty')); return; }
         data.forEach((b, n) => {
           const c = el('div', null, 'card lowest stack', { style: 'gap:.5rem;' });
@@ -521,7 +637,7 @@
         const type = $('bk-type').value, date = $('bk-date').value, place = $('bk-place').value.trim();
         if (!type || !date || !place) return msg('Please choose the event type, date and venue.', 'error');
         const phone = $('pf-phone').value.trim();
-        if (!phone) return msg('Please add your phone number in "Your details" below, save it, then send the request.', 'error');
+        if (!phone) { goTab('details'); $('pf-phone').focus(); return msg('Please add your phone number in Details, save it, then send the request.', 'error'); }
         busy(e.target, true);
         const { error } = await sb.from('bookings').insert({
           customer_name: $('pf-fullname').value.trim() || null,
@@ -538,7 +654,14 @@
         loadBookings();
       };
 
-      function refreshAll() { loadProfile(); loadInvoices(); loadBookings(); loadOffers(); }
+      async function loadSaved() {
+        const { count, error } = await sb.from('milestones').select('id', { count: 'exact', head: true });
+        if (!error) setStat('st-ms', count || 0, count ? 'Birthdays & more' : 'Add your first');
+      }
+      async function loadStudioChat() {
+        try { const st = await KD.getSettings(); if (st.studio_phone) $('cta-wa').href = KD.waLink(st.studio_phone, 'Hi, I have a question about my booking.'); } catch (e) {}
+      }
+      function refreshAll() { loadProfile(); loadInvoices(); loadBookings(); loadOffers(); loadSaved(); loadStudioChat(); loadSlides(); setTimeout(moveInk, 60); }
 
       // ---- session state ----
       sb.auth.onAuthStateChange((event, session) => {

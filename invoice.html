@@ -9,7 +9,7 @@
   <link rel="icon" href="favicon.ico">
   <script>if (!localStorage.getItem('kd-theme')) document.documentElement.setAttribute('data-theme', 'dark');</script>
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="assets/app.css" />
+  <link rel="stylesheet" href="assets/app.css?v=20261130" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
 </head>
@@ -145,6 +145,7 @@
   const root = $('inv'); root.textContent = '';
 
   // ---- header ----
+  const headRow = el('div', null, 'inv-head');
   const head = el('div', null, 'stack');
   const top = el('div', null, 'eyebrow between');
   top.appendChild(el('span', 'Invoice #' + inv.invoice_no));
@@ -157,13 +158,13 @@
     const a = el('a', studioPhone, 'inline', { href: waLink(studioPhone), target: '_blank', rel: 'noopener noreferrer' });
     r.appendChild(a); head.appendChild(r);
   }
-  root.appendChild(head);
+  headRow.appendChild(head); root.appendChild(headRow);
 
   // ---- progress (from the linked booking) ----
   if (booking && booking.status !== 'Cancelled') {
     const STEPS = ['Requested', 'Confirmed', 'Shoot done', 'Delivered'];
     const idx = STEPS.indexOf(booking.status);
-    const card = el('div', null, 'card lowest');
+    const card = el('div', null, 'card lowest prog-card');
     const hd = el('div', null, 'eyebrow between');
     hd.appendChild(el('span', 'Booking progress'));
     hd.appendChild(el('span', 'Step ' + String(idx + 1).padStart(2, '0') + ' / 04', null, { style: 'color:var(--on-surface)' }));
@@ -175,15 +176,18 @@
       x.appendChild(bar); x.appendChild(el('span', s, 'lbl')); sp.appendChild(x);
     });
     card.appendChild(sp); root.appendChild(card);
+    const pills = el('div', null, 'step-pills');
+    STEPS.forEach((s, i) => { const p = el('span', null, 'step-pill' + (i <= idx ? ' done' : '')); p.appendChild(icon(i <= idx ? 'check_circle' : 'lock', '')); p.appendChild(document.createTextNode(s)); pills.appendChild(p); });
+    headRow.appendChild(pills);
   }
 
   // two-column on desktop: ledger left, payment right (stacked on phones via order)
-  const split = el('div', null, 'split'), colL = el('div', null, 'col'), colR = el('div', null, 'col sticky-col');
+  const split = el('div', null, 'split'), colL = el('div', null, 'col'), colR = el('div', null, 'col sticky-col settle-col');
   const put = (col, node, order) => { node.style.order = order; col.appendChild(node); };
   split.appendChild(colL); split.appendChild(colR);
 
   // ---- balance card ----
-  const bal = el('div', null, 'card glass sheen');
+  const bal = el('div', null, 'card glass sheen settle-bal');
   const bh = el('div', null, 'eyebrow between');
   bh.appendChild(el('span', cancelled ? 'Invoice status' : 'Balance payable'));
   const pill = el('span', null, 'pill ' + (paid ? 'ok' : cancelled ? 'bad' : 'warn'));
@@ -211,7 +215,7 @@
   put(colR, bal, 1);
 
   // ---- ledger ----
-  const led = el('div', null, 'card lowest');
+  const led = el('div', null, 'card lowest ledger-card');
   const lh = el('div', null, 'stack', { style: 'margin-bottom:.9rem;gap:.25rem;' });
   lh.appendChild(el('span', 'Commission ledger', 'eyebrow'));
   lh.appendChild(el('h2', inv.event_title || 'Booking', 'h-sec', { style: 'margin-top:.3rem;' }));
@@ -244,7 +248,7 @@
 
   // ---- UPI QR (zero fee, manual confirmation) ----
   if (canUpi) {
-    const card = el('div', null, 'card');
+    const card = el('div', null, 'card upi-card');
     const hd = el('div', null, 'row between');
     const hl = el('div', null, 'row');
     hl.appendChild(icon('qr_code_2', '')); hl.firstChild.style.fontSize = '22px';
@@ -257,7 +261,7 @@
     card.appendChild(hd);
 
     const dr = el('div', null, 'drawer open'); const inner = el('div'); dr.appendChild(inner);
-    const body = el('div', null, 'stack', { style: 'padding-top:1.2rem;align-items:stretch;' });
+    const body = el('div', null, 'stack upi-body', { style: 'padding-top:1.2rem;align-items:stretch;' });
     const qf = el('div', null, 'qr-frame');
     if (st.upi_qr_url && /^https:\/\//i.test(st.upi_qr_url)) {
       qf.appendChild(el('img', null, null, { src: st.upi_qr_url, alt: 'Studio UPI QR code' }));
@@ -271,10 +275,10 @@
     }
     if (st.payee_name) body.appendChild(el('p', 'Payee: ' + st.payee_name, 'small muted', { style: 'text-align:center;' }));
     if (studioPhone) {
-      const w = el('a', null, 'btn ghost no-print', { href: waLink(studioPhone, 'Hi, I have paid ' + inr(balance) + ' for invoice ' + inv.invoice_no + '. Sharing the screenshot.'), target: '_blank', rel: 'noopener noreferrer' });
+      const w = el('a', null, 'btn ghost no-print span', { href: waLink(studioPhone, 'Hi, I have paid ' + inr(balance) + ' for invoice ' + inv.invoice_no + '. Sharing the screenshot.'), target: '_blank', rel: 'noopener noreferrer' });
       w.appendChild(icon('chat', '')); w.appendChild(el('span', "I've paid — send screenshot")); body.appendChild(w);
     }
-    body.appendChild(el('p', 'The studio confirms each UPI payment manually, so this page updates once it has been verified.', 'small muted', { style: 'text-align:center;' }));
+    body.appendChild(el('p', 'The studio confirms each UPI payment manually, so this page updates once it has been verified.', 'small muted span', { style: 'text-align:center;' }));
     inner.appendChild(body); card.appendChild(dr);
     tg.onclick = () => { const o = dr.classList.toggle('open'); chev.classList.toggle('open', o); tg.setAttribute('aria-expanded', o); };
     put(colR, card, 3);
@@ -290,14 +294,14 @@
   }
 
   // ---- actions ----
-  const act = el('div', null, 'stack no-print');
+  const act = el('div', null, 'stack no-print act');
   const pr = el('button', null, 'btn soft', { type: 'button' }); pr.appendChild(icon('file_download', '')); pr.appendChild(el('span', 'Download / Print PDF')); pr.onclick = () => window.print();
   act.appendChild(pr);
   if (studioPhone) {
     const w = el('a', null, 'btn soft', { href: waLink(studioPhone, 'Hi, I have a question about invoice ' + inv.invoice_no), target: '_blank', rel: 'noopener noreferrer' });
     w.appendChild(icon('chat', '')); w.appendChild(el('span', 'Ask on WhatsApp')); act.appendChild(w);
   }
-  const back = el('a', null, 'text-btn', { href: 'login.html', style: 'align-self:center;margin-top:.4rem;' });
+  const back = el('a', null, 'text-btn span', { href: 'login.html', style: 'justify-self:center;align-self:center;margin-top:.4rem;' });
   back.appendChild(icon('arrow_back', '')); back.lastChild.style.fontSize = '14px'; back.appendChild(document.createTextNode(' My account')); act.appendChild(back);
   put(colR, act, 5);
   root.appendChild(split);
