@@ -257,7 +257,7 @@ button.pill { border: none; cursor: pointer; }
    ===================================================================== */
 
 /* ---------- vector backdrop ---------- */
-#view-profile { position: relative; z-index: 1; padding-bottom: 9rem; }
+#view-profile { position: relative; z-index: 1; padding-bottom: 9rem; overflow-x: clip; }
 @keyframes fxSpin  { to { transform: rotate(360deg); } }
 
 /* aperture in the hero */
