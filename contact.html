@@ -281,6 +281,54 @@
         transform: translateX(-50%);
       }
     }
+
+    /* ============================================
+       MOBILE / TOUCH OPTIMISATION
+       (the site root is 80% scale, so 1rem is ~12.8px;
+        sizes below are chosen to be readable on a phone)
+       ============================================ */
+    .contact-grid > * { min-width: 0; }              /* stop grid children forcing sideways scroll */
+    .info-block a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(128,128,128,.35); transition: border-color .3s; }
+    .info-block a:hover { border-color: currentColor; }
+    .info-block p a { display: inline-block; padding: 2px 0; }
+    .map-placeholder { height: 220px; }
+    .map-placeholder iframe { width: 100%; height: 100%; display: block; border: 0; }
+    .social-link { cursor: pointer; }
+
+    @media (max-width: 768px) {
+      main { padding-top: calc(var(--nav-height) + 12px); }
+      .contact-hero { padding: 1.6rem var(--px) 0.6rem; }
+      .contact-hero h1 { font-size: clamp(2.2rem, 10vw, 3rem); letter-spacing: -0.04em; }
+      .contact-grid { padding: 1.2rem var(--px) 2.5rem; gap: 2.4rem; }
+      .form-intro { font-size: 0.95rem; max-width: none; margin-bottom: 1.4rem; }
+      .contact-form { gap: 1.3rem; }
+      .form-group label,
+      .info-block .info-label { font-size: 0.68rem; letter-spacing: 0.18em; }
+      /* 16px inputs: stops iOS from zooming the page when a field is focused */
+      .glass-field input,
+      .glass-field textarea { font-size: 16px; padding-top: 1rem; padding-bottom: 1rem; }
+      .glass-field--area textarea { min-height: 140px; }
+      .glass-field:focus-within { transform: none; }   /* no jumpy scaling while typing on a phone */
+      #autofill-note { font-size: 0.8rem !important; }
+      .btn-send { width: 100%; justify-content: center; min-height: 52px; font-size: 0.75rem; padding: 1rem 1.6rem; }
+      .studio-img { aspect-ratio: 4 / 3; }
+      .info-grid { grid-template-columns: 1fr; gap: 1.4rem; }
+      .info-block p { font-size: 1.05rem; line-height: 1.7; }
+      .contact-info .info-label { font-size: 0.68rem !important; letter-spacing: 0.18em !important; }
+      .social-links { gap: 0.8rem; }
+      .social-link {
+        font-size: 0.72rem; padding: 0.75rem 1.1rem; min-height: 44px;
+        display: inline-flex; align-items: center;
+        border: 1px solid rgba(128,128,128,.35); border-radius: 9999px;
+      }
+      .map-placeholder { height: 240px; border-radius: 14px; }
+      .marquee-section { padding: 0.5rem 0 1.5rem; }
+      .marquee-inner span { font-size: 14vw; }
+    }
+
+    @media (max-width: 380px) {
+      .contact-hero h1 br { display: none; }
+    }
   </style>
 </head>
 
@@ -442,11 +490,11 @@
         <div class="info-grid">
           <div class="info-block">
             <span class="info-label">Location</span>
-            <p>Shop No. D24A, Devli Rd, Khanpur Extension,<br />Khanpur, New Delhi, Delhi 110062</p>
+            <p><a href="https://maps.app.goo.gl/UT1yKP69UiYti4FJ9" target="_blank" rel="noopener">Shop No. D24A, Devli Rd, Khanpur Extension,<br />Khanpur, New Delhi, Delhi 110062</a></p>
           </div>
           <div class="info-block">
             <span class="info-label">Inquiries</span>
-            <p>kalkastdd@gmail.com<br />+91 9717029642 <br>+91 9999980621</p>
+            <p><a href="mailto:kalkastdd@gmail.com">kalkastdd@gmail.com</a><br /><a href="tel:+919717029642">+91 9717029642</a><br /><a href="tel:+919999980621">+91 9999980621</a></p>
           </div>
         </div>
         <div>
