@@ -99,13 +99,14 @@
 [data-theme="dark"] .award-row:hover { background: #fff; color: #000; }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 80%; scroll-behavior: smooth; }
+html { font-size: 80%; scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   font-family: 'Inter', sans-serif;
   background-color: var(--surface);
   color: var(--on-surface);
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ---- TYPOGRAPHY ---- */
