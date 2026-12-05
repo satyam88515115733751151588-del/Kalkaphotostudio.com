@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /invoice.html
+Disallow: /milestones.html
+Disallow: /product.html
+Disallow: /album/
+Disallow: /quotation/
+Disallow: /shop/admin.html
+
+Sitemap: https://www.kalkaphotostudio.com/sitemap.xml

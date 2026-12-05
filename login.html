@@ -4,7 +4,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Account — Kalka digital</title>
+  <title>My Account | Kalka Digital Photo Studio</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="icon" href="favicon.ico">
   <script>if (!localStorage.getItem('kd-theme')) document.documentElement.setAttribute('data-theme', 'dark');</script>
   <link rel="stylesheet" href="styles.css" />
@@ -13,80 +17,78 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
   <style>
     main { padding-top: calc(var(--nav-height) + 24px); }
-    .auth-wrap { padding: 3rem var(--px) 5rem; min-height: 70vh; }
-    .auth-card {
-      max-width: 480px; margin: 0 auto; padding: 2.2rem 2rem 2rem;
-      border-radius: 28px; background: var(--glass-fill-strong);
-      box-shadow: var(--glass-shadow), 0 0 0 0.5px var(--glass-edge), inset 0 0 0 1px var(--glass-rim-soft), inset 0 1.5px 1px var(--glass-rim);
-    }
-    .auth-card h1 { font-size: 2rem; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 0.4rem; }
-    .auth-card h1 em { font-weight: 400; }
-    .auth-sub { font-size: 0.78rem; color: var(--on-surface-variant); margin-bottom: 1.6rem; line-height: 1.6; }
-    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 9999px; background: var(--glass-fill-strong); box-shadow: inset 0 0 0 1px var(--glass-rim-soft); margin-bottom: 1.4rem; }
-    .auth-tab { border: none; background: transparent; padding: 0.65rem 0; border-radius: 9999px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--on-surface-variant); transition: background 0.25s, color 0.25s; }
-    .auth-tab.active { background: var(--on-surface); color: var(--surface); }
-    .auth-form { display: flex; flex-direction: column; gap: 1.1rem; }
-    .auth-form .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-    .auth-form label { font-size: 0.52rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--on-surface-variant); font-family: 'Inter', sans-serif; }
-    .btn-auth { background: var(--on-surface); color: var(--surface); border: none; padding: 0.95rem 1.6rem; border-radius: 9999px; font-family: 'Inter', sans-serif; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; transition: transform 0.3s var(--spring), opacity 0.2s; }
-    .btn-auth:hover { transform: scale(1.02); }
-    .btn-auth:disabled { opacity: 0.55; cursor: wait; transform: none; }
-    .btn-google { display: flex; align-items: center; justify-content: center; gap: 0.7rem; width: 100%; background: #fff; color: #3c4043; border: 1px solid #dadce0; padding: 0.85rem 1.2rem; border-radius: 9999px; font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 500; cursor: pointer; transition: box-shadow 0.25s, transform 0.3s var(--spring); }
-    .btn-google:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.18); transform: scale(1.015); }
+    .auth-wrap { padding: 48px var(--px) 80px; min-height: 70vh; }
+    .auth-card { max-width: 440px; margin: 0 auto; padding: 32px; border-radius: 16px; background: var(--surface-container-lowest); box-shadow: inset 0 0 0 1px var(--hairline), var(--shadow-float); }
+    .auth-card h1 { font-family: 'Noto Serif', serif; font-weight: 400; font-size: 32px; letter-spacing: -.02em; line-height: 1.1; margin-bottom: 8px; }
+    .auth-sub { font-size: 14px; color: var(--on-surface-variant); margin-bottom: 24px; line-height: 22px; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-container); margin-bottom: 24px; }
+    .auth-tab { border: none; background: transparent; height: 36px; border-radius: 8px; cursor: pointer; font: 500 14px/1 'Inter', sans-serif; color: var(--on-surface-variant); transition: background-color .15s var(--ease), color .15s var(--ease); }
+    .auth-tab:hover { color: var(--on-surface); }
+    .auth-tab.active { background: var(--surface-container-lowest); color: var(--on-surface); box-shadow: inset 0 0 0 1px var(--hairline); }
+    .auth-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .auth-form { display: flex; flex-direction: column; gap: 16px; }
+    .auth-form .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .auth-form label { font: 500 13px/16px 'Inter', sans-serif; color: var(--on-surface-variant); }
+    .btn-auth { background: var(--on-surface); color: var(--surface); border: none; height: 44px; padding: 0 20px; border-radius: 10px; font: 500 14px/1 'Inter', sans-serif; cursor: pointer; transition: background-color .15s var(--ease), transform .15s var(--ease); }
+    .btn-auth:hover { background: var(--primary-fixed); }
+    .btn-auth:active { transform: scale(.98); }
+    .btn-auth:disabled { opacity: .55; cursor: wait; transform: none; }
+    .btn-google { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; height: 44px; background: #fff; color: #3c4043; border: 1px solid #dadce0; padding: 0 16px; border-radius: 10px; font: 500 14px/1 'Inter', sans-serif; cursor: pointer; transition: background-color .15s var(--ease); }
+    .btn-google:hover { background: #f8f9fa; }
     .btn-google svg { width: 18px; height: 18px; }
-    .auth-or { display: flex; align-items: center; gap: 0.9rem; margin: 1.3rem 0; font-size: 0.52rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--outline); }
+    .auth-or { display: flex; align-items: center; gap: 16px; margin: 20px 0; font-size: 13px; color: var(--on-surface-variant); }
     .auth-or::before, .auth-or::after { content: ''; flex: 1; height: 1px; background: var(--outline-variant); }
-    .auth-link { background: none; border: none; padding: 0; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 0.7rem; color: var(--on-surface-variant); text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
-    .auth-link:hover { color: var(--on-surface); }
-    .auth-msg { font-size: 0.74rem; line-height: 1.55; padding: 0.8rem 1rem; border-radius: 14px; margin-top: 1rem; background: rgba(120,120,120,0.12); color: var(--on-surface); }
-    .auth-msg.error { background: rgba(200,60,60,0.12); color: #b23a3a; }
-    .auth-msg.ok { background: rgba(60,160,110,0.14); color: #2f8a5f; }
+    .auth-link { background: none; border: none; padding: 0; cursor: pointer; font: 400 13px/16px 'Inter', sans-serif; color: var(--on-surface-variant); text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; transition: color .15s var(--ease); }
+    .auth-link:hover { color: var(--accent); }
+    .auth-msg { font-size: 14px; line-height: 20px; padding: 12px 16px; border-radius: 10px; margin-top: 16px; background: var(--surface-container); color: var(--on-surface); }
+    .auth-msg.error { background: rgba(178, 58, 58, .1); color: #b23a3a; }
+    .auth-msg.ok { background: rgba(47, 138, 95, .12); color: #2f7a57; }
     [data-theme="dark"] .auth-msg.error { color: #e88080; }
     [data-theme="dark"] .auth-msg.ok { color: #6dbf99; }
-    .profile-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.6rem; }
-    .avatar { width: 58px; height: 58px; border-radius: 50%; background: var(--on-surface); color: var(--surface); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif', serif; font-size: 1.4rem; overflow: hidden; flex-shrink: 0; }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-head { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
     .profile-head .who { min-width: 0; }
-    .profile-head .who strong { display: block; font-size: 1rem; letter-spacing: -0.02em; }
-    .profile-head .who span { display: block; font-size: 0.72rem; color: var(--on-surface-variant); overflow: hidden; text-overflow: ellipsis; }
-    .profile-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; }
+    .profile-head .who strong { display: block; font-size: 16px; font-weight: 500; }
+    .profile-head .who span { display: block; font-size: 13px; color: var(--on-surface-variant); overflow: hidden; text-overflow: ellipsis; }
+    .profile-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
     .btn-ghost { background: transparent; color: var(--on-surface); box-shadow: inset 0 0 0 1px var(--outline-variant); }
     [hidden] { display: none !important; }
-    /* package pill picker */
-    .pk-box { display: flex; flex-direction: column; gap: .8rem; padding: .9rem; border-radius: 20px; background: var(--surface-container-low); box-shadow: inset 0 0 0 1px var(--glass-rim-soft); }
-    .pk-selected { display: flex; flex-wrap: wrap; gap: .45rem; min-height: 40px; align-items: center; }
-    .pk-empty { font-size: .7rem; color: var(--outline); padding-left: .2rem; }
+
+    /* package picker */
+    .pk-box { display: flex; flex-direction: column; gap: 12px; padding: 12px; border-radius: 12px; background: var(--surface-container); box-shadow: inset 0 0 0 1px var(--hairline); }
+    .pk-selected { display: flex; flex-wrap: wrap; gap: 8px; min-height: 32px; align-items: center; }
+    .pk-empty { font-size: 13px; color: var(--on-surface-variant); }
     .pk-divider { height: 1px; background: var(--outline-variant); }
-    .pk-options { display: flex; flex-wrap: wrap; gap: .45rem; }
-    .pk-pill { display: inline-flex; align-items: center; gap: .35rem; height: 34px; padding: 0 .95rem; border: none; border-radius: 9999px; cursor: pointer; font: 600 .52rem/1 'Inter', sans-serif; letter-spacing: .14em; text-transform: uppercase; background: var(--surface-container); color: var(--on-surface-variant); box-shadow: inset 0 0 0 1px var(--glass-rim-soft); transition: background .25s, color .25s, transform .35s var(--spring); }
-    .pk-pill:hover { background: var(--surface-container-high); color: var(--on-surface); transform: translateY(-1px); }
-    .pk-pill:active { transform: scale(.96); }
-    .pk-pill.sel { background: var(--on-surface); color: var(--surface); padding-right: .5rem; animation: pop .45s var(--spring) both; }
-    .pk-pill.sel:hover { background: var(--on-surface); color: var(--surface); }
-    .pk-x { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: rgba(128,128,128,.35); }
+    .pk-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pk-pill { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px; border: none; border-radius: 8px; cursor: pointer; font: 500 13px/1 'Inter', sans-serif; background: var(--surface-container-high); color: var(--on-surface-variant); transition: background-color .15s var(--ease), color .15s var(--ease); }
+    .pk-pill:hover { background: var(--surface-container-highest); color: var(--on-surface); }
+    .pk-pill:active { transform: scale(.98); }
+    .pk-pill.sel { background: var(--on-surface); color: var(--surface); padding-right: 6px; animation: pop .2s var(--ease) both; }
+    .pk-pill.sel:hover { background: var(--primary-fixed); color: var(--surface); }
+    .pk-x { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 6px; background: rgba(128, 128, 128, .3); }
     .pk-x svg { width: 10px; height: 10px; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; }
-    .pk-pill.sel:hover .pk-x { background: rgba(200,60,60,.55); }
-    .pk-pill:focus-visible { outline: 2px solid var(--on-surface); outline-offset: 2px; }
-    .pk-custom { display: flex; gap: .5rem; align-items: center; }
+    .pk-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .pk-custom { display: flex; gap: 8px; align-items: center; }
     .pk-custom .f-input { height: 40px; }
-    .pk-pill.gold { cursor: default; background: linear-gradient(135deg, #fff3c4 0%, #f5d36b 45%, #d9a521 100%); color: #3b2a00; box-shadow: inset 0 0 0 1px rgba(160,112,0,.55), 0 2px 10px rgba(217,165,33,.35); padding: 0 .8rem; animation: pop .45s var(--spring) both; }
-    .pk-pill.gold:hover { transform: none; background: linear-gradient(135deg, #fff3c4 0%, #f5d36b 45%, #d9a521 100%); color: #3b2a00; }
-    .pk-pill.gold .pk-free { font-size: .42rem; letter-spacing: .16em; padding: .2rem .4rem; border-radius: 9999px; background: #3b2a00; color: #f5d36b; }
-    .pk-gold-note { flex-basis: 100%; font-size: .68rem; color: #b7860b; margin: 0 0 -.1rem .2rem; }
-    .pk-crew { display: flex; flex-direction: column; gap: .5rem; }
-    .pk-crew-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .55rem .8rem; border-radius: 14px; background: var(--surface-container); box-shadow: inset 0 0 0 1px var(--glass-rim-soft); animation: pop .4s var(--spring) both; }
-    .pk-crew-row > span { font: 600 .55rem/1 'Inter', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--on-surface-variant); }
-    .pk-step { display: inline-flex; align-items: center; gap: .6rem; }
-    .pk-step button { width: 30px; height: 30px; border: none; border-radius: 50%; cursor: pointer; font-size: 1.05rem; line-height: 1; background: var(--surface-container-high); color: var(--on-surface); box-shadow: inset 0 0 0 1px var(--glass-rim-soft); }
+    /* free items that come with the album: flat safelight accent */
+    .pk-pill.gold { cursor: default; background: transparent; color: var(--on-surface); box-shadow: inset 0 0 0 1px var(--accent); padding: 0 8px 0 12px; animation: pop .2s var(--ease) both; }
+    .pk-pill.gold:hover { background: transparent; color: var(--on-surface); }
+    .pk-pill.gold .pk-free { font-size: 12px; font-weight: 500; padding: 2px 6px; border-radius: 4px; background: var(--accent); color: var(--surface); }
+    .pk-gold-note { flex-basis: 100%; font-size: 13px; color: var(--accent); }
+    .pk-crew { display: flex; flex-direction: column; gap: 8px; }
+    .pk-crew-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 10px; background: var(--surface-container-high); animation: pop .2s var(--ease) both; }
+    .pk-crew-row > span { font: 500 13px/16px 'Inter', sans-serif; color: var(--on-surface-variant); }
+    .pk-step { display: inline-flex; align-items: center; gap: 12px; }
+    .pk-step button { width: 28px; height: 28px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; line-height: 1; background: var(--surface-container-highest); color: var(--on-surface); }
     .pk-step button:disabled { opacity: .35; cursor: not-allowed; }
-    .pk-step button:focus-visible { outline: 2px solid var(--on-surface); outline-offset: 2px; }
-    .pk-step output { min-width: 1.4ch; text-align: center; font-weight: 600; font-size: .9rem; }
-    .pk-pill.album-cta { order: -1; height: 38px; padding: 0 1.1rem; color: #3b2a00; background: linear-gradient(110deg, #f5d36b 0%, #fff3c4 35%, #f5d36b 50%, #d9a521 100%); background-size: 220% 100%; box-shadow: inset 0 0 0 1px rgba(160,112,0,.6), 0 3px 14px rgba(217,165,33,.5); animation: albumShine 3.2s linear infinite; }
-    .pk-pill.album-cta:hover { background: linear-gradient(110deg, #f5d36b 0%, #fff3c4 35%, #f5d36b 50%, #d9a521 100%); background-size: 220% 100%; color: #3b2a00; transform: translateY(-2px) scale(1.03); }
-    .pk-pill.album-cta .pk-gift { font-size: .42rem; letter-spacing: .14em; padding: .22rem .45rem; border-radius: 9999px; background: #3b2a00; color: #f5d36b; }
-    @keyframes albumShine { from { background-position: 100% 0; } to { background-position: -120% 0; } }
+    .pk-step button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .pk-step output { min-width: 2ch; text-align: center; font-weight: 500; font-size: 14px; font-variant-numeric: tabular-nums; }
+    /* the Album option is the one thing that comes with gifts, so it is the one accent button */
+    .pk-pill.album-cta { order: -1; height: 36px; padding: 0 12px; background: var(--accent); color: var(--surface); }
+    .pk-pill.album-cta:hover { background: color-mix(in srgb, var(--accent) 88%, #000); color: var(--surface); }
+    .pk-pill.album-cta .pk-gift { font-size: 12px; font-weight: 500; padding: 2px 6px; border-radius: 4px; background: rgba(255, 255, 255, .2); color: inherit; }
+    [data-theme="dark"] .pk-pill.album-cta .pk-gift { background: rgba(0, 0, 0, .18); }
     @media (prefers-reduced-motion: reduce) { .pk-pill, .pk-pill.sel, .pk-pill.gold, .pk-pill.album-cta, .pk-crew-row { animation: none; transition: none; } }
-    #view-profile.app { padding-top: 1.5rem; }
+    #view-profile.app { padding-top: 24px; }
   </style>
 </head>
 <body>
@@ -95,7 +97,7 @@
     <a href="login.html" class="navbar-account" aria-label="Account" title="Account">
       <svg class="glass-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5"/></svg>
     </a>
-    <a href="index.html" class="navbar-brand">Kalka digital</a>
+    <a href="index.html" class="navbar-brand">Kalka Digital</a>
     <div class="navbar-links">
       <a href="index.html">Home</a>
       <a href="gallery.html">Gallery</a>
@@ -107,7 +109,7 @@
       <a href="contact.html">Contact</a>
     </div>
     <div class="navbar-controls">
-      <a href="contact.html" class="btn-book">Book a Session</a>
+      <a href="contact.html" class="btn-book">Book a session</a>
       <button class="theme-toggle" aria-label="Toggle dark mode">
         <span class="material-symbols-outlined icon-sun">light_mode</span>
         <span class="material-symbols-outlined icon-moon">dark_mode</span>
@@ -133,7 +135,7 @@
         <a href="contact.html" class="mobile-link">Contact</a>
       </div>
       <div class="mobile-drawer-footer">
-        <a href="contact.html" class="btn-book-mobile">Book a Session</a>
+        <a href="contact.html" class="btn-book-mobile">Book a session</a>
         <button class="mobile-theme-toggle" aria-label="Toggle dark mode">
           <span class="material-symbols-outlined icon-sun">light_mode</span>
           <span class="material-symbols-outlined icon-moon">dark_mode</span>
@@ -149,8 +151,8 @@
 
         <!-- ===== SIGNED OUT ===== -->
         <div id="view-auth">
-          <h1 id="auth-title">Welcome <em>back</em></h1>
-          <p class="auth-sub" id="auth-sub">Sign in to see your saved details and book sessions faster.</p>
+          <h1 id="auth-title">Sign in</h1>
+          <p class="auth-sub" id="auth-sub">See your bookings, invoices and saved details</p>
 
           <div class="auth-tabs" role="tablist">
             <button class="auth-tab active" id="tab-signin" type="button" role="tab">Sign in</button>
@@ -176,7 +178,7 @@
               <label for="si-pass">Password</label>
               <div class="glass-field">
                 <svg class="glass-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-                <input type="password" id="si-pass" autocomplete="current-password" placeholder="Your password" required />
+                <input type="password" id="si-pass" autocomplete="current-password" placeholder="Password" required />
               </div>
             </div>
             <button class="btn-auth" type="submit">Sign in</button>
@@ -188,7 +190,7 @@
               <label for="su-name">Full Name</label>
               <div class="glass-field">
                 <svg class="glass-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>
-                <input type="text" id="su-name" autocomplete="name" placeholder="Your full name" required />
+                <input type="text" id="su-name" autocomplete="name" placeholder="Full name" required />
               </div>
             </div>
             <div class="form-group">
@@ -209,7 +211,7 @@
               <label for="su-pass">Password (min. 8 characters)</label>
               <div class="glass-field">
                 <svg class="glass-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-                <input type="password" id="su-pass" autocomplete="new-password" placeholder="Choose a password" minlength="8" required />
+                <input type="password" id="su-pass" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required />
               </div>
             </div>
             <button class="btn-auth" type="submit">Create account</button>
@@ -218,7 +220,7 @@
 
         <!-- ===== NEW PASSWORD (after reset-email link) ===== -->
         <div id="view-recovery" hidden>
-          <h1>New <em>password</em></h1>
+          <h1>New password</h1>
           <p class="auth-sub">Choose a new password for your account.</p>
           <form class="auth-form" id="form-recovery" novalidate>
             <div class="form-group">
@@ -242,16 +244,14 @@
 
     <section class="acct-hero" id="acct-hero">
       <div class="acct-intro">
-        <svg class="aperture" viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true" focusable="false"><circle r="96"/><circle r="80" stroke-dasharray="2 7"/><g id="blade"><path d="M0-28 46-70 20-92"/></g><use href="#blade" transform="rotate(60)"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(240)"/><use href="#blade" transform="rotate(300)"/><circle r="28"/></svg>
                 <div class="profile-head">
           <div class="avatar" id="pf-avatar">?</div>
-          <div class="grow"><strong id="pf-name" style="display:block;font-size:1rem;letter-spacing:-.02em;">Your account</strong><span class="small muted" id="pf-email" style="display:block;overflow:hidden;text-overflow:ellipsis;"></span></div>
+          <div class="grow"><strong id="pf-name" style="display:block;font-size:16px;font-weight:500;">Your account</strong><span class="small muted" id="pf-email" style="display:block;overflow:hidden;text-overflow:ellipsis;"></span></div>
           <button class="btn ghost sm" id="btn-signout" type="button">Sign out</button>
         </div>
         <div class="stack">
-          <div class="eyebrow"><span class="dot pulse"></span><span id="pf-greet">Member area</span></div>
-          <h1 class="h-display">Your studio <em>account</em></h1>
-          <p class="lead">Track your bookings, view invoices and keep your details and special dates in one place.</p>
+          <h1 class="h-display">Your studio account</h1>
+          <p class="lead">Track your bookings, view invoices and keep your details and special dates in one place</p>
         </div>
         <div class="acct-cta">
           <a class="btn" href="#form-booking" id="cta-book"><span class="material-symbols-outlined">event_available</span><span>Request a booking</span></a>
@@ -262,40 +262,17 @@
     </section>
 
     <div class="acct-stats">
-      <button class="stat" type="button" data-go="bookings"><svg class="stat-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3" pathLength="1"/><path d="M3.5 10h17M8 3v4M16 3v4" pathLength="1"/></svg><span class="eyebrow">Bookings</span><span class="stat-n money" id="st-bk">–</span><span class="small muted" id="st-bk-sub"></span></button>
-      <button class="stat" type="button" data-go="invoices"><svg class="stat-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z" pathLength="1"/><path d="M9.2 8.5h5.6M9.2 12h5.6" pathLength="1"/></svg><span class="eyebrow">Invoices</span><span class="stat-n money" id="st-inv">–</span><span class="small muted" id="st-inv-sub"></span></button>
-      <button class="stat" type="button" data-go="offers"><svg class="stat-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.6 1.6 0 0 1 0 2.2l-6.5 6.5a1.6 1.6 0 0 1-2.2 0z" pathLength="1"/><circle cx="8" cy="8" r="1.4" pathLength="1"/></svg><span class="eyebrow">Offers</span><span class="stat-n money" id="st-off">–</span><span class="small muted" id="st-off-sub"></span></button>
-      <a class="stat" href="milestones.html"><svg class="stat-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10a4.2 4.2 0 0 1 7.5-2.6 4.2 4.2 0 0 1 7.5 2.6c0 5.4-7.5 10-7.5 10z" pathLength="1"/></svg><span class="eyebrow">Saved dates</span><span class="stat-n money" id="st-ms">–</span><span class="small muted" id="st-ms-sub"></span></a>
+      <button class="stat" type="button" data-go="bookings"><span class="eyebrow">Bookings</span><span class="stat-n money" id="st-bk">–</span><span class="small muted" id="st-bk-sub"></span></button>
+      <button class="stat" type="button" data-go="invoices"><span class="eyebrow">Invoices</span><span class="stat-n money" id="st-inv">–</span><span class="small muted" id="st-inv-sub"></span></button>
+      <button class="stat" type="button" data-go="offers"><span class="eyebrow">Offers</span><span class="stat-n money" id="st-off">–</span><span class="small muted" id="st-off-sub"></span></button>
+      <a class="stat" href="milestones.html"><span class="eyebrow">Saved dates</span><span class="stat-n money" id="st-ms">–</span><span class="small muted" id="st-ms-sub"></span></a>
     </div>
 
-    <div class="split">
+    <div class="split single">
       <div class="col sticky-col">
-        <aside class="card art-card" aria-label="Studio illustration">
-          <svg class="art-svg" viewBox="0 0 360 250" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <ellipse class="orbit" cx="180" cy="132" rx="160" ry="50" transform="rotate(-16 180 132)" stroke-dasharray="3 7" opacity=".5"/>
-            <circle r="4.5" fill="currentColor" stroke="none"><animateMotion dur="9s" repeatCount="indefinite" path="M-143,172 a160,50 -16 1,0 320,-80 a160,50 -16 1,0 -320,80"/></circle>
-            <g class="corner" stroke-width="2"><path d="M22 52V28a6 6 0 0 1 6-6h24" pathLength="1"/><path d="M338 52V28a6 6 0 0 0-6-6h-24" pathLength="1"/><path d="M22 198v24a6 6 0 0 0 6 6h24" pathLength="1"/><path d="M338 198v24a6 6 0 0 1-6 6h-24" pathLength="1"/></g>
-            <rect class="draw" x="56" y="78" width="248" height="134" rx="24" pathLength="1"/>
-            <path class="draw" d="M128 78l10-20h56l10 20" pathLength="1"/>
-            <rect class="draw" x="240" y="64" width="24" height="8" rx="4" pathLength="1"/>
-            <g class="lens">
-              <circle cx="180" cy="146" r="50"/><circle class="ring" cx="180" cy="146" r="38" stroke-dasharray="4 8"/><circle cx="180" cy="146" r="22"/>
-              <path d="M165 138a18 18 0 0 1 12-9" opacity=".8"/>
-            </g>
-            <g class="spark" transform="translate(274 104)"><path d="M0-9 2.4-2.4 9 0 2.4 2.4 0 9-2.4 2.4-9 0-2.4-2.4z" fill="currentColor" stroke="none"/></g>
-            <path class="draw" d="M76 104h22" pathLength="1"/>
-          </svg>
-          <div class="stack" style="gap:.35rem;">
-            <div class="eyebrow"><span class="dot pulse"></span><span>Your studio, in one place</span></div>
-            <h2 class="h-sec art-title">Every frame, remembered.</h2>
-            <p class="lead">Use the bar at the bottom of the screen to open your bookings, invoices, offers and details.</p>
-          </div>
-        </aside>
-      </div>
-      <div class="col sticky-col">
-        <form class="card stack" id="form-booking" novalidate style="gap:1rem;">
-      <div class="row between"><div class="row"><span class="material-symbols-outlined" style="font-size:18px;">event_available</span><h2 class="h-sec">Request a booking</h2></div><span class="eyebrow">New</span></div>
-      <p class="lead" style="margin-top:-.4rem;">We'll confirm on WhatsApp or phone, and the status below will update.</p>
+        <form class="card stack" id="form-booking" novalidate style="gap:12px;">
+      <h2 class="h-sec">Request a booking</h2>
+      <p class="lead" style="margin-top:-4px;">We'll confirm on WhatsApp or phone, and the status below will update.</p>
       <div class="f-group"><label class="f-label" for="bk-type">Event type</label>
         <select class="f-select" id="bk-type">
           <option value="">Select…</option>
@@ -319,7 +296,7 @@
         </div>
       </div>
       <div class="f-group"><label class="f-label" for="bk-place">Venue / place</label><input class="f-input" id="bk-place" maxlength="160" placeholder="Venue name and area" /></div>
-      <div class="f-group"><label class="f-label" for="bk-notes">Anything else? (optional)</label><textarea class="f-area" id="bk-notes" maxlength="600" rows="3"></textarea></div>
+      <div class="f-group"><label class="f-label" for="bk-notes">Notes (optional)</label><textarea class="f-area" id="bk-notes" maxlength="600" rows="3"></textarea></div>
       <button class="btn" type="submit"><span>Send request</span></button>
     </form>
 
@@ -334,7 +311,6 @@
   <!-- Account chrome lives OUTSIDE <main>: main's page-transition animation would otherwise trap position:fixed -->
   <div id="acct-chrome" hidden>
   <!-- decorative vector backdrop (purely visual) -->
-  <div class="acct-fx" id="acct-fx" aria-hidden="true"><div class="fx-sheet" id="fx-sheet"></div></div>
     <div class="acct-backdrop" id="acct-backdrop"></div>
     <section class="acct-sheet" id="acct-sheet" role="dialog" aria-modal="false" aria-labelledby="sheet-title" aria-hidden="true">
       <header class="sheet-head">
@@ -361,7 +337,7 @@
         <section class="pane" id="pane-offers" role="tabpanel" hidden>
     <div class="stack" id="offers-box" hidden>
       <div class="eyebrow between"><span>Member offers</span></div>
-      <p class="lead" style="margin-top:-.3rem;">Mention the code when you book and we'll apply the offer.</p>
+      <p class="lead" style="margin-top:-4px;">Mention the code when you book and we'll apply the offer.</p>
       <div class="stack" id="offers-list"></div>
     </div>
 
@@ -369,9 +345,9 @@
           <div class="card empty" id="offers-empty" hidden>No member offers right now. Check back soon.</div>
         </section>
         <section class="pane" id="pane-details" role="tabpanel" hidden>
-    <form class="card stack" id="form-profile" novalidate style="gap:1rem;">
+    <form class="card stack" id="form-profile" novalidate style="gap:12px;">
       <div class="row between"><div class="row"><span class="material-symbols-outlined" style="font-size:18px;">badge</span><h2 class="h-sec">Your details</h2></div></div>
-      <p class="lead" style="margin-top:-.4rem;">Saved to your account so we know who you are when you book.</p>
+      <p class="lead" style="margin-top:-4px;">Saved to your account so we know who you are when you book.</p>
       <div class="f-group"><label class="f-label" for="pf-fullname">Full name</label><input class="f-input" id="pf-fullname" autocomplete="name" /></div>
       <div class="f-group"><label class="f-label" for="pf-phone">Phone / WhatsApp</label><input class="f-input" type="tel" id="pf-phone" autocomplete="tel" /></div>
       <div class="f-group"><label class="f-label" for="pf-city">City / area</label><input class="f-input" id="pf-city" autocomplete="address-level2" /></div>
@@ -399,34 +375,36 @@
   </div>
 
   <!-- FOOTER -->
+  <!-- site-footer -->
   <footer class="footer">
     <div>
-      <div class="footer-brand">Kalka digital</div>
-      <p>© 2026 Kalka digital. All Rights Reserved.</p>
-    </div>
-    <div>
-      <span class="footer-heading">Directory</span>
-      <a href="https://www.instagram.com/kalka.studio1999/" target="_blank">Instagram</a> <a
-        href="https://www.youtube.com/@KalkaStudio" target="_blank">Youtube</a><a
-        href="https://www.justdial.com/Delhi/Kalka-Digital-Photo-Studio-Khanpur/011PXX11-XX11-141117175737-Z3Q6_BZDET?auto=1&trkid=2305672264&term=kalka%20studio%20khanpur"
-        target="_blank">Just Dial</a><a href="https://maps.app.goo.gl/UT1yKP69UiYti4FJ9" target="_blank">Google Maps</a>
-      <span class="footer-heading" style="margin-top:0.8rem;">Legal</span>
-      <a href="terms.html">Terms &amp; Conditions</a>
-      <a href="privacy.html">Privacy Policy</a>
-    </div>
-    <div>
-      <span class="footer-heading">Contact</span>
-      <span>kalkastd@gmail.com</span>
-      <span style="margin-top:1rem;">Newsletter</span>
-      <div class="footer-newsletter">
-        <input type="email" placeholder="EMAIL ADDRESS" />
-        <button class="material-symbols-outlined">trending_flat</button>
+      <div class="footer-brand">Kalka Digital Photo Studio</div>
+      <p>Photography and films for weddings, family functions and portraits in Khanpur, New Delhi. Since 1999.</p>
+      <p style="margin-top:0.8rem;">&copy; 2026 Kalka Digital Photo Studio. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
       </div>
+    </div>
+    <div>
+      <span class="footer-heading">Visit &amp; contact</span>
+      <a style="margin-bottom:8px" href="https://maps.app.goo.gl/UT1yKP69UiYti4FJ9" target="_blank" rel="noopener noreferrer">Shop No. D24A, Devli Rd, Khanpur Extension,<br>Khanpur, New Delhi 110062</a>
+      <a href="tel:+919717029642">+91 97170 29642</a>
+      <a href="tel:+919999980621">+91 99999 80621</a>
+      <a href="mailto:kalkastd@gmail.com">kalkastd@gmail.com</a>
+      <a href="https://wa.me/919717029642?text=Hi%20Kalka%20Digital%20Photo%20Studio%2C%20I%27d%20like%20to%20enquire%20about%20a%20photography%20session." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+    </div>
+    <div>
+      <span class="footer-heading">Follow</span>
+      <a href="https://www.instagram.com/kalka.studio1999/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.youtube.com/@KalkaStudio" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://www.justdial.com/Delhi/Kalka-Digital-Photo-Studio-Khanpur/011PXX11-XX11-141117175737-Z3Q6_BZDET" target="_blank" rel="noopener noreferrer">Just Dial</a>
+      <a href="https://maps.app.goo.gl/UT1yKP69UiYti4FJ9" target="_blank" rel="noopener noreferrer">Google Maps</a>
     </div>
   </footer>
 
   <script src="main.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
   <script src="assets/app.js"></script>
   <script>
     const $ = id => document.getElementById(id);
@@ -507,12 +485,12 @@
       // ---- slideshow of the studio's own uploaded photos ----
       const optimise = u => (u.indexOf('/upload/') > -1 && u.indexOf('/upload/f_auto') < 0) ? u.replace('/upload/', '/upload/f_auto,q_auto,w_1400,c_limit/') : u;
       const FALLBACK_SLIDES = [
-        'https://res.cloudinary.com/drppdpiyi/image/upload/v1779953301/1_qcwtuy.jpg',
-        'https://res.cloudinary.com/drppdpiyi/image/upload/v1779953301/2_zpfc0n.jpg',
-        'https://res.cloudinary.com/drppdpiyi/image/upload/v1779953300/3_hvixoa.jpg',
-        'https://res.cloudinary.com/drppdpiyi/image/upload/v1779953298/4_ozq54v.jpg',
-        'https://res.cloudinary.com/drppdpiyi/image/upload/v1779953299/5_fhtcup.jpg',
-        'https://res.cloudinary.com/drppdpiyi/image/upload/v1779953302/6_mhqwri.jpg'
+        'https://res.cloudinary.com/drppdpiyi/image/upload/f_auto,q_auto,c_limit,w_1600/v1779953301/1_qcwtuy.jpg',
+        'https://res.cloudinary.com/drppdpiyi/image/upload/f_auto,q_auto,c_limit,w_1600/v1779953301/2_zpfc0n.jpg',
+        'https://res.cloudinary.com/drppdpiyi/image/upload/f_auto,q_auto,c_limit,w_1600/v1779953300/3_hvixoa.jpg',
+        'https://res.cloudinary.com/drppdpiyi/image/upload/f_auto,q_auto,c_limit,w_1600/v1779953298/4_ozq54v.jpg',
+        'https://res.cloudinary.com/drppdpiyi/image/upload/f_auto,q_auto,c_limit,w_1600/v1779953299/5_fhtcup.jpg',
+        'https://res.cloudinary.com/drppdpiyi/image/upload/f_auto,q_auto,c_limit,w_1600/v1779953302/6_mhqwri.jpg'
       ];
       let slidesReady = false;
       async function loadSlides() {
@@ -525,7 +503,7 @@
         let idx = 0, timer = null;
         const slides = imgs.map((im, i) => {
           const s = el('div', null, 'slide' + (i === 0 ? ' on' : ''), { 'aria-hidden': i === 0 ? 'false' : 'true' });
-          const img = document.createElement('img'); img.src = optimise(im.url); img.alt = im.alt || 'Kalka digital photograph'; img.decoding = 'async';
+          const img = document.createElement('img'); img.src = optimise(im.url); img.alt = im.alt || 'Kalka Digital photograph'; img.decoding = 'async';
           if (i > 0) img.loading = 'lazy'; s.appendChild(img);
           if (im.alt) s.appendChild(el('div', im.alt, 'slide-cap'));
           box.appendChild(s); return s;
@@ -563,10 +541,10 @@
         $('tab-signup').classList.toggle('active', !signin);
         $('form-signin').hidden = !signin;
         $('form-signup').hidden = signin;
-        $('auth-title').innerHTML = signin ? 'Welcome <em>back</em>' : 'Create your <em>account</em>';
+        $('auth-title').textContent = signin ? 'Sign in' : 'Create an account';
         $('auth-sub').textContent = signin
-          ? 'Sign in to see your saved details and book sessions faster.'
-          : 'Save your details once so we always know who you are.';
+          ? 'See your bookings, invoices and saved details'
+          : 'Save your details once and book faster';
         msg('');
       }
       $('tab-signin').onclick = () => setTab('signin');
@@ -608,7 +586,7 @@
           return msg('An account with this email already exists. Please sign in instead.', 'error');
         }
         if (!data.session) {
-          msg('Almost done! We sent a confirmation link to ' + email + '. Open it to activate your account.', 'ok');
+          msg('Almost done. We sent a confirmation link to ' + email + '. Open it to activate your account.', 'ok');
         }
       };
 
@@ -644,7 +622,6 @@
         $('pf-name').textContent = name || 'Your account';
         $('pf-email').textContent = u.email || '';
         const hr = new Date().getHours(), first = (name || '').trim().split(/\s+/)[0];
-        $('pf-greet').textContent = (hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + (first ? ', ' + first : '');
         const av = $('pf-avatar'); av.textContent = '';
         const pic = meta.avatar_url || meta.picture;
         if (pic) { const img = document.createElement('img'); img.src = pic; img.alt = ''; img.referrerPolicy = 'no-referrer'; av.appendChild(img); }
@@ -682,14 +659,14 @@
           const paid = v.status === 'Paid', cancelled = v.status === 'Cancelled';
           const bal = paid || cancelled ? 0 : Math.max(0, Number(v.total) - Number(v.advance_amount));
           const a = el('a', null, 'card lift link-card', { href: 'invoice.html?id=' + encodeURIComponent(v.id) });
-          const l = el('div', null, 'grow stack', { style: 'gap:.25rem;' });
+          const l = el('div', null, 'grow stack', { style: 'gap:4px;' });
           l.appendChild(el('span', 'Invoice #' + v.invoice_no, 'eyebrow'));
-          l.appendChild(el('span', v.event_title || 'Booking', 'h-sec', { style: 'font-size:1rem;' }));
+          l.appendChild(el('span', v.event_title || 'Booking', 'h-sec', { style: 'font-size:16px;' }));
           l.appendChild(el('span', fmtDate(v.issued_at), 'small muted'));
           a.appendChild(l);
-          const r = el('div', null, 'stack', { style: 'align-items:flex-end;gap:.4rem;' });
+          const r = el('div', null, 'stack', { style: 'align-items:flex-end;gap:4px;' });
           r.appendChild(el('span', paid ? 'Paid' : cancelled ? 'Cancelled' : 'Balance due', 'pill ' + (paid ? 'ok' : cancelled ? 'bad' : 'warn')));
-          if (!paid && !cancelled) r.appendChild(el('span', inr(bal), 'money', { style: 'font-size:1.05rem;color:var(--on-surface);' }));
+          if (!paid && !cancelled) r.appendChild(el('span', inr(bal), 'money', { style: 'font-size:16px;color:var(--on-surface);' }));
           a.appendChild(r); a.appendChild(icon('chevron_right', '')); list.appendChild(a);
         });
         stagger(list);
@@ -702,8 +679,8 @@
         if (error || !data || !data.length) { $('offers-box').hidden = true; $('offers-empty').hidden = false; setStat('st-off', 0, 'None right now'); return; }
         $('offers-box').hidden = false; $('offers-empty').hidden = true; setStat('st-off', data.length, 'Member perks');
         data.forEach(o => {
-          const c = el('div', null, 'card lowest stack', { style: 'gap:.4rem;' });
-          c.appendChild(el('strong', o.title, null, { style: 'font-size:.9rem;' }));
+          const c = el('div', null, 'card lowest stack', { style: 'gap:4px;' });
+          c.appendChild(el('strong', o.title, null, { style: 'font-size:14px;' }));
           if (o.description) c.appendChild(el('p', o.description, 'small muted'));
           const f = el('div', null, 'row between');
           if (o.promo_code) { const cb = el('button', 'Code: ' + o.promo_code + ' ', 'pill solid', { type: 'button', title: 'Tap to copy' }); cb.appendChild(icon('content_copy', '')); cb.onclick = () => KD.copy(o.promo_code, null); f.appendChild(cb); }
@@ -724,9 +701,9 @@
         setStat('st-bk', data.length, data.length ? data[0].event_type + ' · ' + data[0].status : 'None yet');
         if (!data.length) { list.appendChild(el('div', 'No bookings yet. Send a request below and it will show up here.', 'card empty')); return; }
         data.forEach((b, n) => {
-          const c = el('div', null, 'card lowest stack', { style: 'gap:.5rem;' });
+          const c = el('div', null, 'card lowest stack', { style: 'gap:8px;' });
           const hd = el('div', null, 'row between');
-          hd.appendChild(el('strong', b.event_type, null, { style: 'font-size:.95rem;' }));
+          hd.appendChild(el('strong', b.event_type, null, { style: 'font-size:12px;' }));
           hd.appendChild(el('span', b.event_date ? fmtDate(b.event_date) : 'Date to be decided', 'small muted'));
           c.appendChild(hd);
           const sub = [b.package, b.place].filter(Boolean).join(' · ');
@@ -735,7 +712,7 @@
             c.appendChild(el('span', 'Cancelled', 'pill bad', { style: 'align-self:flex-start;' }));
           } else {
             const idx = STEPS.indexOf(b.status);
-            const sp = el('div', null, 'stepper', { style: 'margin-top:.4rem;' });
+            const sp = el('div', null, 'stepper', { style: 'margin-top:4px;' });
             STEPS.forEach((s, i) => {
               const x = el('div', null, 'st' + (i <= idx ? ' done' : ''), { style: '--i:' + i });
               const bar = el('div', null, 'bar'); bar.appendChild(document.createElement('i'));
@@ -838,7 +815,7 @@
       function addCustomItem() {
         const inp = $('pk-custom'), v = inp.value.trim().replace(/\s+/g, ' ').replace(/,/g, ' ').trim();
         if (!v) return;
-        if (picked.length >= 20) return msg('That is plenty! You can mention more in the notes.', 'error');
+        if (picked.length >= 20) return msg('That is the most you can add here. Mention the rest in the notes.', 'error');
         if (!picked.some(it => it.label.toLowerCase() === v.toLowerCase())) picked.push({ label: v, preset: false });
         inp.value = ''; renderPackage(); inp.focus();
       }
@@ -874,8 +851,8 @@
         const saved = await saveBookedDate(type, date);
         e.target.reset(); picked = []; crew = { photo: 1, video: 1 }; renderPackage(); syncOther();
         msg(saved
-          ? 'Request sent! We also saved “' + saved.title + '” (' + saved.d + ' ' + MONTHS[saved.m - 1] + ') to your saved dates.'
-          : 'Request sent! We will confirm it shortly.', 'ok');
+          ? 'Request sent. We also saved “' + saved.title + '” (' + saved.d + ' ' + MONTHS[saved.m - 1] + ') to your saved dates.'
+          : 'Request sent. We will confirm it shortly.', 'ok');
         loadBookings();
         if (saved) loadSaved();
       };
@@ -905,34 +882,11 @@
       });
     }
   </script>
-
-  <script>
-    /* contact-sheet backdrop: faint film frames, parallax on scroll only */
-    (function () {
-      const sheet = document.getElementById('fx-sheet'); if (!sheet) return;
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const W = 150, H = 100, GAP = 18;
-      function build() {
-        const cols = Math.ceil(innerWidth / (W + GAP)) + 1, rows = Math.min(14, Math.ceil(innerHeight * 1.9 / (H + GAP)));
-        sheet.style.gridTemplateColumns = 'repeat(' + cols + ', ' + W + 'px)';
-        sheet.style.gridAutoRows = H + 'px';
-        sheet.textContent = '';
-        const frag = document.createDocumentFragment();
-        for (let i = 0; i < cols * rows; i++) {
-          const f = document.createElement('i'); f.className = 'fx-frame' + ((i * 7 + 3) % 17 === 0 ? ' pick' : '');
-          f.dataset.n = String(i % 36 + 1).padStart(2, '0') + (i % 2 ? 'A' : '');
-          frag.appendChild(f);
-        }
-        sheet.appendChild(frag);
-      }
-      let t; build();
-      addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 200); });
-      if (reduce) return;
-      let ticking = false;
-      function apply() { sheet.style.transform = 'translate3d(0,' + (-(scrollY * 0.14)).toFixed(1) + 'px,0)'; ticking = false; }
-      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(apply); } }, { passive: true });
-    })();
-  </script>
+<!-- wa-float -->
+  <a class="wa-float" href="https://wa.me/919717029642?text=Hi%20Kalka%20Digital%20Photo%20Studio%2C%20I%27d%20like%20to%20enquire%20about%20a%20photography%20session." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-6l-5 4v-4a3 3 0 0 1-3-3z"/></svg>
+    <span>WhatsApp</span>
+  </a>
 </body>
 
 </html>

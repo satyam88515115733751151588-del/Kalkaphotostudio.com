@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio Dashboard — Kalka digital</title>
+  <title>Studio Dashboard — Kalka Digital</title>
   <meta name="robots" content="noindex, nofollow" />
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
@@ -132,6 +132,7 @@
       padding: 1.6rem 2rem 4rem;
     }
 
+    [hidden] { display: none !important; }
     .panel { display: none; }
     .panel.active { display: block; }
 
@@ -226,7 +227,7 @@
   <section id="login-screen">
     <div class="login-card">
       <h1>Studio Dashboard</h1>
-      <p class="sub">Sign in to manage Kalka digital's images, videos, and pages.</p>
+      <p class="sub">Sign in to manage Kalka Digital's images, videos, and pages.</p>
       <form id="login-form">
         <label for="login-email">Email</label>
         <input type="email" id="login-email" required autocomplete="username" />
@@ -283,6 +284,17 @@
                 <input type="text" id="image-alt" placeholder="e.g. Bridal portrait, golden hour" />
               </div>
             </div>
+            <div class="row" id="image-category-row">
+              <div>
+                <label for="image-category">Gallery category</label>
+                <select id="image-category"></select>
+              </div>
+              <div id="image-category-new-wrap" hidden>
+                <label for="image-category-new">New category name</label>
+                <input type="text" id="image-category-new" maxlength="40" placeholder="e.g. Engagement" />
+              </div>
+            </div>
+            <p class="hint" id="image-category-hint">Shown as a filter on the Gallery page. Only categories that have at least one photo appear there.</p>
             <button type="submit" id="image-submit">Upload image</button>
             <p class="msg" id="image-msg"></p>
           </form>
@@ -290,8 +302,8 @@
         <div class="card">
           <h2>Existing images</h2>
           <table>
-            <thead><tr><th></th><th>Belongs on</th><th>Caption</th><th></th></tr></thead>
-            <tbody id="images-table"><tr class="empty-row"><td colspan="4">Loading…</td></tr></tbody>
+            <thead><tr><th></th><th>Belongs on</th><th>Category</th><th>Caption</th><th></th></tr></thead>
+            <tbody id="images-table"><tr class="empty-row"><td colspan="5">Loading…</td></tr></tbody>
           </table>
         </div>
       </div>
@@ -525,9 +537,10 @@
     </main>
   </section>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
   <script src="assets/qrcode.js"></script>
   <script src="assets/app.js"></script>
+  <script src="assets/categories.js"></script>
   <script>
     // ====== FILL THESE IN (see SETUP.md) ======
     const SUPABASE_URL = 'https://lzrtgzhqfythmmjhgcph.supabase.co';
@@ -545,15 +558,33 @@
 
     supabaseClient.auth.onAuthStateChange((_event, session) => {
       if (session) {
-        loginScreen.style.display = 'none';
-        appScreen.style.display = 'block';
-        whoEl.textContent = session.user.email;
-        loadImages(); loadVideos(); loadSections(); loadBookings(); loadOffers(); loadCustomers(); loadInvoices(); loadSettings(); loadReminders();
+        setTimeout(() => enterAdmin(session), 0);   // deferred: calling supabase inside this callback can deadlock
       } else {
         loginScreen.style.display = 'flex';
         appScreen.style.display = 'none';
       }
     });
+
+    async function enterAdmin(session) {
+      // Customers can sign up on this site too, so only let studio admins into the dashboard.
+      // (Database rules block non-admin writes regardless; this just keeps the screen locked.)
+      let allowed = true;
+      try {
+        const { data, error } = await supabaseClient.rpc('is_admin');
+        if (!error) allowed = data === true;       // if the function is not installed yet, do not lock the owner out
+      } catch (e) {}
+      if (!allowed) {
+        await supabaseClient.auth.signOut();
+        const msg = document.getElementById('login-msg');
+        msg.textContent = 'This account does not have admin access.';
+        msg.className = 'msg error';
+        return;
+      }
+      loginScreen.style.display = 'none';
+      appScreen.style.display = 'block';
+      whoEl.textContent = session.user.email;
+      loadImages(); loadVideos(); loadSections(); loadBookings(); loadOffers(); loadCustomers(); loadInvoices(); loadSettings(); loadReminders();
+    }
 
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -597,6 +628,16 @@
       const alt = document.getElementById('image-alt').value.trim();
       if (!file) return;
 
+      let category = '';
+      if (gallery === 'gallery') {
+        const picked = document.getElementById('image-category').value;
+        category = picked === '__new__' ? document.getElementById('image-category-new').value.trim() : picked;
+        if (picked === '__new__' && !category) {
+          showMsg('image-msg', 'Type a name for the new category, or pick one from the list.', 'error');
+          return;
+        }
+      }
+
       btn.disabled = true;
       showMsg('image-msg', 'Uploading to Cloudinary…', '');
 
@@ -612,11 +653,20 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.error?.message || 'Cloudinary upload failed');
 
-        const { error } = await supabaseClient.from('images').insert({ url: data.secure_url, alt, gallery });
+        let { error } = await supabaseClient.from('images').insert({ url: data.secure_url, alt, gallery, category });
+        let savedWithoutCategory = false;
+        if (error && /category/i.test(error.message || '')) {
+          // the database has not been updated yet: save the photo anyway and say what to run
+          ({ error } = await supabaseClient.from('images').insert({ url: data.secure_url, alt, gallery }));
+          savedWithoutCategory = true;
+        }
         if (error) throw error;
 
-        showMsg('image-msg', 'Image uploaded.', 'success');
+        showMsg('image-msg', savedWithoutCategory
+          ? 'Image uploaded, but the category was not saved. Run 03_image_categories.sql in Supabase once, then set the category in the list below.'
+          : 'Image uploaded.', savedWithoutCategory ? 'error' : 'success');
         e.target.reset();
+        syncCategoryForm();
         loadImages();
       } catch (err) {
         showMsg('image-msg', err.message, 'error');
@@ -625,22 +675,71 @@
       }
     });
 
+    // ---- Gallery categories ----
+    const escCat = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const presetCategories = () => (window.GALLERY_CATEGORIES || []).slice();
+
+    function fillCategorySelect(select, current) {
+      const list = presetCategories();
+      if (current && !list.includes(current)) list.push(current); // keep custom ones already in use
+      select.innerHTML =
+        '<option value="">No category</option>' +
+        list.map((c) => `<option value="${escCat(c)}"${c === current ? ' selected' : ''}>${escCat(c)}</option>`).join('');
+    }
+
+    function syncCategoryForm() {
+      const isGallery = document.getElementById('image-gallery').value === 'gallery';
+      document.getElementById('image-category-row').hidden = !isGallery;
+      document.getElementById('image-category-hint').hidden = !isGallery;
+      const sel = document.getElementById('image-category');
+      document.getElementById('image-category-new-wrap').hidden = !isGallery || sel.value !== '__new__';
+    }
+
+    (function initCategoryForm() {
+      const sel = document.getElementById('image-category');
+      fillCategorySelect(sel, '');
+      sel.insertAdjacentHTML('beforeend', '<option value="__new__">New category…</option>');
+      sel.addEventListener('change', syncCategoryForm);
+      document.getElementById('image-gallery').addEventListener('change', syncCategoryForm);
+      syncCategoryForm();
+    })();
+
     async function loadImages() {
       const tbody = document.getElementById('images-table');
       const { data, error } = await supabaseClient.from('images').select('*').order('created_at', { ascending: false });
       if (error || !data || !data.length) {
-        tbody.innerHTML = '<tr class="empty-row"><td colspan="4">No images yet.</td></tr>';
+        tbody.innerHTML = '<tr class="empty-row"><td colspan="5">No images yet.</td></tr>';
         return;
       }
       tbody.innerHTML = data.map((img) => `
         <tr>
           <td class="thumb"><img src="${img.url}" alt="" /></td>
           <td>${img.gallery}</td>
+          <td>${img.gallery === 'gallery'
+            ? `<select class="cat-select" data-id="${img.id}" aria-label="Category">${(() => {
+                const list = presetCategories();
+                const cur = img.category || '';
+                if (cur && !list.includes(cur)) list.push(cur);
+                return '<option value="">No category</option>' + list.map((c) => `<option value="${escCat(c)}"${c === cur ? ' selected' : ''}>${escCat(c)}</option>`).join('');
+              })()}</select>`
+            : '—'}</td>
           <td>${img.alt || '—'}</td>
           <td class="actions"><button class="del-btn" data-table="images" data-id="${img.id}">Remove</button></td>
         </tr>
       `).join('');
     }
+
+    // Change the category of a photo that is already uploaded
+    document.getElementById('images-table').addEventListener('change', async (e) => {
+      const sel = e.target.closest('.cat-select');
+      if (!sel) return;
+      sel.disabled = true;
+      const { error } = await supabaseClient.from('images').update({ category: sel.value }).eq('id', sel.dataset.id);
+      sel.disabled = false;
+      showMsg('image-msg', error
+        ? (/category/i.test(error.message || '') ? 'Could not save: run 03_image_categories.sql in Supabase once, then try again.' : error.message)
+        : 'Category saved.', error ? 'error' : 'success');
+    });
 
     document.getElementById('video-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1021,7 +1120,7 @@
         const r = K.el('div', null, null, { style: 'display:flex;align-items:center;gap:.6rem;' });
         r.appendChild(K.el('span', x.left === 0 ? 'Today' : 'In ' + x.left + (x.left === 1 ? ' day' : ' days'), 'pillx' + (x.left <= 7 ? ' warn' : '')));
         const first = custName(x.who).split(' ')[0];
-        const wa = K.waLink(x.who.phone, 'Hi ' + first + ', ' + x.title + ' is coming up on ' + K.MONTHS[x.month - 1] + ' ' + x.day + '. We would love to capture it. Would you like to plan a session? - Kalka digital');
+        const wa = K.waLink(x.who.phone, 'Hi ' + first + ', ' + x.title + ' is coming up on ' + K.MONTHS[x.month - 1] + ' ' + x.day + '. We would love to capture it. Would you like to plan a session? - Kalka Digital');
         if (wa) r.appendChild(K.el('a', 'WhatsApp', 'btn-a', { href: wa, target: '_blank', rel: 'noopener' })); else r.appendChild(K.el('span', 'No phone', 'pillx'));
         row.append(l, r); box.appendChild(row);
       });

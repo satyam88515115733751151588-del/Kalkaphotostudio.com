@@ -4,623 +4,284 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home — Kalka digital</title>
-    <link rel="icon" href="favicon.ico">
+  <title>Wedding &amp; Family Photographer in Khanpur, New Delhi | Kalka Digital Photo Studio</title>
+  <meta name="description" content="Kalka Digital Photo Studio shoots weddings, haldi and mehndi, family functions, portraits and films in Khanpur, New Delhi. Serving Delhi since 1999. Book a session.">
+  <link rel="canonical" href="https://www.kalkaphotostudio.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kalka Digital Photo Studio">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Wedding &amp; Family Photographer in Khanpur, New Delhi | Kalka Digital Photo Studio">
+  <meta property="og:description" content="Kalka Digital Photo Studio shoots weddings, haldi and mehndi, family functions, portraits and films in Khanpur, New Delhi. Serving Delhi since 1999. Book a session.">
+  <meta property="og:url" content="https://www.kalkaphotostudio.com/">
+  <meta property="og:image" content="https://res.cloudinary.com/drppdpiyi/image/upload/f_jpg,q_auto,c_fill,w_1200,h_630/v1779953296/1_wo4mvy.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Kalka Digital Photo Studio",
+    "url": "https://www.kalkaphotostudio.com/",
+    "image": "https://res.cloudinary.com/drppdpiyi/image/upload/f_jpg,q_auto,c_fill,w_1200,h_630/v1779953296/1_wo4mvy.png",
+    "description": "Photography and films for weddings, family functions and portraits in Khanpur, New Delhi.",
+    "telephone": "+91 97170 29642",
+    "email": "kalkastd@gmail.com",
+    "foundingDate": "1999",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Shop No. D24A, Devli Rd, Khanpur Extension",
+      "addressLocality": "Khanpur, New Delhi",
+      "addressRegion": "Delhi",
+      "postalCode": "110062",
+      "addressCountry": "IN"
+    },
+    "areaServed": "Delhi NCR",
+    "sameAs": [
+      "https://www.instagram.com/kalka.studio1999/",
+      "https://www.youtube.com/@KalkaStudio",
+      "https://www.justdial.com/Delhi/Kalka-Digital-Photo-Studio-Khanpur/011PXX11-XX11-141117175737-Z3Q6_BZDET",
+      "https://maps.app.goo.gl/UT1yKP69UiYti4FJ9"
+    ]
+  }
+  </script>
+  <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="styles.css" />
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
     rel="stylesheet" />
   <style>
-    /* ---- HERO SLIDER ---- */
+    /* ---- HERO ---- */
     .hero-section {
       position: relative;
-      height: 90vh;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      padding: 0.8rem;
+      height: min(88vh, calc(100vh - var(--nav-height) - 24px));
+      min-height: 560px;
       margin-top: calc(var(--nav-height) + 24px);
+      padding: 0 12px;
     }
-
     .slider-container {
       position: absolute;
-      inset: 0.8rem;
+      inset: 0 12px;
       display: flex;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       cursor: grab;
-      border-radius: 14px;
-      gap: 0;
+      border-radius: 16px;
+      background: var(--surface-container);
     }
-
-    .slider-container:active {
-      cursor: grabbing;
-    }
-
-    .slider-container::-webkit-scrollbar {
-      display: none;
-    }
-
-    .slide {
-      scroll-snap-align: start;
-      flex-shrink: 0;
-      width: 100%;
-      height: 100%;
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 8s ease;
-    }
-
-    .slide.active img {
-      transform: scale(1.04);
-    }
-
-    .slide-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.22);
-      border-radius: 14px;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 10;
-      text-align: center;
-      color: #fff;
-      pointer-events: none;
-    }
-
-    .hero-content h1 {
-      font-size: clamp(2.4rem, 7vw, 5.6rem);
-      font-family: 'Noto Serif', serif;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      text-shadow: 0 2px 32px rgba(0, 0, 0, 0.3);
-      animation: heroTitle 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
-    }
-
-    .hero-content p {
-      font-size: 0.72rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      opacity: 0.85;
-      margin-top: 1rem;
-      animation: heroTitle 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
-    }
-
-    @keyframes heroTitle {
-      from {
-        opacity: 0;
-        transform: translateY(24px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Slider Controls */
-    .slider-controls {
-      position: absolute;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
-    }
-
-    .slider-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      background: rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.3s, border-color 0.3s;
-      font-size: 1rem;
-    }
-
-    .slider-btn:hover {
-      background: rgba(255, 255, 255, 0.35);
-      border-color: #fff;
-    }
-
-    .slide-dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.4);
-      transition: background 0.3s, transform 0.3s;
-    }
-
-    .dot.active {
-      background: #fff;
-      transform: scale(1.3);
-    }
-
-
-    /* ---- HERO CONTACT STRIP ---- */
+    .slider-container:active { cursor: grabbing; }
+    .slider-container::-webkit-scrollbar { display: none; }
+    .slide { scroll-snap-align: start; flex-shrink: 0; width: 100%; height: 100%; position: relative; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .hero-shade {
       position: absolute;
-      left: 0.8rem; right: 0.8rem; bottom: 0.8rem;
-      height: 46%;
-      border-radius: 0 0 14px 14px;
-      background: linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0));
-      z-index: 5;
+      inset: 0 12px;
+      border-radius: 16px;
+      background: linear-gradient(to top, rgba(22, 21, 19, 0.62), rgba(22, 21, 19, 0) 65%);
       pointer-events: none;
     }
-
-    .hero-contact {
+    .hero-content {
       position: absolute;
-      left: 0;
-      right: 0;
-      margin: 0 auto;
-      bottom: 1.8rem;
+      inset: 0 12px;
+      padding: 0 56px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-start;
+      color: #fdfbf7;
+      pointer-events: none;
+    }
+    .hero-content > * { pointer-events: auto; }
+    .hero-content h1 {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      max-width: 14em;
+      animation: rise 0.5s var(--ease) 0.1s both;
+    }
+    .hero-content p {
+      font-size: 18px;
+      line-height: 28px;
+      max-width: 36em;
+      margin-top: 16px;
+      color: rgba(253, 251, 247, 0.86);
+      animation: rise 0.5s var(--ease) 0.16s both;
+    }
+    .hero-actions { display: flex; gap: 12px; margin-top: 32px; animation: rise 0.5s var(--ease) 0.22s both; }
+    .btn-hero, .btn-hero-ghost {
+      height: 48px;
+      padding: 0 24px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.15s var(--ease), transform 0.15s var(--ease);
+    }
+    .btn-hero { background: #fdfbf7; color: #1f1b16; }
+    .btn-hero:hover { background: #efe9df; }
+    .btn-hero-ghost { color: #fdfbf7; box-shadow: inset 0 0 0 1px rgba(253, 251, 247, 0.55); }
+    .btn-hero-ghost:hover { background: rgba(253, 251, 247, 0.12); }
+    .btn-hero:active, .btn-hero-ghost:active { transform: scale(0.98); }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+    /* Frame counter and arrows */
+    .slider-controls {
+      position: absolute;
+      right: 36px;
+      bottom: 28px;
       z-index: 20;
       display: flex;
-      align-items: stretch;
-      width: fit-content;
-      max-width: calc(100% - 2.4rem);
-      border-radius: 9999px;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.12);
-      -webkit-backdrop-filter: blur(14px) saturate(150%);
-      backdrop-filter: blur(14px) saturate(150%);
-      box-shadow:
-        0 0 0 0.5px rgba(255, 255, 255, 0.35),
-        inset 0 1px 1px rgba(255, 255, 255, 0.45),
-        0 10px 30px rgba(0, 0, 0, 0.25);
-      animation: heroTitle 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
-    }
-
-    .hc-item {
-      display: flex;
       align-items: center;
-      gap: 0.7rem;
-      padding: 0.8rem 1.5rem;
-      color: inherit;
-      text-decoration: none;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-      line-height: 1.35;
-      white-space: nowrap;
-      transition: background 0.3s;
+      gap: 12px;
+      color: #fdfbf7;
     }
-
-    .hc-item + .hc-item { border-left: 1px solid rgba(255, 255, 255, 0.22); }
-    .hc-item:first-child { border-radius: 9999px 0 0 9999px; }
-    .hc-item:last-child { border-radius: 0 9999px 9999px 0; }
-    .hc-item:hover { background: rgba(255, 255, 255, 0.14); }
-
-    .hc-ico {
-      width: 16px; height: 16px; flex-shrink: 0;
-      fill: none; stroke: currentColor; stroke-width: 1.5;
-      stroke-linecap: round; stroke-linejoin: round;
-      opacity: 0.9;
+    .frame-count { font-size: 13px; font-variant-numeric: tabular-nums; color: rgba(253, 251, 247, 0.78); margin-right: 4px; }
+    .frame-count b { font-weight: 500; color: #fdfbf7; }
+    .slider-btn {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(22, 21, 19, 0.55);
+      color: #fdfbf7;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s var(--ease);
     }
+    .slider-btn:hover { background: rgba(22, 21, 19, 0.8); }
 
-    .hc-text { display: flex; flex-direction: column; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35); }
-    .hc-text small {
-      font-size: 0.55rem; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.7;
-    }
-    .hc-text span { display: block; }
-
-    /* lift the slider arrows above the contact strip */
-    .slider-controls { bottom: 6rem; }
-
-    @media (max-width: 768px) {
-      .hero-section { height: 90vh; height: 90svh; min-height: 600px; }
-
-      .hero-contact {
-        flex-direction: column;
-        width: calc(100% - 2.8rem);
-        bottom: 1.4rem;
-        border-radius: 22px;
-      }
-      .hc-item {
-        padding: 0.7rem 1.1rem;
-        font-size: 0.88rem;
-        min-height: 44px;
-        white-space: normal;
-      }
-      .hc-item + .hc-item { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.2); }
-      .hc-item:first-child { border-radius: 22px 22px 0 0; }
-      .hc-item:last-child { border-radius: 0 0 22px 22px; }
-      .hc-text small { display: none; }
-      .slider-controls { bottom: 12.8rem; }
-    }
-
-    /* laptops: keep the whole hero (and the contact strip) inside the first screen */
-    @media (min-width: 769px) {
-      .hero-section { height: min(90vh, calc(100vh - var(--nav-height) - 24px)); min-height: 520px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero-contact { animation: none; }
-    }
-
-    /* ---- FEATURED WORKS ---- */
-    .featured-works {
-      padding: 4rem var(--px);
-      background: var(--surface);
-    }
-
-    .featured-works .section-label {
-      font-size: 0.6rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--outline);
-      margin-bottom: 1.2rem;
-    }
-
-    .featured-works h2 {
-      font-size: 2.8rem;
-      letter-spacing: -0.04em;
-      margin-bottom: 2.4rem;
-    }
-
-    .works-grid {
+    /* ---- STUDIO DETAILS ---- */
+    .studio-info {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.4rem;
+      padding: 0 var(--gutter);
     }
-
-    @media (max-width: 768px) {
-      .works-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .work-card {
-      text-decoration: none;
-      color: inherit;
-      display: block;
-    }
-
-    .work-card-img {
-      aspect-ratio: 1;
-      overflow: hidden;
-      border-radius: 10px;
-      background: var(--surface-container);
-      margin-bottom: 0.7rem;
-    }
-
-    .work-card-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(1) brightness(0.93);
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .work-card.visible .work-card-img img {
-      filter: grayscale(0) brightness(1);
-    }
-
-    .work-card:hover .work-card-img img {
-      transform: scale(1.05);
-    }
-
-    .work-card h3 {
-      font-size: 1.1rem;
-      font-style: italic;
-      letter-spacing: -0.02em;
-    }
-
-    .work-card .work-label {
-      font-size: 0.55rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--on-surface-variant);
-      margin-top: 0.2rem;
-    }
-
-    /* ---- ABOUT SECTION ---- */
-    .about-section {
-      background: var(--surface-container-low);
-      padding: 4.8rem var(--px);
-    }
-
-    .about-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
+    .info-item {
+      display: flex;
       align-items: center;
-    }
-
-    @media (max-width: 768px) {
-      .about-inner {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .about-img-wrap {
-      position: relative;
-    }
-
-    .about-img-bg {
-      position: absolute;
-      top: -1.5rem;
-      left: -1.5rem;
-      width: 65%;
-      height: 65%;
-      background: var(--surface-container-high);
-      z-index: 0;
-      border-radius: 10px;
-    }
-
-    .about-img-wrap img {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      aspect-ratio: 4/5;
-      object-fit: cover;
-      border-radius: 10px;
-      filter: grayscale(0.2) brightness(0.92);
-      transition: filter 0.5s;
-    }
-
-    .about-img-wrap:hover img {
-      filter: grayscale(0) brightness(1);
-    }
-
-    .about-text .section-label {
-      font-size: 0.6rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--outline);
-      margin-bottom: 0.9rem;
-    }
-
-    .about-text h2 {
-      font-size: 2.4rem;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-bottom: 1.2rem;
-    }
-
-    .about-text p {
-      font-size: 0.82rem;
-      line-height: 1.8;
-      color: var(--on-surface-variant);
-      margin-bottom: 1.2rem;
-    }
-
-    .btn-text-link {
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      border-bottom: 1px solid var(--primary);
-      padding-bottom: 2px;
+      gap: 12px;
+      padding: 28px 24px;
+      color: var(--on-surface);
       text-decoration: none;
-      color: inherit;
-      transition: opacity 0.3s;
+      font-size: 15px;
+      line-height: 22px;
+      transition: color 0.15s var(--ease);
     }
+    .info-item:first-child { padding-left: 0; }
+    .info-item + .info-item { border-left: 1px solid var(--hairline); }
+    .info-item:hover { color: var(--accent); }
+    .info-ico { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: var(--outline); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .info-text { display: flex; flex-direction: column; }
+    .info-text small { font-size: 12px; line-height: 16px; color: var(--outline); }
+    .info-text span { font-variant-numeric: tabular-nums; }
 
-    .btn-text-link:hover {
-      opacity: 0.5;
+    /* ---- SELECTED WORK ---- */
+    .featured-works { padding: 80px var(--gutter); }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+    .featured-works h2, .journal-section h2 { font-size: 40px; line-height: 1.15; letter-spacing: -0.02em; margin-top: 8px; }
+    .text-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: inset 0 -1px 0 var(--outline-variant);
+      padding-bottom: 2px;
+      transition: color 0.15s var(--ease), box-shadow 0.15s var(--ease);
     }
+    .text-link:hover { color: var(--accent); box-shadow: inset 0 -1px 0 var(--accent); }
+    .works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .work-card { text-decoration: none; color: inherit; display: block; }
+    .work-card-img { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 12px; background: var(--surface-container); margin-bottom: 12px; }
+    .work-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .work-card-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .work-card h3 { font-size: 20px; line-height: 28px; letter-spacing: 0; transition: color 0.15s var(--ease); }
+    .work-card:hover h3 { color: var(--accent); }
+    .work-label { font-size: 13px; color: var(--outline); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* ---- ABOUT ---- */
+    .about-section { background: var(--surface-container-low); padding: 96px var(--gutter); }
+    .about-inner { max-width: 1040px; display: grid; grid-template-columns: 5fr 6fr; gap: 64px; align-items: center; }
+    .about-img-wrap img { width: 100%; display: block; border-radius: 12px; }
+    .about-text h2 { font-size: 40px; line-height: 1.15; letter-spacing: -0.02em; margin: 8px 0 20px; }
+    .about-text p { font-size: 16px; line-height: 26px; color: var(--on-surface-variant); max-width: 34em; margin-bottom: 24px; }
 
     /* ---- SERVICES ---- */
-    .services-section {
-      padding: 4rem var(--px);
-      background: var(--surface);
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-      margin-top: 2.4rem;
-    }
-
-    @media (max-width: 768px) {
-      .services-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
+    .services-section { padding: 96px var(--gutter); }
+    .services-list { margin-top: 32px; border-top: 1px solid var(--hairline); }
     .service-item {
-      border-top: 1px solid var(--outline-variant);
-      padding-top: 1rem;
-    }
-
-    .service-num {
-      font-size: 0.6rem;
-      letter-spacing: 0.18em;
-      color: var(--outline);
-      text-transform: uppercase;
-      margin-bottom: 0.6rem;
-      display: block;
-    }
-
-    .service-item h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.6rem;
-      letter-spacing: -0.02em;
-    }
-
-    .service-item p {
-      font-size: 0.75rem;
-      line-height: 1.75;
-      color: var(--on-surface-variant);
-    }
-
-    /* ---- JOURNAL ---- */
-    .journal-section {
-      padding: 4rem var(--px);
-      background: var(--surface-container-lowest);
-    }
-
-    .journal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 2rem;
-    }
-
-    .journal-header h2 {
-      font-size: 2rem;
-      font-style: italic;
-      letter-spacing: -0.03em;
-    }
-
-    .journal-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.2rem;
+      grid-template-columns: 64px 1fr 1.6fr 24px;
+      gap: 24px;
+      align-items: baseline;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--hairline);
+      color: inherit;
+      text-decoration: none;
     }
+    .service-num { font-size: 13px; color: var(--outline); font-variant-numeric: tabular-nums; }
+    .service-item h3 { font-size: 24px; line-height: 32px; transition: color 0.15s var(--ease); }
+    .service-item p { font-size: 15px; line-height: 24px; color: var(--on-surface-variant); }
+    .service-arrow { color: var(--outline); transition: color 0.15s var(--ease), transform 0.15s var(--ease); }
+    .service-item:hover h3, .service-item:hover .service-arrow { color: var(--accent); }
+    .service-item:hover .service-arrow { transform: translateX(4px); }
 
-    @media (max-width: 768px) {
-      .journal-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .journal-card {
-      background: var(--surface-container-low);
-      padding: 2rem;
-      border-radius: 10px;
-      transition: background 0.4s;
-    }
-
-    .journal-card:hover {
-      background: var(--surface-container-high);
-    }
-
-    .journal-date {
-      font-size: 0.55rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--outline);
-      margin-bottom: 0.5rem;
-    }
-
-    .journal-card h3 {
-      font-size: 1.4rem;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.7rem;
-      line-height: 1.2;
-    }
-
-    .journal-card p {
-      font-size: 0.75rem;
-      color: var(--on-surface-variant);
-      line-height: 1.7;
-      margin-bottom: 1.2rem;
-    }
-
-    .journal-arrow {
-      font-size: 1.4rem !important;
-      font-weight: 100 !important;
-      font-variation-settings: 'FILL' 0, 'wght' 100, 'GRAD' 0, 'opsz' 24 !important;
-      transition: transform 0.3s;
-    }
-
-    .journal-card:hover .journal-arrow {
-      transform: translateX(6px);
-    }
-
-    .journal-grid {
-      overflow: hidden;
-      width: 100%;
-    }
-
-    .journal-track {
+    /* ---- EQUIPMENT ---- */
+    .journal-section { padding: 0 var(--gutter) 96px; }
+    /* Cameras: a horizontal trail that drifts left and loops. Hover or touch pauses it. */
+    .gear-marquee { overflow: hidden; margin-top: 32px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .gear-track { display: flex; gap: 16px; width: max-content; animation: gear-trail 45s linear infinite; }
+    .gear-marquee:hover .gear-track, .gear-marquee:active .gear-track { animation-play-state: paused; }
+    @keyframes gear-trail { to { transform: translateX(calc(-50% - 8px)); } }
+    .gear-card {
+      flex: 0 0 220px;
+      background: var(--surface-container-lowest);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 8px 8px 16px;
       display: flex;
-      gap: 20px;
-      width: max-content;
-      animation: scrollLeft 25s linear infinite;
+      flex-direction: column;
+      gap: 12px;
     }
+    /* product shots have white backgrounds, so the panel stays white in both themes */
+    .gear-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: 8px; display: block; }
+    .gear-name { font-size: 13px; line-height: 20px; text-align: center; color: var(--on-surface); }
 
-    .journal-card {
-      min-width: 280px;
-      /* controls card size */
-      flex-shrink: 0;
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      :root { --px: 20px; }
+      .hero-section { height: 90svh; min-height: 600px; padding: 0 8px; }
+      .slider-container, .hero-shade, .hero-content { inset: 0 8px; }
+      .hero-content { padding: 0 20px 88px; }
+      .hero-content p { font-size: 16px; line-height: 24px; }
+      .hero-actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 320px; }
+      .btn-hero, .btn-hero-ghost { justify-content: center; }
+      .slider-controls { right: 20px; bottom: 20px; }
+      .studio-info { grid-template-columns: 1fr; padding-top: 8px; }
+      .info-item { padding: 16px 0; }
+      .info-item + .info-item { border-left: 0; border-top: 1px solid var(--hairline); }
+      .featured-works, .about-section, .services-section { padding-top: 56px; padding-bottom: 56px; }
+      .journal-section { padding-bottom: 56px; }
+      .featured-works h2, .journal-section h2, .about-text h2 { font-size: 32px; }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .works-grid { grid-template-columns: 1fr; }
+      .about-inner { grid-template-columns: 1fr; gap: 32px; }
+      .service-item { grid-template-columns: 40px 1fr 24px; gap: 8px 12px; }
+      .service-item p { grid-column: 2 / 3; grid-row: 2; }
+      .service-arrow { grid-row: 1; grid-column: 3; }
+      .gear-card { flex-basis: 160px; }
+      .gear-track { animation-duration: 35s; }
     }
-
-    /* Animation */
-    @keyframes scrollLeft {
-      0% {
-        transform: translateX(0);
-      }
-
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-
-    .journal-track:hover {
-      animation-play-state: paused;
-    }
-
-    .journal-card img {
-      width: 100%;
-      height: 200px;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-      display: block;
-    }
-
-    .gear-name {
-      display: block;
-      margin-top: 0.8rem;
-      text-align: center;
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--on-surface-variant);
-    }
-
-    /* Dark mode: camera photos have white backgrounds, so keep the cards light
-       so the cameras stay visible while the section itself follows the dark theme */
-    [data-theme="dark"] .journal-card {
-      background: #f1f1f1;
-    }
-
-    [data-theme="dark"] .journal-card:hover {
-      background: #ffffff;
-    }
-
-    [data-theme="dark"] .journal-card .gear-name {
-      color: #333;
-    }
-
-    .journal-img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 8px;
+    @media (prefers-reduced-motion: reduce) {
+      .hero-content h1, .hero-content p, .hero-actions { animation: none; }
+      .gear-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+      .gear-track { animation: none; }
     }
   </style>
 </head>
@@ -631,7 +292,7 @@
     <a href="login.html" class="navbar-account" aria-label="Account" title="Account">
       <svg class="glass-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5"/></svg>
     </a>
-    <a href="index.html" class="navbar-brand">Kalka digital</a>
+    <a href="index.html" class="navbar-brand">Kalka Digital</a>
     <div class="navbar-links">
       <a href="index.html" class="active">Home</a>
       <a href="gallery.html">Gallery</a>
@@ -643,7 +304,7 @@
       <a href="contact.html">Contact</a>
     </div>
     <div class="navbar-controls">
-      <a href="contact.html" class="btn-book">Book a Session</a>
+      <a href="contact.html" class="btn-book">Book a session</a>
       <button class="theme-toggle" aria-label="Toggle dark mode">
         <span class="material-symbols-outlined icon-sun">light_mode</span>
         <span class="material-symbols-outlined icon-moon">dark_mode</span>
@@ -669,7 +330,7 @@
         <a href="contact.html" class="mobile-link">Contact</a>
       </div>
       <div class="mobile-drawer-footer">
-        <a href="contact.html" class="btn-book-mobile">Book a Session</a>
+        <a href="contact.html" class="btn-book-mobile">Book a session</a>
         <button class="mobile-theme-toggle" aria-label="Toggle dark mode">
           <span class="material-symbols-outlined icon-sun">light_mode</span>
           <span class="material-symbols-outlined icon-moon">dark_mode</span>
@@ -679,225 +340,307 @@
   </div>
 
   <main>
-    <!-- HERO SLIDER -->
+    <!-- HERO -->
     <section class="hero-section">
       <div class="slider-container" id="hero-slider">
         <div class="slide active">
-          <img src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953305/2_zn2zai.png" alt="Stunning Landscape" />
-          <div class="slide-overlay"></div>
+          <img src="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_1600/v1789071579/f4riiurklldgdjqoqfc1.jpg"
+            srcset="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_900/v1789071579/f4riiurklldgdjqoqfc1.jpg 900w, https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_1600/v1789071579/f4riiurklldgdjqoqfc1.jpg 1600w, https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_2400/v1789071579/f4riiurklldgdjqoqfc1.jpg 2400w"
+            sizes="100vw" width="6000" height="4000" alt="Kalka Digital studio photograph" fetchpriority="high" />
         </div>
         <div class="slide">
-          <img src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953305/1_inn4rv.png" alt="Misty Forest" />
-          <div class="slide-overlay"></div>
+          <img src="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_1600/v1789071594/ygvtmximcjtbpncebwog.jpg"
+            srcset="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_900/v1789071594/ygvtmximcjtbpncebwog.jpg 900w, https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_1600/v1789071594/ygvtmximcjtbpncebwog.jpg 1600w, https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_2400/v1789071594/ygvtmximcjtbpncebwog.jpg 2400w"
+            sizes="100vw" width="5472" height="3648" alt="Kalka Digital studio photograph" loading="lazy" />
         </div>
         <div class="slide">
-          <img src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953305/3_zregut.png" alt="Serene Ocean" />
-          <div class="slide-overlay"></div>
+          <img src="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_1600/v1789071589/gbgly8kat7lipmoreup6.jpg"
+            srcset="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_900/v1789071589/gbgly8kat7lipmoreup6.jpg 900w, https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_1600/v1789071589/gbgly8kat7lipmoreup6.jpg 1600w, https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_2400/v1789071589/gbgly8kat7lipmoreup6.jpg 2400w"
+            sizes="100vw" width="5472" height="3648" alt="Kalka Digital studio photograph" loading="lazy" />
         </div>
-      </div>
-      <div class="hero-content">
-        <h1>Kalka<br /><em>Digital</em></h1>
-        <p>Light. Silence. Perspective.</p>
+        <div class="slide">
+          <img src="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_1600/v1789071582/t9fdxvdgcnexeyxhzhrb.jpg"
+            srcset="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_900/v1789071582/t9fdxvdgcnexeyxhzhrb.jpg 900w, https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_1600/v1789071582/t9fdxvdgcnexeyxhzhrb.jpg 1600w, https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_2400/v1789071582/t9fdxvdgcnexeyxhzhrb.jpg 2400w"
+            sizes="100vw" width="5472" height="3648" alt="Kalka Digital studio photograph" loading="lazy" />
+        </div>
+        <div class="slide">
+          <img src="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_1600/v1789071616/du3wsavmhh256bytkdiq.jpg"
+            srcset="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_900/v1789071616/du3wsavmhh256bytkdiq.jpg 900w, https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_1600/v1789071616/du3wsavmhh256bytkdiq.jpg 1600w, https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_2400/v1789071616/du3wsavmhh256bytkdiq.jpg 2400w"
+            sizes="100vw" width="6000" height="4000" alt="Kalka Digital studio photograph" loading="lazy" />
+        </div>
       </div>
       <div class="hero-shade" aria-hidden="true"></div>
-      <nav class="hero-contact" aria-label="Contact details">
-        <a class="hc-item" href="tel:+919717029642">
-          <svg class="hc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-          <span class="hc-text"><small>Call</small><span>+91 97170 29642 &nbsp;·&nbsp; +91 99999 80621</span></span>
-        </a>
-        <a class="hc-item" href="mailto:kalkastdd@gmail.com">
-          <svg class="hc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 5.5L20 8"/></svg>
-          <span class="hc-text"><small>Write</small><span>kalkastdd@gmail.com</span></span>
-        </a>
-        <a class="hc-item" href="https://maps.app.goo.gl/UT1yKP69UiYti4FJ9" target="_blank" rel="noopener">
-          <svg class="hc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          <span class="hc-text"><small>Visit</small><span>Khanpur, New Delhi 110062</span></span>
-        </a>
-      </nav>
-      <div class="slider-controls">
-        <button class="slider-btn" id="prev-slide"><span class="material-symbols-outlined"
-            style="font-size:16px">arrow_back</span></button>
-        <div class="slide-dots" id="slide-dots">
-          <div class="dot active"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
+      <div class="hero-content">
+        <h1>Wedding, family and portrait photography in Khanpur, New Delhi</h1>
+        <p>Kalka Digital is a photo and film studio. Book a session for a wedding, a haldi or mehndi, a family function or a portrait.</p>
+        <div class="hero-actions">
+          <a class="btn-hero" href="contact.html">Book a session</a>
+          <a class="btn-hero-ghost" href="gallery.html">See the work</a>
         </div>
-        <button class="slider-btn" id="next-slide"><span class="material-symbols-outlined"
-            style="font-size:16px">arrow_forward</span></button>
+      </div>
+      <div class="slider-controls">
+        <span class="frame-count"><b id="frame-now">01</b> / <span id="frame-total">05</span></span>
+        <button class="slider-btn" id="prev-slide" aria-label="Previous photo"><svg class="glass-icon" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="slider-btn" id="next-slide" aria-label="Next photo"><svg class="glass-icon" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </section>
 
-    <!-- FEATURED WORKS -->
+    <!-- STUDIO DETAILS -->
+    <nav class="studio-info" aria-label="Contact details">
+      <div class="info-item">
+        <svg class="info-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        <span class="info-text"><small>Call</small><span><a href="tel:+919717029642" style="display:inline;color:inherit">+91 97170 29642</a> &middot; <a href="tel:+919999980621" style="display:inline;color:inherit">+91 99999 80621</a></span></span></div>
+      <a class="info-item" href="mailto:kalkastd@gmail.com">
+        <svg class="info-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 5.5L20 8"/></svg>
+        <span class="info-text"><small>Email</small><span>kalkastd@gmail.com</span></span>
+      </a>
+      <a class="info-item" href="https://maps.app.goo.gl/UT1yKP69UiYti4FJ9" target="_blank" rel="noopener">
+        <svg class="info-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span class="info-text"><small>Studio</small><span>Khanpur, New Delhi 110062</span></span>
+      </a>
+    </nav>
+
+    <!-- SELECTED WORK -->
     <section class="featured-works">
-      <div class="reveal"><span class="section-label">Selected Works</span></div>
-      <div class="reveal reveal-delay-1">
-        <h2>Curated <em>Perspectives</em></h2>
+      <div class="section-head reveal">
+        <div>
+          <span class="section-label">Selected work</span>
+          <h2>Recent portraits</h2>
+        </div>
+        <a href="gallery.html" class="text-link">See the full gallery</a>
       </div>
       <div class="works-grid">
         <a href="gallery.html" class="work-card reveal reveal-delay-1">
           <div class="work-card-img">
-            <img
-              src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953296/1_wo4mvy.png"
-              alt="The Quiet Gaze" />
+            <img src="https://res.cloudinary.com/drppdpiyi/image/upload/f_auto,q_auto,c_limit,w_1600/v1779953296/1_wo4mvy.png" alt="The Quiet Gaze" loading="lazy" />
           </div>
-          <h3>The Quiet Gaze</h3>
-          <p class="work-label">Portraits / 01</p>
+          <div class="work-card-meta">
+            <h3>The Quiet Gaze</h3>
+            <span class="work-label">Portraits · 01 / 03</span>
+          </div>
         </a>
         <a href="gallery.html" class="work-card reveal reveal-delay-2">
           <div class="work-card-img">
-            <img
-              src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953296/2_f4bisf.png"
-              alt="Eternal Mist" />
+            <img src="https://res.cloudinary.com/drppdpiyi/image/upload/f_auto,q_auto,c_limit,w_1600/v1779953296/2_f4bisf.png" alt="Eternal Mist" loading="lazy" />
           </div>
-          <h3>Eternal Mist</h3>
-          <p class="work-label">Portrait / 02</p>
+          <div class="work-card-meta">
+            <h3>Eternal Mist</h3>
+            <span class="work-label">Portraits · 02 / 03</span>
+          </div>
         </a>
         <a href="gallery.html" class="work-card reveal reveal-delay-3">
           <div class="work-card-img">
-            <img
-              src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953298/3_nasve4.png"
-              alt="Bridal Radiance" />
+            <img src="https://res.cloudinary.com/drppdpiyi/image/upload/f_auto,q_auto,c_limit,w_1600/v1779953298/3_nasve4.png" alt="Bridal Radiance" loading="lazy" />
           </div>
-          <h3>Bridal Radiance</h3>
-          <p class="work-label">Portraits / 03</p>
+          <div class="work-card-meta">
+            <h3>Bridal Radiance</h3>
+            <span class="work-label">Portraits · 03 / 03</span>
+          </div>
         </a>
       </div>
     </section>
 
-    <!-- ABOUT SECTION -->
+    <!-- ABOUT -->
     <section class="about-section">
       <div class="about-inner">
         <div class="about-img-wrap reveal">
-          <div class="about-img-bg"></div>
-          <img
-            src="https://res.cloudinary.com/drppdpiyi/image/upload/v1779953305/quote_rqw38g.jpg"
-            alt="The Vision" />
+          <img src="https://res.cloudinary.com/drppdpiyi/image/upload/f_auto,q_auto,c_limit,w_1600/v1779953305/quote_rqw38g.jpg" alt="The Vision" loading="lazy" />
         </div>
         <div class="about-text">
-          <span class="section-label reveal">The Vision</span>
-          <h2 class="reveal reveal-delay-1">We believe in the power of the unspoken.</h2>
-          <p class="reveal reveal-delay-2">Kalka digital is more than a studio. It is a space where light, texture, and
-            emotion converge to tell stories that bypass the noise of the digital age.</p>
-          <a href="about.html" class="btn-text-link reveal reveal-delay-3">Read our philosophy</a>
+          <span class="section-label reveal">Since 1999</span>
+          <h2 class="reveal reveal-delay-1">A small shop, one computer and an old Nikon</h2>
+          <p class="reveal reveal-delay-2">Kalka Digital began in 1999 in Khanpur. Today the studio covers weddings, family functions, portraits, events and product photography.</p>
+          <a href="about.html" class="text-link reveal reveal-delay-3">Read our story</a>
         </div>
       </div>
     </section>
 
     <!-- SERVICES -->
     <section class="services-section">
-      <div class="reveal"><span class="section-label"
-          style="font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--outline);display:block;margin-bottom:0.4rem;">What
-          we do</span></div>
-      <div class="services-grid">
-        <a href="packages.html" class="service-item reveal reveal-delay-1" style="text-decoration:none;color:inherit;">
+      <div class="reveal"><span class="section-label">What we do</span></div>
+      <div class="services-list">
+        <a href="contact.html" class="service-item reveal reveal-delay-1">
           <span class="service-num">01</span>
-          <h3>Editorial Portraiture</h3>
-          <p>High-concept portrait sessions for brands, publications, and individuals seeking a refined aesthetic.</p>
+          <h3>Editorial portraiture</h3>
+          <p>Portrait sessions for individuals, brands and publications.</p>
+          <span class="service-arrow"><svg class="glass-icon" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a href="packages.html" class="service-item reveal reveal-delay-2" style="text-decoration:none;color:inherit;">
+        <a href="contact.html" class="service-item reveal reveal-delay-2">
           <span class="service-num">02</span>
-          <h3>Event Photography</h3>
-          <p>captures moments that can never be recreated, preserving memories for a lifetime.
-            It helps document emotions, highlights, and the overall story of an event in a powerful visual way.</p>
+          <h3>Event photography</h3>
+          <p>Weddings, haldi and mehndi, and family functions, photographed and filmed as they happen.</p>
+          <span class="service-arrow"><svg class="glass-icon" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a href="packages.html" class="service-item reveal reveal-delay-3" style="text-decoration:none;color:inherit;">
+        <a href="contact.html" class="service-item reveal reveal-delay-3">
           <span class="service-num">03</span>
-          <h3>Product Photography</h3>
-          <p>The art of capturing high-quality images of products to showcase them in the best possible light.</p>
+          <h3>Product photography</h3>
+          <p>Well-lit images that show a product at its best.</p>
+          <span class="service-arrow"><svg class="glass-icon" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </div>
     </section>
 
-    <!-- JOURNAL -->
-    <section class="journal-section">
-      <div class="journal-header reveal">
-        <h2>Our Gears</h2>
-        <a href="#" class="btn-text-link" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;">View
-          All Entries</a>
+    <!-- PACKAGES -->
+    <section class="packages-section" id="packages">
+      <div class="reveal">
+        <span class="section-label">Packages</span>
+        <h2>Choose what fits your occasion</h2>
+        <p class="packages-note">Every booking is quoted to the number of events, hours and deliverables. Tell us the date and we will reply with an exact price.</p>
       </div>
-      <div class="journal-grid">
-        <div class="journal-track">
+      <div class="packages-grid">
+        <article class="pkg-card reveal reveal-delay-1">
+          <h3>Weddings</h3>
+          <p>Photography and film for the whole wedding, from haldi and mehndi to the pheras and reception.</p>
+          <ul><li>Candid and traditional coverage</li><li>Edited photographs and a wedding film</li><li>Delivery to your online account</li></ul>
+          <!-- Owner: replace "Price on request" with e.g. "From &#8377;25,000" once you have set your starting prices -->
+          <p class="pkg-price">Price on request</p>
+          <a class="pkg-cta" href="contact.html?type=Wedding">Get a quote</a>
+        </article>
+        <article class="pkg-card reveal reveal-delay-2">
+          <h3>Family functions</h3>
+          <p>Engagements, birthdays, anniversaries, naming ceremonies and other family occasions.</p>
+          <ul><li>Coverage by the hour or for the full function</li><li>Edited photographs, with video available</li><li>Prints and albums available</li></ul>
+          <p class="pkg-price">Price on request</p>
+          <a class="pkg-cta" href="contact.html?type=Family%20function">Get a quote</a>
+        </article>
+        <article class="pkg-card reveal reveal-delay-3">
+          <h3>Portraits &amp; products</h3>
+          <p>Portrait sessions for individuals and families, and clean product images for shops and brands.</p>
+          <ul><li>In the studio or on location</li><li>Retouched final images</li><li>Files ready for print and web</li></ul>
+          <p class="pkg-price">Price on request</p>
+          <a class="pkg-cta" href="contact.html?type=Portrait">Get a quote</a>
+        </article>
+      </div>
+    </section>
 
-          <!-- Gear cards -->
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/canon-eos-r6.webp" alt="Canon EOS R6" loading="lazy"> <span class="gear-name">Canon EOS R6</span> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924308/canon-eos-r6-mark-ii.webp" alt="Canon EOS R6 Mark II" loading="lazy"> <span class="gear-name">Canon EOS R6 Mark II</span> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924308/canon-eos-r5.webp" alt="Canon EOS R5" loading="lazy"> <span class="gear-name">Canon EOS R5</span> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924308/canon-eos-5d-mark-iv.webp" alt="Canon EOS 5D Mark IV" loading="lazy"> <span class="gear-name">Canon EOS 5D Mark IV</span> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924308/canon-eos-80d.webp" alt="Canon EOS 80D" loading="lazy"> <span class="gear-name">Canon EOS 80D</span> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7-m5.webp" alt="Sony Alpha A7 M5" loading="lazy"> <span class="gear-name">Sony Alpha A7 M5</span> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7-iv.webp" alt="Sony Alpha A7 IV" loading="lazy"> <span class="gear-name">Sony Alpha A7 IV</span> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7-iii.webp" alt="Sony Alpha A7 III" loading="lazy"> <span class="gear-name">Sony Alpha A7 III</span> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7s-iii.webp" alt="Sony Alpha A7S III" loading="lazy"> <span class="gear-name">Sony Alpha A7S III</span> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7r-v.webp" alt="Sony Alpha A7R V" loading="lazy"> <span class="gear-name">Sony Alpha A7R V</span> </div>
+    <!-- TESTIMONIALS (filled from assets/testimonials.js; stays hidden until you add real reviews) -->
+    <section class="testimonials-section" id="testimonials" hidden>
+      <div class="reveal"><span class="section-label">Kind words</span></div>
+      <div class="testimonials-grid" id="testimonials-grid"></div>
+    </section>
 
-          <!-- DUPLICATE cards (needed for the seamless infinite scroll) -->
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/canon-eos-r6.webp" alt="Canon EOS R6" loading="lazy"> <span class="gear-name">Canon EOS R6</span> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924308/canon-eos-r6-mark-ii.webp" alt="Canon EOS R6 Mark II" loading="lazy"> <span class="gear-name">Canon EOS R6 Mark II</span> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924308/canon-eos-r5.webp" alt="Canon EOS R5" loading="lazy"> <span class="gear-name">Canon EOS R5</span> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924308/canon-eos-5d-mark-iv.webp" alt="Canon EOS 5D Mark IV" loading="lazy"> <span class="gear-name">Canon EOS 5D Mark IV</span> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924308/canon-eos-80d.webp" alt="Canon EOS 80D" loading="lazy"> <span class="gear-name">Canon EOS 80D</span> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7-m5.webp" alt="Sony Alpha A7 M5" loading="lazy"> <span class="gear-name">Sony Alpha A7 M5</span> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7-iv.webp" alt="Sony Alpha A7 IV" loading="lazy"> <span class="gear-name">Sony Alpha A7 IV</span> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7-iii.webp" alt="Sony Alpha A7 III" loading="lazy"> <span class="gear-name">Sony Alpha A7 III</span> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7s-iii.webp" alt="Sony Alpha A7S III" loading="lazy"> <span class="gear-name">Sony Alpha A7S III</span> </div>
-          <div class="journal-card"> <img src="https://res.cloudinary.com/oovmd9zi/image/upload/v1795924309/sony-a7r-v.webp" alt="Sony Alpha A7R V" loading="lazy"> <span class="gear-name">Sony Alpha A7R V</span> </div>
-
+    <!-- EQUIPMENT -->
+    <section class="journal-section">
+      <div class="reveal">
+        <span class="section-label">Equipment</span>
+        <h2>Cameras we shoot with</h2>
+      </div>
+      <div class="gear-marquee" aria-label="Cameras we shoot with">
+      <div class="gear-track" id="gear-track">
+        <div class="gear-card">
+          <img src="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_440/v1795924309/canon-eos-r6.webp" alt="Canon EOS R6" loading="lazy" />
+          <span class="gear-name">Canon EOS R6</span>
+        </div>
+        <div class="gear-card">
+          <img src="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_440/v1795924308/canon-eos-r6-mark-ii.webp" alt="Canon EOS R6 Mark II" loading="lazy" />
+          <span class="gear-name">Canon EOS R6 Mark II</span>
+        </div>
+        <div class="gear-card">
+          <img src="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_440/v1795924308/canon-eos-r5.webp" alt="Canon EOS R5" loading="lazy" />
+          <span class="gear-name">Canon EOS R5</span>
+        </div>
+        <div class="gear-card">
+          <img src="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_440/v1795924308/canon-eos-5d-mark-iv.webp" alt="Canon EOS 5D Mark IV" loading="lazy" />
+          <span class="gear-name">Canon EOS 5D Mark IV</span>
+        </div>
+        <div class="gear-card">
+          <img src="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_440/v1795924308/canon-eos-80d.webp" alt="Canon EOS 80D" loading="lazy" />
+          <span class="gear-name">Canon EOS 80D</span>
+        </div>
+        <div class="gear-card">
+          <img src="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_440/v1795924309/sony-a7-m5.webp" alt="Sony Alpha A7 M5" loading="lazy" />
+          <span class="gear-name">Sony Alpha A7 M5</span>
+        </div>
+        <div class="gear-card">
+          <img src="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_440/v1795924309/sony-a7-iv.webp" alt="Sony Alpha A7 IV" loading="lazy" />
+          <span class="gear-name">Sony Alpha A7 IV</span>
+        </div>
+        <div class="gear-card">
+          <img src="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_440/v1795924309/sony-a7-iii.webp" alt="Sony Alpha A7 III" loading="lazy" />
+          <span class="gear-name">Sony Alpha A7 III</span>
+        </div>
+        <div class="gear-card">
+          <img src="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_440/v1795924309/sony-a7s-iii.webp" alt="Sony Alpha A7S III" loading="lazy" />
+          <span class="gear-name">Sony Alpha A7S III</span>
+        </div>
+        <div class="gear-card">
+          <img src="https://res.cloudinary.com/oovmd9zi/image/upload/f_auto,q_auto,c_limit,w_440/v1795924309/sony-a7r-v.webp" alt="Sony Alpha A7R V" loading="lazy" />
+          <span class="gear-name">Sony Alpha A7R V</span>
+        </div>
         </div>
       </div>
     </section>
   </main>
 
   <!-- FOOTER -->
+  <!-- site-footer -->
   <footer class="footer">
     <div>
-      <div class="footer-brand">Kalka digital</div>
-      <p>© 2026 Kalka digital. All Rights Reserved.</p>
-    </div>
-    <div>
-      <span class="footer-heading">Directory</span>
-      <a href="https://www.instagram.com/kalka.studio1999/" target="_blank">Instagram</a> <a
-        href="https://www.youtube.com/@KalkaStudio" target="_blank">Youtube</a><a
-        href="https://www.justdial.com/Delhi/Kalka-Digital-Photo-Studio-Khanpur/011PXX11-XX11-141117175737-Z3Q6_BZDET?auto=1&trkid=2305672264&term=kalka%20studio%20khanpur"
-        target="_blank">Just Dial</a><a href="https://maps.app.goo.gl/UT1yKP69UiYti4FJ9" target="_blank">Google Maps</a>
-      <span class="footer-heading" style="margin-top:0.8rem;">Legal</span>
-      <a href="terms.html">Terms &amp; Conditions</a>
-      <a href="privacy.html">Privacy Policy</a>
-    </div>
-    <div>
-      <span class="footer-heading">Contact</span>
-      <span>kalkastd@gmail.com</span>
-      <span style="margin-top:1rem;">Newsletter</span>
-      <div class="footer-newsletter">
-        <input type="email" placeholder="EMAIL ADDRESS" />
-        <button class="material-symbols-outlined">trending_flat</button>
+      <div class="footer-brand">Kalka Digital Photo Studio</div>
+      <p>Photography and films for weddings, family functions and portraits in Khanpur, New Delhi. Since 1999.</p>
+      <p style="margin-top:0.8rem;">&copy; 2026 Kalka Digital Photo Studio. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
       </div>
+    </div>
+    <div>
+      <span class="footer-heading">Visit &amp; contact</span>
+      <a style="margin-bottom:8px" href="https://maps.app.goo.gl/UT1yKP69UiYti4FJ9" target="_blank" rel="noopener noreferrer">Shop No. D24A, Devli Rd, Khanpur Extension,<br>Khanpur, New Delhi 110062</a>
+      <a href="tel:+919717029642">+91 97170 29642</a>
+      <a href="tel:+919999980621">+91 99999 80621</a>
+      <a href="mailto:kalkastd@gmail.com">kalkastd@gmail.com</a>
+      <a href="https://wa.me/919717029642?text=Hi%20Kalka%20Digital%20Photo%20Studio%2C%20I%27d%20like%20to%20enquire%20about%20a%20photography%20session." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+    </div>
+    <div>
+      <span class="footer-heading">Follow</span>
+      <a href="https://www.instagram.com/kalka.studio1999/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.youtube.com/@KalkaStudio" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://www.justdial.com/Delhi/Kalka-Digital-Photo-Studio-Khanpur/011PXX11-XX11-141117175737-Z3Q6_BZDET" target="_blank" rel="noopener noreferrer">Just Dial</a>
+      <a href="https://maps.app.goo.gl/UT1yKP69UiYti4FJ9" target="_blank" rel="noopener noreferrer">Google Maps</a>
     </div>
   </footer>
 
   <script src="main.js"></script>
   <script>
     {
-      // Slider logic — wrapped in block scope to avoid const conflicts with main.js
+      // Slider logic, wrapped in a block so its consts do not clash with main.js
       const slider = document.getElementById('hero-slider');
       const prevBtn = document.getElementById('prev-slide');
       const nextBtn = document.getElementById('next-slide');
-      const dots = document.querySelectorAll('.dot');
-      const slides = document.querySelectorAll('.slide');
+      const frameNow = document.getElementById('frame-now');
+      let slides = document.querySelectorAll('.slide');
+      const frameTotal = document.getElementById('frame-total');
+      const syncTotal = () => { frameTotal.textContent = String(slides.length).padStart(2, '0'); };
+      syncTotal();
+      // slides added later from the admin page (Home gallery) join the slider and the counter
+      window.addEventListener('slides-updated', () => { slides = document.querySelectorAll('.slide'); syncTotal(); });
       let currentSlide = 0;
 
+      function setFrame(i) {
+        currentSlide = i;
+        frameNow.textContent = String(i + 1).padStart(2, '0');
+        slides.forEach((s, k) => s.classList.toggle('active', k === i));
+      }
       function goToSlide(n) {
-        currentSlide = (n + slides.length) % slides.length;
-        slider.scrollTo({ left: currentSlide * slider.clientWidth, behavior: 'smooth' });
-        dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
-        slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+        const i = (n + slides.length) % slides.length;
+        slider.scrollTo({ left: i * slider.clientWidth, behavior: 'smooth' });
+        setFrame(i);
       }
 
       prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
       nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
-      dots.forEach((d, i) => d.addEventListener('click', () => goToSlide(i)));
 
-      // Auto-advance
-      setInterval(() => goToSlide(currentSlide + 1), 5000);
+      // Keep the counter right when the visitor swipes or drags
+      slider.addEventListener('scroll', () => {
+        const i = Math.round(slider.scrollLeft / slider.clientWidth);
+        if (i !== currentSlide && i >= 0 && i < slides.length) setFrame(i);
+      }, { passive: true });
+
+      // Auto-advance, off for visitors who prefer reduced motion
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setInterval(() => goToSlide(currentSlide + 1), 6000);
+      }
 
       // Drag
       let isDown = false, startX = 0, scrollLeft = 0;
@@ -914,6 +657,25 @@
       });
     }
   </script>
+
+  <script>
+    // Duplicate the camera cards once so the trail loops without a gap.
+    (function () {
+      const track = document.getElementById('gear-track');
+      if (!track) return;
+      Array.from(track.children).forEach(card => {
+        const c = card.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true');
+        c.querySelector('img').alt = '';
+        track.appendChild(c);
+      });
+    })();
+  </script>
+<!-- wa-float -->
+  <a class="wa-float" href="https://wa.me/919717029642?text=Hi%20Kalka%20Digital%20Photo%20Studio%2C%20I%27d%20like%20to%20enquire%20about%20a%20photography%20session." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-6l-5 4v-4a3 3 0 0 1-3-3z"/></svg>
+    <span>WhatsApp</span>
+  </a>
 </body>
 
 </html>
