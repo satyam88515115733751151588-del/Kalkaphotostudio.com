@@ -33,19 +33,24 @@
   }
 
   // ---- Main Gallery page (masonry grid, id="gallery-grid") ----
+  // Each photo carries the category chosen in the admin page; the Gallery
+  // page builds its filter tabs from these.
   const galleryGrid = document.getElementById('gallery-grid');
   if (galleryGrid) {
     loadImages('gallery').then((images) => {
-      images.forEach((img) => {
+      // newest first: insert from the oldest so the newest ends up on top
+      images.slice().reverse().forEach((img) => {
         const caption = escapeHtml(img.alt);
+        const category = escapeHtml((img.category || '').trim());
+        const title = category ? `${caption} · ${category}` : caption;
         galleryGrid.insertAdjacentHTML('afterbegin', `
-          <a class="masonry-item" data-category="all" href="#" data-title="${caption}">
+          <a class="masonry-item" data-category="${category}" href="#" data-title="${title}">
             <div class="masonry-img">
               <img src="${img.url}" alt="${caption}" />
               <div class="masonry-overlay"></div>
             </div>
             <div class="masonry-meta">
-              <h3>${caption || 'Untitled'}</h3><span>New</span>
+              <h3>${caption || 'Untitled'}</h3><span>${category}</span>
             </div>
           </a>
         `);
