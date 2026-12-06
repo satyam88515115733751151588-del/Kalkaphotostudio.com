@@ -287,20 +287,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const active = () => container.querySelector(itemSel + '.active');
 
     function place(el) {
-      if (!el || !el.offsetWidth) { lens.classList.remove('on'); return; }
-      if (!placedOnce) {
+      // read every layout value first, then write, so the browser does not reflow between them
+      const w = el && el.offsetWidth;
+      if (!el || !w) { lens.classList.remove('on'); return; }
+      const h = el.offsetHeight, x = el.offsetLeft, y = el.offsetTop;
+      const first = !placedOnce;
+      if (first) {
         // first placement: snap into position instead of sliding in from 0,0
         lens.style.transition = 'none';
       }
-      lens.style.width = el.offsetWidth + 'px';
-      lens.style.height = el.offsetHeight + 'px';
-      lens.style.setProperty('--lx', el.offsetLeft + 'px');
-      lens.style.setProperty('--ly', el.offsetTop + 'px');
+      lens.style.width = w + 'px';
+      lens.style.height = h + 'px';
+      lens.style.setProperty('--lx', x + 'px');
+      lens.style.setProperty('--ly', y + 'px');
       lens.classList.add('on');
-      if (!placedOnce) {
+      if (first) {
         placedOnce = true;
-        void lens.offsetWidth;            // flush, then re-enable the CSS transition
-        lens.style.transition = '';
+        // re-enable the CSS transition after the snap has been painted (no forced reflow)
+        requestAnimationFrame(() => requestAnimationFrame(() => { lens.style.transition = ''; }));
       }
     }
 
