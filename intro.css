@@ -1,0 +1,11 @@
+html.ki .navbar, html.ki .wa-float { visibility: hidden; }
+html.ki .navbar, html.ki-done .navbar { animation: none; }
+html.ki:not(.ki-run) body::before { content: ''; position: fixed; inset: 0; background: #6b080b; z-index: 9999; }
+#ki { position: fixed; inset: 0; z-index: 9999; cursor: pointer; }
+#ki.open { pointer-events: none; }
+#ki div, #ki img { position: absolute; max-width: none; }
+#ki img { display: block; will-change: transform, opacity, filter; }
+#ki .box { background: #6b080b; box-sizing: border-box; border: 1px solid transparent; }
+html.ki-done .navbar > :not(.navbar-brand) { animation: kiIn .5s ease both; }
+html.ki-done .wa-float { animation: kiIn .5s ease both; }
+@keyframes kiIn { from { opacity: 0; } }
