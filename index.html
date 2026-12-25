@@ -408,6 +408,15 @@
       .gear-card { flex-basis: 160px; }
       .gear-track { animation-duration: 35s; }
     }
+    /* Phones: hero scaled to about 67% and centred */
+    @media (max-width: 768px) {
+      .hero-content { padding: 0 16px 76px; align-items: center; text-align: center; }
+      .hero-content h1 { font-size: clamp(24px, 6.6vw, 34px); line-height: 1.18; text-wrap: balance; }
+      .hero-content p { font-size: 13px; line-height: 20px; margin-top: 10px; max-width: 32em; text-wrap: pretty; }
+      .hero-actions { flex-direction: row; justify-content: center; gap: 8px; margin-top: 20px; max-width: none; }
+      .btn-hero, .btn-hero-ghost { height: 44px; padding: 0 18px; font-size: 14px; white-space: nowrap; }
+      .slider-controls { left: 0; right: 0; justify-content: center; bottom: 18px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .hero-content h1, .hero-content p, .hero-actions { animation: none; }
       .gear-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
@@ -415,7 +424,7 @@
     }
   </style>
   <link rel="icon" href="favicon.ico?v=2" sizes="any">
-  <link rel="icon" type="image/png" href="assets/favicon-48.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 </head>
 
