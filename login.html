@@ -91,7 +91,6 @@
   <link rel="icon" href="favicon.ico?v=2" sizes="any">
   <link rel="icon" type="image/png" href="assets/favicon-48.png?v=2">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="assets/fx.css">
 </head>
 <body>
   <!-- NAVBAR -->
@@ -273,16 +272,18 @@
     <div class="split single">
       <div class="col sticky-col">
         <form class="card stack" id="form-booking" novalidate style="gap:12px;">
-      <h2 class="h-sec">Request a booking</h2><ol class="strip" aria-label="Progress"></ol><div class="wz"><h3>What are we celebrating?</h3><div class="tiles"></div><div class="f-group"><label class="f-label" for="bk-type">Event type</label>
-        <select class="f-select" id="bk-type" hidden>
+      <h2 class="h-sec">Request a booking</h2>
+      <p class="lead" style="margin-top:-4px;">We'll confirm on WhatsApp or phone, and the status below will update.</p>
+      <div class="f-group"><label class="f-label" for="bk-type">Event type</label>
+        <select class="f-select" id="bk-type">
           <option value="">Select…</option>
           <option>Wedding</option><option>Pre-wedding</option><option>Engagement</option>
           <option>Haldi / Mehndi</option><option>Birthday</option><option>Family function</option>
           <option>Portrait / Studio shoot</option><option>Other</option>
         </select></div>
       <div class="f-group" id="bk-other-group" hidden><label class="f-label" for="bk-other">Name this event <span aria-hidden="true">*</span></label><input class="f-input" id="bk-other" maxlength="60" placeholder="e.g. Naming ceremony, Housewarming…" autocomplete="off" /></div>
-      </div><div class="wz"><h3>When is the big day?</h3><div class="f-group"><label class="f-label" for="bk-date">Event date</label><input class="f-input" type="date" id="bk-date" /></div>
-      </div><div class="wz"><h3>What should we bring?</h3><div class="f-group">
+      <div class="f-group"><label class="f-label" for="bk-date">Event date</label><input class="f-input" type="date" id="bk-date" /></div>
+      <div class="f-group">
         <span class="f-label" id="pk-label">Package</span>
         <div class="pk-box" role="group" aria-labelledby="pk-label">
           <div class="pk-selected" id="pk-selected" aria-live="polite"><span class="pk-empty" id="pk-empty">Tap the options below to add them</span></div>
@@ -295,9 +296,9 @@
           </div>
         </div>
       </div>
-      </div><div class="wz"><h3>Where will it happen?</h3><div class="f-group"><label class="f-label" for="bk-place">Venue / place</label><input class="f-input" id="bk-place" maxlength="160" placeholder="Venue name and area" /></div>
-      </div><div class="wz"><h3>Anything else we should know?</h3><p class="lead wz-sum"></p><div class="f-group"><label class="f-label" for="bk-notes">Notes (optional)</label><textarea class="f-area" id="bk-notes" maxlength="600" rows="3"></textarea></div>
-      <div class="f-group wz-phone"><label class="f-label" for="bk-phone">Your phone / WhatsApp number</label><input class="f-input" type="tel" id="bk-phone" autocomplete="tel"></div></div><p class="small wz-err" role="alert"></p><div class="wz-nav"><button class="btn ghost wz-back" type="button">Back</button><button class="btn wz-next" type="button">Next</button><button class="btn" type="submit"><span>Send request</span></button></div>
+      <div class="f-group"><label class="f-label" for="bk-place">Venue / place</label><input class="f-input" id="bk-place" maxlength="160" placeholder="Venue name and area" /></div>
+      <div class="f-group"><label class="f-label" for="bk-notes">Notes (optional)</label><textarea class="f-area" id="bk-notes" maxlength="600" rows="3"></textarea></div>
+      <button class="btn" type="submit"><span>Send request</span></button>
     </form>
 
     
@@ -407,7 +408,6 @@
   <script src="main.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
   <script src="assets/app.js"></script>
-  <script src="assets/fx.js"></script>
   <script>
     const $ = id => document.getElementById(id);
     const msgEl = $('auth-msg');
@@ -481,7 +481,7 @@
         e.preventDefault();
         const f = $('form-booking'); f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
         f.classList.remove('flash'); void f.offsetWidth; f.classList.add('flash');
-        setTimeout(() => f.querySelector('.wz:not([hidden]) button, .wz:not([hidden]) input').focus({ preventScroll: true }), 450);
+        setTimeout(() => $('bk-type').focus({ preventScroll: true }), 450);
       };
 
       // ---- slideshow of the studio's own uploaded photos ----
@@ -825,8 +825,7 @@
       $('pk-custom').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addCustomItem(); } });
       renderPackage();
 
-      $('bk-date').min = new Date().toLocaleDateString('en-CA');
-      KFX.wizard($('form-booking'));
+      $('bk-date').min = new Date().toISOString().slice(0, 10);
       $('form-booking').onsubmit = async e => {
         e.preventDefault();
         if (!currentUser) return;
@@ -838,7 +837,7 @@
         // add a half-typed custom package item so it is not lost
         if ($('pk-custom').value.trim()) addCustomItem();
         const packageText = packageLabels().join(', ');
-        const phone = $('pf-phone').value.trim() || $('bk-phone').value.trim();
+        const phone = $('pf-phone').value.trim();
         if (!phone) { goTab('details'); $('pf-phone').focus(); return msg('Please add your phone number in Details, save it, then send the request.', 'error'); }
         busy(e.target, true);
         const { error } = await sb.from('bookings').insert({
@@ -852,7 +851,6 @@
         busy(e.target, false);
         if (error) return msg('Could not send the request: ' + friendly(error), 'error');
         const saved = await saveBookedDate(type, date);
-        KFX.award({ title: 'Request sent', line: type + ', ' + fmtDate(date) + ', ' + place, note: 'We will confirm on WhatsApp or phone.' });
         e.target.reset(); picked = []; crew = { photo: 1, video: 1 }; renderPackage(); syncOther();
         msg(saved
           ? 'Request sent. We also saved “' + saved.title + '” (' + saved.d + ' ' + MONTHS[saved.m - 1] + ') to your saved dates.'
